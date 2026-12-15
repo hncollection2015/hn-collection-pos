@@ -1,1502 +1,1070 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HN COLLECTION | Executive Retail POS</title>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy-dark: #090D16;
-    --navy: #0F172A;
-    --royal: #1E3A8A;
-    --gold: #FACC15;
-    --gold-dark: #D97706;
-    --slate-bg: #F1F5F9;
-    --card-bg: #FFFFFF;
-    --border: #CBD5E1;
-    --text-main: #0F172A;
-    --text-muted: #64748B;
-    --green: #10B981;
-    --green-dark: #047857;
-    --red: #DC2626;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HN COLLECTION — Executive Retail POS</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #1e3a8a;
+      --gold: #facc15;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #15803d;
+      --red: #b91c1c;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: var(--slate-bg);
-    color: var(--text-main);
-    padding: 14px;
-  }
-  h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; }
-  .mono { font-family: 'JetBrains Mono', monospace; }
+    /* Auth Screen */
+    .auth-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); padding: 16px;
+    }
+    .auth-card {
+      background: #fff; width: 100%; max-width: 420px; border-radius: 14px;
+      padding: 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.35); border-top: 5px solid var(--gold);
+    }
+    .auth-brand { text-align: center; margin-bottom: 20px; }
+    .auth-brand h1 { margin: 0; font-size: 22px; color: var(--navy); letter-spacing: 0.5px; }
+    .auth-brand p { margin: 5px 0 0; font-size: 12px; color: var(--muted); }
 
-  .container { max-width: 1420px; margin: 0 auto; }
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    input, select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 14px; outline: none; background: #fff;
+    }
+    input:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,58,138,0.12); }
+    .eye-btn {
+      position: absolute; right: 10px; background: none; border: none; cursor: pointer;
+      font-size: 16px; color: var(--muted); padding: 4px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border: none; border-radius: 8px; font-weight: 600;
+      font-size: 13px; cursor: pointer; transition: 0.15s;
+    }
+    .btn-primary { background: var(--blue); color: #fff; width: 100%; }
+    .btn-primary:hover { background: #172554; }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-navy { background: var(--navy); color: var(--gold); }
+    .btn-red { background: #fee2e2; color: var(--red); }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .link-btn {
+      background: none; border: none; color: var(--blue); font-size: 12px;
+      font-weight: 600; cursor: pointer; padding: 0; text-decoration: underline;
+    }
 
-  /* Login Screen */
-  .login-wrap {
-    max-width: 440px;
-    margin: 50px auto;
-    background: var(--card-bg);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 14px 32px rgba(11, 17, 32, 0.16);
-    border: 1.5px solid var(--border);
-  }
-  .login-hero {
-    background: linear-gradient(135deg, #090D16 0%, #1E1B4B 100%);
-    padding: 32px 22px;
-    text-align: center;
-    border-bottom: 3px solid var(--gold-dark);
-  }
-  .login-hero h1 { color: #FCD34D; font-size: 27px; letter-spacing: 1px; }
-  .login-hero p { color: #C7D2FE; font-size: 12.5px; margin-top: 6px; }
-  .login-body { padding: 24px; }
+    /* Main App Layout */
+    .topbar {
+      background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 14px 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .topbar h2 { margin: 0; font-size: 18px; color: var(--gold); letter-spacing: 0.4px; }
+    .topbar small { display: block; font-size: 12px; color: #e2e8f0; margin-top: 2px; }
+    .badge {
+      padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: #1e293b; color: #94a3b8; border: 1px solid #334155;
+    }
+    .badge.synced { background: #064e3b; color: #6ee7b7; border-color: #059669; }
+    .badge.admin-on { background: #78350f; color: #fde68a; border-color: #f59e0b; }
 
-  /* Executive Banner */
-  .exec-banner {
-    background: linear-gradient(120deg, #090D16 0%, #131C31 55%, #1E293B 100%);
-    padding: 18px 24px;
-    border-radius: 14px;
-    color: #FFFFFF;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 14px;
-    box-shadow: 0 8px 20px rgba(11, 17, 32, 0.16);
-    border-bottom: 3px solid #F59E0B;
-  }
-  .exec-banner h1 { font-size: 21px; color: #FCD34D; letter-spacing: 0.6px; }
-  .exec-banner p { font-size: 13px; color: #CBD5E1; margin-top: 4px; }
-  .badge-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .badge-online {
-    background: rgba(16, 185, 129, 0.16);
-    border: 1px solid #10B981;
-    color: #34D399;
-    padding: 5px 13px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-  }
-  .badge-low {
-    background: rgba(245, 158, 11, 0.2);
-    border: 1px solid #F59E0B;
-    color: #FBBF24;
-    padding: 5px 13px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-  }
+    .nav-bar {
+      background: #fff; padding: 10px 16px; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .nav-btn {
+      padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
+      background: #f8fafc; font-weight: 600; font-size: 13px; cursor: pointer; color: #334155;
+    }
+    .nav-btn.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+    .nav-btn.locked-tab { background: #f1f5f9; color: #64748b; border-style: dashed; }
 
-  /* Navigation Bar */
-  .nav-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-  .nav-btn {
-    padding: 10px 18px;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 13.5px;
-    cursor: pointer;
-    border: 1.5px solid var(--border);
-    background: #FFFFFF;
-    color: var(--navy);
-    transition: all 0.18s ease;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-  }
-  .nav-btn:hover { border-color: var(--royal); background: #EFF6FF; color: var(--royal); }
-  .nav-btn.active {
-    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
-    color: var(--gold);
-    border-color: var(--gold);
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
-  }
-  .nav-spacer { flex: 1; }
+    .container { max-width: 1200px; margin: 16px auto; padding: 0 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
-  /* Cards & Layout */
-  .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
-  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; box-shadow: 0 2px 6px rgba(15,23,42,0.04); margin-bottom: 16px;
+    }
+    .card h3 { margin: 0 0 12px; font-size: 16px; color: var(--navy); }
+    .stat-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+    }
+    .stat-box span { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .stat-box strong { display: block; font-size: 22px; color: var(--blue); margin-top: 4px; }
 
-  @media (max-width: 960px) {
-    .grid-2, .grid-4, .grid-5 { grid-template-columns: 1fr; }
-    .form-row { grid-template-columns: 1fr; }
-    .nav-btn { flex: 1 1 auto; text-align: center; }
-  }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { background: var(--navy); color: var(--gold); text-align: left; padding: 9px 10px; }
+    td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; }
+    .table-scroll { overflow-x: auto; }
+    .hidden { display: none !important; }
+    .alert { padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; }
+    .alert-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .action-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px;
+      margin-top: 10px; border-top: 1px dashed var(--border);
+    }
 
-  .card {
-    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
-    border: 1.5px solid var(--border);
-    border-top: 4px solid var(--royal);
-    border-radius: 12px;
-    padding: 18px 20px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-    margin-bottom: 16px;
-  }
-  .card h3 { font-size: 18px; margin-bottom: 4px; }
-  .sub-text { font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px; }
-
-  /* KPI Cards */
-  .kpi-card {
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 12px;
-    padding: 14px 16px;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
-  }
-  .kpi-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
-  .kpi-val { font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 800; margin-top: 5px; }
-
-  /* Form Inputs */
-  label { display: block; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 5px; margin-top: 10px; }
-  input, select {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid #94A3B8;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--navy);
-    background: #FFFFFF;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-  }
-  input:focus, select:focus { outline: none; border-color: #1D4ED8; box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15); }
-
-  /* Action Buttons */
-  .btn-primary {
-    width: 100%;
-    padding: 11px 18px;
-    background: linear-gradient(90deg, #0F172A, #1E3A8A);
-    color: var(--gold);
-    border: 1.5px solid var(--gold);
-    border-radius: 8px;
-    font-weight: 800;
-    font-size: 14px;
-    cursor: pointer;
-    margin-top: 14px;
-  }
-  .btn-primary:hover { background: linear-gradient(90deg, #1E3A8A, #0F172A); color: #FFFFFF; }
-  .btn-secondary {
-    padding: 10px 16px;
-    background: #FFFFFF;
-    color: var(--navy);
-    border: 1.5px solid #94A3B8;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 13.5px;
-    cursor: pointer;
-  }
-  .btn-secondary:hover { background: #F1F5F9; border-color: var(--navy); }
-  .btn-danger {
-    padding: 9px 14px;
-    background: #FEF2F2;
-    color: var(--red);
-    border: 1.5px solid #FCA5A5;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-  }
-  .btn-danger:hover { background: #FEE2E2; }
-  .btn-wa {
-    display: block;
-    width: 100%;
-    text-align: center;
-    background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
-    color: #FFFFFF;
-    font-weight: 700;
-    font-size: 14.5px;
-    padding: 12px;
-    border-radius: 10px;
-    text-decoration: none;
-    margin-top: 10px;
-  }
-
-  /* Info Pills */
-  .pill-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
-  .pill-blue { background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; }
-  .pill-gold { background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700; }
-  .pill-green { background: #ECFDF5; border: 1px solid #6EE7B7; color: #065F46; padding: 8px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 700; margin-top: 10px; }
-
-  /* Tables */
-  .table-wrap {
-    overflow-x: auto;
-    max-height: 440px;
-    border: 1.5px solid var(--navy);
-    border-radius: 10px;
-    background: #FFFFFF;
-    margin-top: 12px;
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  thead th {
-    background: var(--navy);
-    color: var(--gold);
-    padding: 10px 12px;
-    text-align: left;
-    font-weight: 700;
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    border-bottom: 2px solid var(--gold);
-  }
-  tbody td { padding: 9px 12px; border-bottom: 1px solid #E2E8F0; }
-  tbody tr:hover { background-color: #F8FAFC; }
-
-  .section-bar {
-    background: #FFFFFF;
-    border-left: 5px solid var(--royal);
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-family: 'Outfit', sans-serif;
-    font-weight: 700;
-    font-size: 16px;
-    margin: 14px 0 10px 0;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-  }
-  .hidden { display: none !important; }
-  .radio-group { display: flex; gap: 16px; margin-top: 8px; align-items: center; }
-  .radio-group label { margin: 0; display: flex; align-items: center; gap: 6px; cursor: pointer; }
-  .radio-group input { width: auto; }
-  .receipt-box {
-    background: #0F172A;
-    color: #F8FAFC;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12.5px;
-    padding: 14px;
-    border-radius: 10px;
-    white-space: pre-wrap;
-    line-height: 1.5;
-  }
-</style>
+    /* Admin PIN Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px;
+    }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 360px; border-radius: 14px;
+      padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); border-top: 4px solid var(--gold);
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
 
-<!-- ==================== LOGIN SCREEN ==================== -->
-<div id="login-screen" class="login-wrap">
-  <div class="login-hero">
-    <h1>HN COLLECTION</h1>
-    <p>MAIN ROAD, SOHANPUR BAZAR • EXECUTIVE RETAIL POS</p>
-  </div>
-  <div class="login-body">
-    <h3 style="margin-bottom:4px;">Authorized Store Access</h3>
-    <p class="sub-text">Sign in with your store credentials to manage billing &amp; inventory.</p>
-    <label>Shop User ID</label>
-    <input type="text" id="login-user" placeholder="HN COLLECTION" onfocus="this.select()">
-    <label>Access Password</label>
-    <input type="password" id="login-pass" placeholder="••••••••" onfocus="this.select()" onkeydown="if(event.key==='Enter') handleLogin()">
-    <button class="btn-primary" onclick="handleLogin()">Unlock Store Dashboard →</button>
-    <p id="login-err" style="color:#DC2626; font-size:13px; font-weight:700; margin-top:10px;"></p>
-    <p style="text-align:center; color:#64748B; font-size:11.5px; margin-top:14px;">🌐 Anywhere Access • Cloud Sync + Local Storage</p>
+<!-- ==================== SINGLE SHOP LOGIN SCREEN ==================== -->
+<div id="authScreen" class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <h1 id="loginTitle">🪑 HN COLLECTION</h1>
+      <p id="loginSubtitle">Main Road, Sohanpur Bazar • Retail Billing & Inventory</p>
+    </div>
+
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>Shop User ID</label>
+        <input type="text" id="loginUserId" value="HN COLLECTION" required />
+      </div>
+      <div class="form-group">
+        <label>Access Password</label>
+        <div class="input-wrap">
+          <input type="password" id="loginPassword" placeholder="Enter password" required />
+          <button type="button" class="eye-btn" onclick="togglePass('loginPassword')" title="Show/Hide Password">👁️</button>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-bottom:14px;">
+        <button type="button" class="link-btn" onclick="toggleForgot(true)">Forgot / Reset Password?</button>
+      </div>
+      <button type="submit" class="btn btn-primary">🔐 Login to Store POS →</button>
+    </form>
+
+    <form id="forgotForm" class="hidden" onsubmit="handleForgot(event)">
+      <div class="alert alert-info">Enter your <b>Admin Security PIN</b> (Default PIN: <code>2015</code>) to set a new password.</div>
+      <div class="form-group">
+        <label>Admin Security PIN</label>
+        <input type="text" id="fpPin" placeholder="Enter security PIN" required />
+      </div>
+      <div class="form-group">
+        <label>New Password</label>
+        <div class="input-wrap">
+          <input type="password" id="fpNewPass" placeholder="Enter new password" required />
+          <button type="button" class="eye-btn" onclick="togglePass('fpNewPass')">👁️</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Save New Password</button>
+      <div style="text-align:center; margin-top:12px;">
+        <button type="button" class="link-btn" onclick="toggleForgot(false)">← Back to Login</button>
+      </div>
+    </form>
   </div>
 </div>
 
-<!-- ==================== MAIN APP ==================== -->
-<div id="main-app" class="container hidden">
-  <div class="exec-banner">
-    <div>
-      <h1>HN COLLECTION — RETAIL MANAGEMENT SYSTEM</h1>
-      <p>📍 Main Road, Sohanpur Bazar &nbsp;•&nbsp; Proprietor: <strong>Irfan Ahmad</strong> &nbsp;•&nbsp; 📅 <span id="today-date"></span></p>
-    </div>
-    <div class="badge-group">
-      <span id="low-stock-badge" class="badge-low hidden">⚠️ 0 Low Stock</span>
-      <span id="sync-status-badge" class="badge-online">● LOCAL STORAGE READY</span>
-    </div>
-  </div>
-
-  <!-- Navigation Bar -->
-  <div class="nav-bar">
-    <button class="nav-btn active" id="tab-btn-sell" onclick="switchTab('sell')">🧾 Sell Invoice</button>
-    <button class="nav-btn" id="tab-btn-inv" onclick="switchTab('inv')">📦 Inventory &amp; Products</button>
-    <button class="nav-btn" id="tab-btn-sales" onclick="switchTab('sales')">📊 Sales Register &amp; Profit</button>
-    <button class="nav-btn" id="tab-btn-reset" onclick="switchTab('reset')">⚙️ Cloud Sync &amp; Backup</button>
-    <div class="nav-spacer"></div>
-    <button class="nav-btn" onclick="pullFromCloud(true)">🔄 Sync Now</button>
-    <button class="nav-btn" onclick="lockApp()">🔒 Lock</button>
-  </div>
-
-  <!-- ==================== PAGE 1: SELL INVOICE ==================== -->
-  <div id="page-sell">
-    <div class="grid-2">
-      <div class="card">
-        <h3>Create Paid Customer Invoice</h3>
-        <p class="sub-text">Enter customer details and select items from inventory</p>
-        <div class="form-row">
-          <div>
-            <label>Customer Name</label>
-            <input type="text" id="cust-name" placeholder="Walk-in Customer" onfocus="this.select()">
-          </div>
-          <div>
-            <label>WhatsApp Number (10-digit)</label>
-            <input type="text" id="cust-phone" placeholder="e.g. 9835012345" onfocus="this.select()">
-          </div>
+<!-- ==================== ADMIN PIN UNLOCK MODAL ==================== -->
+<div id="pinModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div style="font-size:32px; margin-bottom:6px;">🔐</div>
+    <h3 style="margin:0 0 6px; color:var(--navy);">Admin Security PIN Required</h3>
+    <p style="margin:0 0 14px; font-size:12px; color:var(--muted);">
+      Inventory, Purchase Rates, Profit & Settings are locked. Enter Admin PIN to unlock.
+    </p>
+    <form onsubmit="verifyAdminPin(event)">
+      <div class="form-group">
+        <div class="input-wrap">
+          <input type="password" id="adminPinInput" placeholder="Enter Admin PIN" style="text-align:center; font-size:18px; letter-spacing:4px;" required />
+          <button type="button" class="eye-btn" onclick="togglePass('adminPinInput')">👁️</button>
         </div>
-
-        <label>Search &amp; Select Product</label>
-        <select id="sell-product-select" onchange="onSelectSellProduct()"></select>
-
-        <div class="pill-row">
-          <span class="pill-blue" id="sell-stock-pill">In Stock: 0 Units</span>
-          <span class="pill-gold" id="sell-guar-pill">Warranty: NO GUARANTEE</span>
-        </div>
-
-        <div class="form-row">
-          <div>
-            <label>Quantity</label>
-            <input type="number" id="sell-qty" min="1" value="1" oninput="updateLineSubtotal()" onfocus="this.select()">
-          </div>
-          <div>
-            <label>Selling Rate (₹)</label>
-            <input type="number" id="sell-rate" min="0" step="10" value="0" oninput="updateLineSubtotal()" onfocus="this.select()">
-          </div>
-        </div>
-
-        <div style="text-align:right; margin-top:12px; font-weight:700;">
-          Item Subtotal: <span class="mono" style="font-size:20px; color:#1E1B4B;" id="line-subtotal">₹0.00</span>
-        </div>
-
-        <button class="btn-primary" onclick="addToCart()">➕ Add Item to Invoice</button>
       </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-outline" style="flex:1;" onclick="closePinModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary" style="flex:1;">Unlock Admin</button>
+      </div>
+    </form>
+  </div>
+</div>
 
-      <div class="card">
-        <h3>Live Invoice Summary</h3>
-        <p class="sub-text">Review items, enter paid amount, and generate bill</p>
+<!-- ==================== MAIN POS DASHBOARD ==================== -->
+<div id="posApp" class="hidden">
+  <div class="topbar">
+    <div>
+      <h2 id="hdrShopName">HN COLLECTION — RETAIL MANAGEMENT SYSTEM</h2>
+      <small id="hdrShopMeta">📍 Main Road, Sohanpur Bazar • Proprietor: Irfan Ahmad • 📞 8004642205</small>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+      <span id="adminBadge" class="badge">🛡️ STAFF BILLING MODE</span>
+      <span id="syncBadge" class="badge">☁️ LOCAL ONLY</span>
+      <button id="adminLockToggleBtn" class="btn btn-outline" style="padding:6px 10px; font-size:12px;" onclick="toggleAdminLock()">🔓 Unlock Admin</button>
+      <button class="btn btn-outline" style="padding:6px 10px; font-size:12px;" onclick="pullFromCloud(true)">🔄 Sync</button>
+      <button class="btn btn-gold" style="padding:6px 10px; font-size:12px;" onclick="logoutShop()">🚪 Logout</button>
+    </div>
+  </div>
 
-        <div id="empty-cart-msg" class="pill-blue" style="margin-top:8px;">Your invoice cart is currently empty. Add items from the left panel.</div>
+  <div class="nav-bar">
+    <button id="nav-sell" class="nav-btn active" onclick="requestTab('sell', this)">🧾 Sell Invoice</button>
+    <button id="nav-inventory" class="nav-btn locked-tab" onclick="requestTab('inventory', this)">🔒 Inventory & Products</button>
+    <button id="nav-sales" class="nav-btn locked-tab" onclick="requestTab('sales', this)">🔒 Sales Register & Profit</button>
+    <button id="nav-cloud" class="nav-btn locked-tab" onclick="requestTab('cloud', this)">🔒 Cloud Sync & Backup</button>
+    <button id="nav-settings" class="nav-btn locked-tab" onclick="requestTab('settings', this)">🔒 Shop Details & PIN</button>
+  </div>
 
-        <div id="cart-area" class="hidden">
-          <div class="table-wrap" style="max-height:240px;">
+  <div class="container">
+    <!-- TAB 1: SELL INVOICE (ALWAYS ACCESSIBLE) -->
+    <div id="tab-sell" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Create Paid Customer Invoice</h3>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Customer Name</label>
+              <input type="text" id="custName" placeholder="Walk-in Customer" />
+            </div>
+            <div class="form-group">
+              <label>WhatsApp Number (10-digit)</label>
+              <input type="tel" id="custPhone" placeholder="e.g. 9835012345" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Select Product from Inventory</label>
+            <select id="sellProductSelect" onchange="onSelectSellProduct()"></select>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Quantity</label>
+              <input type="number" id="sellQty" value="1" min="1" />
+            </div>
+            <div class="form-group">
+              <label>Selling Rate (₹)</label>
+              <input type="number" id="sellRate" step="0.01" />
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="addToCart()">+ Add Item to Invoice</button>
+        </div>
+
+        <div class="card">
+          <h3>Live Invoice Summary</h3>
+          <div class="table-scroll">
             <table>
               <thead>
-                <tr>
-                  <th>Item</th>
-                  <th>Qty</th>
-                  <th>Rate (₹)</th>
-                  <th>Guarantee</th>
-                  <th>Amount (₹)</th>
-                  <th></th>
-                </tr>
+                <tr><th>Item</th><th>Qty</th><th>Rate</th><th>Guarantee</th><th>Amount</th><th></th></tr>
               </thead>
-              <tbody id="cart-tbody"></tbody>
+              <tbody id="cartBody"></tbody>
             </table>
           </div>
-
-          <div style="text-align:right; margin-top:12px; font-weight:700;">
-            Calculated Bill Total: <span class="mono" style="font-size:20px; color:#1E1B4B;" id="calc-bill-total">₹0.00</span>
-          </div>
-
-          <div class="form-row">
-            <div>
-              <label>Customer Paid Total (₹)</label>
-              <input type="number" id="cust-paid-total" min="0" step="10" onfocus="this.select()">
+          <h3 style="text-align:right; margin-top:12px;">Total: ₹<span id="cartTotal">0.00</span></h3>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Customer Paid Amount (₹)</label>
+              <input type="number" id="paidAmount" step="0.01" />
             </div>
-            <div>
-              <label>Payment Received In</label>
-              <div class="radio-group">
-                <label><input type="radio" name="pay-mode" value="Cash" checked> 💵 Cash</label>
-                <label><input type="radio" name="pay-mode" value="Online"> 📱 Online</label>
-              </div>
+            <div class="form-group">
+              <label>Payment Mode</label>
+              <select id="payMode">
+                <option value="Cash">💵 Cash</option>
+                <option value="Online / UPI">📱 Online / UPI</option>
+              </select>
             </div>
           </div>
-
-          <div style="margin-top:12px;">
-            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:600;">
-              <input type="checkbox" id="auto-wa-check" checked style="width:auto;">
-              📲 Auto-open WhatsApp on save
-            </label>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-outline" style="flex:1;" onclick="clearCart()">🗑️ Clear Cart</button>
+            <button class="btn btn-green" style="flex:2;" onclick="generateInvoice()">✅ Generate Paid Invoice</button>
           </div>
 
-          <div class="form-row" style="margin-top:10px;">
-            <button class="btn-secondary" style="margin-top:14px;" onclick="clearCart()">🗑️ Clear Cart</button>
-            <button class="btn-primary" onclick="generatePaidInvoice()">✅ Generate Paid Invoice</button>
+          <div id="lastBillActions" class="action-strip hidden">
+            <button class="btn btn-navy" style="flex:1;" onclick="printBill(lastInvoiceRecord, 'A4')">🖨️ Print A4 Invoice</button>
+            <button class="btn btn-gold" style="flex:1;" onclick="printBill(lastInvoiceRecord, '3INCH')">🧾 Print 3" Thermal</button>
+            <button class="btn btn-green" style="flex:1;" onclick="shareLastWhatsApp()">📲 Send WhatsApp</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Last Receipt Display -->
-    <div id="last-receipt-card" class="card hidden">
-      <div class="grid-2">
-        <div>
-          <h3 id="rec-title">Tax / Retail Invoice</h3>
-          <p class="sub-text">Digital receipt ready for print or WhatsApp</p>
-          <div class="receipt-box" id="rec-text-preview"></div>
-        </div>
-        <div>
-          <h3>🖨️ Print &amp; 📲 WhatsApp Actions</h3>
-          <p class="sub-text">Customer copy excludes internal purchase rate &amp; profit</p>
-          <button class="btn-primary" onclick="printLastInvoice()">🖨️ Print Customer Invoice</button>
-          <a id="rec-wa-link" href="#" target="HN_WhatsApp_Session" class="btn-wa">📲 Send Bill on WhatsApp</a>
-        </div>
+    <!-- TAB 2: INVENTORY & PRODUCTS (ADMIN PIN PROTECTED) -->
+    <div id="tab-inventory" class="tab-panel hidden">
+      <div class="grid-3">
+        <div class="stat-box"><span>Total Items (SKUs)</span><strong id="statSkus">0</strong></div>
+        <div class="stat-box"><span>Total Available Units</span><strong id="statUnits">0</strong></div>
+        <div class="stat-box"><span>Total Stock Cost Value</span><strong id="statValue">₹0.00</strong></div>
       </div>
-    </div>
-  </div>
 
-  <!-- ==================== PAGE 2: INVENTORY & PRODUCTS ==================== -->
-  <div id="page-inv" class="hidden">
-    <div class="grid-4">
-      <div class="kpi-card" style="border-left:5px solid #38BDF8;">
-        <div class="kpi-label">📦 Total Items (SKUs)</div>
-        <div class="kpi-val" id="inv-kpi-skus" style="color:#0369A1;">0</div>
-      </div>
-      <div class="kpi-card" style="border-left:5px solid #34D399;">
-        <div class="kpi-label">🪑 Total Available Units</div>
-        <div class="kpi-val" id="inv-kpi-units" style="color:#047857;">0</div>
-      </div>
-      <div class="kpi-card" style="border-left:5px solid #60A5FA;">
-        <div class="kpi-label">💰 Total Stock Cost Value</div>
-        <div class="kpi-val" id="inv-kpi-cost" style="color:#1E3A8A;">₹0.00</div>
-      </div>
-      <div class="kpi-card" style="border-left:5px solid #FACC15;">
-        <div class="kpi-label">📈 Potential Sale Value</div>
-        <div class="kpi-val" id="inv-kpi-sale" style="color:#B45309;">₹0.00</div>
-      </div>
-    </div>
-
-    <div class="grid-2">
       <div class="card">
-        <h3>➕ Add New Stock Product</h3>
-        <p class="sub-text">Adding an existing product name automatically adds to its stock</p>
-        <div class="form-row">
-          <div>
-            <label>Product Name *</label>
-            <input type="text" id="add-p-name" placeholder="e.g. Nilkamal Arm Chair" onfocus="this.select()">
+        <h3>+ Add / Restock Chair & Product (Same name auto-adds to stock)</h3>
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Brand & Product Name *</label>
+            <input type="text" id="prodName" list="existingProdList" placeholder="e.g. Nilkamal Arm Chair" />
+            <datalist id="existingProdList"></datalist>
           </div>
-          <div>
+          <div class="form-group">
             <label>Quantity to Add *</label>
-            <input type="number" id="add-p-qty" min="1" placeholder="e.g. 10" onfocus="this.select()">
+            <input type="number" id="prodQty" placeholder="e.g. 10" />
           </div>
-        </div>
-        <div class="form-row">
-          <div>
-            <label>Purchase Rate per Unit (₹) *</label>
-            <input type="number" id="add-p-buy" min="0" step="1" placeholder="0.00" oninput="calcEstProfit()" onfocus="this.select()">
+          <div class="form-group">
+            <label>Purchase Rate (₹) *</label>
+            <input type="number" id="prodBuy" step="0.01" placeholder="0.00" />
           </div>
-          <div>
-            <label>Selling Rate per Unit (₹) *</label>
-            <input type="number" id="add-p-sell" min="0" step="1" placeholder="0.00" oninput="calcEstProfit()" onfocus="this.select()">
+          <div class="form-group">
+            <label>Selling Rate (₹) *</label>
+            <input type="number" id="prodSell" step="0.01" placeholder="0.00" />
           </div>
-        </div>
-        <div class="form-row">
-          <div>
+          <div class="form-group">
             <label>Guarantee / Warranty</label>
-            <input type="text" id="add-p-guar" placeholder="e.g. 1 Year Guarantee" onfocus="this.select()">
+            <input type="text" id="prodGuar" placeholder="e.g. 1 Year Guarantee" />
           </div>
-          <div>
-            <label>&nbsp;</label>
-            <div class="pill-green" id="est-unit-profit">Estimated Unit Profit: ₹0.00</div>
+          <div class="form-group" style="display:flex; align-items:flex-end;">
+            <button class="btn btn-primary" onclick="saveProduct()">💾 Save Product to Inventory</button>
           </div>
         </div>
-        <button class="btn-primary" onclick="saveNewProduct()">💾 Save Product to Inventory</button>
       </div>
 
       <div class="card">
-        <h3>✏️ Edit or Remove Existing Item</h3>
-        <p class="sub-text">Modify rates, adjust stock count, or remove a product</p>
-        <label>Select Product</label>
-        <select id="edit-p-select" onchange="loadEditProduct()"></select>
-        <div class="form-row">
-          <div>
-            <label>Available Stock</label>
-            <input type="number" id="edit-p-qty" min="0" onfocus="this.select()">
-          </div>
-          <div>
-            <label>Guarantee</label>
-            <input type="text" id="edit-p-guar" onfocus="this.select()">
-          </div>
-        </div>
-        <div class="form-row">
-          <div>
-            <label>Purchase Rate (₹)</label>
-            <input type="number" id="edit-p-buy" min="0" step="1" onfocus="this.select()">
-          </div>
-          <div>
-            <label>Sell Rate (₹)</label>
-            <input type="number" id="edit-p-sell" min="0" step="1" onfocus="this.select()">
-          </div>
-        </div>
-        <div class="form-row">
-          <button class="btn-primary" onclick="updateExistingProduct()">🔄 Update Details</button>
-          <button class="btn-danger" style="margin-top:14px;" onclick="deleteExistingProduct()">🗑️ Delete Product</button>
+        <h3>Current Inventory Ledger</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Product Name</th><th>Purchased</th><th>Sold</th><th>Available</th><th>Buy Rate</th><th>Sell Rate</th><th>Guarantee</th><th>Action</th></tr>
+            </thead>
+            <tbody id="invBody"></tbody>
+          </table>
         </div>
       </div>
     </div>
 
-    <div class="section-bar">📋 Current Inventory Ledger</div>
-    <div class="card">
-      <input type="text" id="inv-search" placeholder="🔍 Filter Inventory by Product Name..." oninput="renderInventoryTable()" onfocus="this.select()">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Product Name</th>
-              <th>Total Purchased</th>
-              <th>Sold (-)</th>
-              <th>Available Stock</th>
-              <th>Purchase Rate (₹)</th>
-              <th>Sell Rate (₹)</th>
-              <th>Guarantee</th>
-              <th>Unit Profit (₹)</th>
-              <th>Stock Value (₹)</th>
-            </tr>
-          </thead>
-          <tbody id="inv-tbody"></tbody>
-        </table>
+    <!-- TAB 3: SALES REGISTER (ADMIN PIN PROTECTED) -->
+    <div id="tab-sales" class="tab-panel hidden">
+      <div class="grid-3">
+        <div class="stat-box"><span>Total Invoices</span><strong id="statInvoices">0</strong></div>
+        <div class="stat-box"><span>Total Revenue</span><strong id="statRevenue">₹0.00</strong></div>
+        <div class="stat-box"><span>Total Net Profit</span><strong id="statProfit">₹0.00</strong></div>
       </div>
-    </div>
-  </div>
-
-  <!-- ==================== PAGE 3: SALES REGISTER & MONTHLY REPORT ==================== -->
-  <div id="page-sales" class="hidden">
-    <div class="card">
-      <div class="form-row" style="align-items:center;">
-        <div>
-          <label style="margin-top:0;">📆 Select Reporting Period (Month-wise)</label>
-          <select id="month-filter-select" onchange="renderSalesPage()"></select>
-        </div>
-        <div style="padding-top:18px;">
-          <span class="pill-blue" id="active-period-badge">Active Statement Period: All Months (Overall)</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="grid-5">
-      <div class="kpi-card" style="border-left:5px solid #38BDF8;">
-        <div class="kpi-label">💰 Total Revenue</div>
-        <div class="kpi-val" id="sales-kpi-rev" style="color:#0369A1;">₹0.00</div>
-      </div>
-      <div class="kpi-card" style="border-left:5px solid #FBBF24;">
-        <div class="kpi-label">💵 Cash Collection</div>
-        <div class="kpi-val" id="sales-kpi-cash" style="color:#B45309;">₹0.00</div>
-      </div>
-      <div class="kpi-card" style="border-left:5px solid #60A5FA;">
-        <div class="kpi-label">📱 Online Collection</div>
-        <div class="kpi-val" id="sales-kpi-online" style="color:#1D4ED8;">₹0.00</div>
-      </div>
-      <div class="kpi-card" style="border-left:5px solid #34D399;">
-        <div class="kpi-label">📈 Net Profit Earned</div>
-        <div class="kpi-val" id="sales-kpi-prof" style="color:#047857;">₹0.00</div>
-      </div>
-      <div class="kpi-card" style="border-left:5px solid #818CF8;">
-        <div class="kpi-label">🎯 Net Profit Margin</div>
-        <div class="kpi-val" id="sales-kpi-margin" style="color:#4338CA;">0.0%</div>
-      </div>
-    </div>
-
-    <div class="section-bar" id="cash-online-heading">💳 Cash vs Online Payment Summary</div>
-    <div class="table-wrap" style="margin-bottom:18px;">
-      <table>
-        <thead>
-          <tr>
-            <th>Payment Mode</th>
-            <th style="text-align:center;">Total Invoices</th>
-            <th style="text-align:right;">Total Amount Received (₹)</th>
-            <th style="text-align:right;">Net Profit (₹)</th>
-          </tr>
-        </thead>
-        <tbody id="cash-online-tbody"></tbody>
-      </table>
-    </div>
-
-    <div class="section-bar">📆 Month-wise Sales &amp; Profit Summary</div>
-    <div class="card">
-      <div class="table-wrap" style="margin-top:0;">
-        <table>
-          <thead>
-            <tr>
-              <th>Month</th>
-              <th style="text-align:center;">Total Invoices</th>
-              <th style="text-align:center;">Units Sold</th>
-              <th style="text-align:right;">Cash Sales (₹)</th>
-              <th style="text-align:right;">Online Sales (₹)</th>
-              <th style="text-align:right;">Total Sales (₹)</th>
-              <th style="text-align:right;">Net Profit (₹)</th>
-            </tr>
-          </thead>
-          <tbody id="monthly-summary-tbody"></tbody>
-        </table>
-      </div>
-      <button class="btn-secondary" style="margin-top:12px;" onclick="exportMonthlyCSV()">📥 Download Month-wise Summary (Excel/CSV)</button>
-    </div>
-
-    <div class="section-bar">🧾 Detailed Invoice Register</div>
-    <div class="card">
-      <div class="form-row">
-        <div>
-          <input type="text" id="sales-search" placeholder="🔍 Search Customer, Invoice No, or Product..." oninput="renderSalesPage()" onfocus="this.select()">
-        </div>
-        <div style="display:flex; gap:10px;">
-          <select id="sales-mode-filter" onchange="renderSalesPage()">
-            <option value="All">All Modes (Cash + Online)</option>
-            <option value="Cash">Cash Only</option>
-            <option value="Online">Online Only</option>
-          </select>
-          <button class="btn-secondary" style="white-space:nowrap;" onclick="exportSalesCSV()">📥 Export CSV</button>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Invoice No</th>
-              <th>Date</th>
-              <th>Customer Name</th>
-              <th>Product</th>
-              <th>Qty</th>
-              <th>Purchase (₹)</th>
-              <th>Sell (₹)</th>
-              <th>Paid (₹)</th>
-              <th>Profit (₹)</th>
-              <th>Mode</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="sales-tbody"></tbody>
-        </table>
-      </div>
-
-      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-        <select id="past-inv-select" style="max-width:280px;"></select>
-        <button class="btn-secondary" onclick="reprintPastInvoice()">🖨️ Print Selected Invoice</button>
-        <button class="btn-secondary" onclick="resendPastWhatsApp()">📲 Send on WhatsApp</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== PAGE 4: CLOUD SYNC, BACKUP & RESET ==================== -->
-  <div id="page-reset" class="hidden">
-    <div class="card" style="border-top-color:#10B981;">
-      <h3>☁️ Multi-Device Cloud Sync (Google Sheet Web App URL)</h3>
-      <p class="sub-text">Connect your Google Apps Script Web App URL so mobile and laptop automatically share the exact same live data.</p>
-      <label>Google Apps Script Web App URL</label>
-      <input type="text" id="cloud-url-input" placeholder="https://script.google.com/macros/s/.../exec" onfocus="this.select()">
-      <div class="form-row">
-        <button class="btn-primary" onclick="saveCloudUrl()">🔗 Save &amp; Sync With Cloud</button>
-        <button class="btn-secondary" style="margin-top:14px;" onclick="pushToCloud()">⬆️ Push Current Data to Cloud</button>
-      </div>
-    </div>
-
-    <div class="grid-2">
       <div class="card">
-        <h3>💾 Permanent File Backup &amp; Restore</h3>
-        <p class="sub-text">Download a complete backup file of your products and sales, or restore it anytime on any device.</p>
-        <button class="btn-primary" onclick="downloadFullBackup()">⬇️ Download Full Store Backup (.JSON)</button>
-        <hr style="margin:18px 0; border:none; border-top:1px solid #CBD5E1;">
-        <label>Restore From Backup File (.JSON)</label>
-        <input type="file" id="restore-file-input" accept=".json">
-        <button class="btn-secondary" style="margin-top:10px; width:100%;" onclick="restoreFullBackup()">⬆️ Restore Backup Data</button>
-      </div>
-
-      <div class="card" style="border-top-color:#DC2626;">
-        <h3>⚠️ System Reset (Password Protected)</h3>
-        <p class="sub-text">Always download a backup before clearing records.</p>
-        <label>Enter Reset Password</label>
-        <input type="password" id="reset-pass-input" placeholder="HN@2015" onfocus="this.select()">
-        <div class="form-row" style="margin-top:10px;">
-          <button class="btn-secondary" onclick="resetSalesOnly()">🧹 Clear Sales Only</button>
-          <button class="btn-danger" onclick="factoryResetAll()">🔥 Wipe Everything (All Zero)</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0;">Sales Register</h3>
+          <button class="btn btn-outline" onclick="exportCSV()">📥 Export CSV</button>
         </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Product</th><th>Qty</th><th>Paid</th><th>Profit</th><th>Mode</th><th>Re-Print</th></tr>
+            </thead>
+            <tbody id="salesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: CLOUD SYNC (ADMIN PIN PROTECTED) -->
+    <div id="tab-cloud" class="tab-panel hidden">
+      <div class="card">
+        <h3>☁️ Google Sheet Cloud Sync (HN_Collection_POS_DB)</h3>
+        <p style="font-size:13px; color:var(--muted);">Keep your mobile & laptop synced with your Google Sheet.</p>
+        <div class="form-group">
+          <label>Google Apps Script Web App URL</label>
+          <input type="url" id="cloudUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-primary" style="width:auto;" onclick="saveCloudUrl()">🔗 Save & Sync With Cloud</button>
+          <button class="btn btn-green" onclick="pushToCloud(true)">⬆️ Push Current Data to Cloud</button>
+          <button class="btn btn-outline" onclick="pullFromCloud(true)">⬇️ Pull / Load Data from Cloud</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: SHOP DETAILS & ADMIN PIN SETTINGS (ADMIN PIN PROTECTED) -->
+    <div id="tab-settings" class="tab-panel hidden">
+      <div class="card">
+        <h3>🏪 Edit Shop Details, Admin Security PIN & Login Password</h3>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Shop Name</label>
+            <input type="text" id="setShopName" />
+          </div>
+          <div class="form-group">
+            <label>Shop Address</label>
+            <input type="text" id="setAddress" />
+          </div>
+          <div class="form-group">
+            <label>Proprietor Name</label>
+            <input type="text" id="setOwner" />
+          </div>
+          <div class="form-group">
+            <label>Shop Contact Number(s)</label>
+            <input type="text" id="setPhone" />
+          </div>
+          <div class="form-group">
+            <label>Login User ID</label>
+            <input type="text" id="setUserId" />
+          </div>
+          <div class="form-group">
+            <label>Admin Security PIN (Unlocks Inventory, Profit & Reset)</label>
+            <div class="input-wrap">
+              <input type="password" id="setPin" />
+              <button type="button" class="eye-btn" onclick="togglePass('setPin')">👁️</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Change Login Password (Leave blank to keep current)</label>
+            <div class="input-wrap">
+              <input type="password" id="setNewPass" placeholder="Enter new password" />
+              <button type="button" class="eye-btn" onclick="togglePass('setNewPass')">👁️</button>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:auto;" onclick="saveSettings()">💾 Save Shop Settings & PIN</button>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-// ==========================================
-// CREDENTIALS & STORAGE KEYS
-// ==========================================
-const SHOP_USER = "HN COLLECTION";
-const SHOP_PASS = "HN@2015";
-const MASTER_RESET = "HN@2015";
-const KEY_PRODUCTS = "hn_pos_products_v1";
-const KEY_SALES = "hn_pos_sales_v1";
-const KEY_CLOUD_URL = "hn_pos_cloud_url_v1";
+  const SETTINGS_KEY = "hn_shop_settings_v1";
+  const DATA_KEY = "hn_pos_data_v1";
+  const SESSION_KEY = "hn_pos_logged_in_v1";
 
-let products = JSON.parse(localStorage.getItem(KEY_PRODUCTS) || "[]");
-let sales = JSON.parse(localStorage.getItem(KEY_SALES) || "[]");
-let cloudUrl = localStorage.getItem(KEY_CLOUD_URL) || "";
-let cart = [];
-let lastReceipt = null;
+  let isAdminUnlocked = false;
+  let pendingTab = null;
 
-function saveData() {
-  localStorage.setItem(KEY_PRODUCTS, JSON.stringify(products));
-  localStorage.setItem(KEY_SALES, JSON.stringify(sales));
-  updateLowStockBadge();
-  if (cloudUrl) pushToCloud(true);
-}
-
-async function pushToCloud(silent = false) {
-  if (!cloudUrl) {
-    if (!silent) alert("Please enter and save a Cloud Sync URL first.");
-    return;
+  function getSettings() {
+    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
+    if (saved) return saved;
+    const def = {
+      shopName: "HN COLLECTION",
+      address: "Main Road, Sohanpur Bazar",
+      owner: "Irfan Ahmad",
+      phone: "8004642205 / 7571860565",
+      userId: "HN COLLECTION",
+      password: "HN@2015",
+      pin: "2015",
+      cloudUrl: ""
+    };
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(def));
+    return def;
   }
-  const badge = document.getElementById("sync-status-badge");
-  badge.textContent = "⏳ SYNCING...";
-  try {
-    await fetch(cloudUrl, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({ products, sales, updated_at: new Date().toISOString() })
-    });
-    badge.textContent = "☁️ CLOUD SYNCED";
-    if (!silent) alert("✅ Store data synced to Google Cloud!");
-  } catch (err) {
-    badge.textContent = "⚠️ OFFLINE SAVED";
-  }
-}
 
-async function pullFromCloud(notify = false) {
-  if (!cloudUrl) {
-    document.getElementById("sync-status-badge").textContent = "● LOCAL STORAGE ACTIVE";
-    return;
+  function saveSettingsObj(obj) {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(obj));
   }
-  const badge = document.getElementById("sync-status-badge");
-  badge.textContent = "⏳ LOADING CLOUD...";
-  try {
-    const res = await fetch(cloudUrl);
-    const data = await res.json();
-    if (Array.isArray(data.products) && Array.isArray(data.sales)) {
-      products = data.products;
-      sales = data.sales;
-      localStorage.setItem(KEY_PRODUCTS, JSON.stringify(products));
-      localStorage.setItem(KEY_SALES, JSON.stringify(sales));
-      refreshAllViews();
-      badge.textContent = "☁️ CLOUD SYNCED";
-      if (notify) alert("✅ Latest data loaded from Cloud!");
+
+  function getShopData() {
+    const raw = localStorage.getItem(DATA_KEY);
+    return raw ? JSON.parse(raw) : { products: [], sales: [] };
+  }
+
+  function setShopData(data, autoPush = true) {
+    localStorage.setItem(DATA_KEY, JSON.stringify(data));
+    renderAll();
+    if (autoPush) pushToCloud(false);
+  }
+
+  // ==================== AUTH & ADMIN PIN LOCK ====================
+  function togglePass(id) {
+    const el = document.getElementById(id);
+    el.type = el.type === "password" ? "text" : "password";
+  }
+
+  function toggleForgot(show) {
+    document.getElementById("loginForm").classList.toggle("hidden", show);
+    document.getElementById("forgotForm").classList.toggle("hidden", !show);
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const s = getSettings();
+    const uid = document.getElementById("loginUserId").value.trim().toUpperCase();
+    const pass = document.getElementById("loginPassword").value;
+    if (uid !== s.userId.toUpperCase() || pass !== s.password) {
+      alert("❌ Wrong User ID or Password!");
+      return;
     }
-  } catch (err) {
-    badge.textContent = "⚠️ OFFLINE MODE";
-    if (notify) alert("Could not reach Cloud right now. Using local device data.");
+    sessionStorage.setItem(SESSION_KEY, "1");
+    isAdminUnlocked = false; // Always start in locked Staff Billing mode
+    openApp();
   }
-}
 
-function saveCloudUrl() {
-  cloudUrl = document.getElementById("cloud-url-input").value.trim();
-  localStorage.setItem(KEY_CLOUD_URL, cloudUrl);
-  if (cloudUrl) {
-    pullFromCloud(true);
-  } else {
-    document.getElementById("sync-status-badge").textContent = "● LOCAL STORAGE ACTIVE";
-    alert("Cloud Sync URL cleared.");
+  function handleForgot(e) {
+    e.preventDefault();
+    const s = getSettings();
+    const pin = document.getElementById("fpPin").value.trim();
+    const newPass = document.getElementById("fpNewPass").value;
+    if (pin !== s.pin) {
+      alert("❌ Incorrect Admin Security PIN!");
+      return;
+    }
+    s.password = newPass;
+    saveSettingsObj(s);
+    alert("✅ Password updated! Please login now.");
+    toggleForgot(false);
   }
-}
 
-function formatDateDisplay(d = new Date()) {
-  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const dd = String(d.getDate()).padStart(2, "0");
-  return `${dd}-${months[d.getMonth()]}-${d.getFullYear()}`;
-}
-
-function getMonthLabel(dateStr) {
-  const parts = String(dateStr).split("-");
-  if (parts.length === 3) return `${parts[1]}-${parts[2]}`;
-  return "Unknown";
-}
-
-function getMonthSortKey(monthLabel) {
-  const months = {Jan:"01",Feb:"02",Mar:"03",Apr:"04",May:"05",Jun:"06",Jul:"07",Aug:"08",Sep:"09",Oct:"10",Nov:"11",Dec:"12"};
-  const [m, y] = monthLabel.split("-");
-  return `${y || "0000"}-${months[m] || "00"}`;
-}
-
-// ==========================================
-// LOGIN & NAVIGATION
-// ==========================================
-function handleLogin() {
-  const u = document.getElementById("login-user").value.trim();
-  const p = document.getElementById("login-pass").value.trim();
-  if (u === SHOP_USER && p === SHOP_PASS) {
-    document.getElementById("login-screen").classList.add("hidden");
-    document.getElementById("main-app").classList.remove("hidden");
-    document.getElementById("today-date").textContent = formatDateDisplay();
-    document.getElementById("cloud-url-input").value = cloudUrl;
-    refreshAllViews();
-    if (cloudUrl) pullFromCloud(false);
-  } else {
-    document.getElementById("login-err").textContent = "Authentication Failed: Invalid Shop User ID or Password.";
+  function logoutShop() {
+    sessionStorage.removeItem(SESSION_KEY);
+    isAdminUnlocked = false;
+    document.getElementById("posApp").classList.add("hidden");
+    document.getElementById("authScreen").classList.remove("hidden");
   }
-}
 
-function lockApp() {
-  cart = [];
-  document.getElementById("main-app").classList.add("hidden");
-  document.getElementById("login-screen").classList.remove("hidden");
-  document.getElementById("login-pass").value = "";
-}
+  function updateAdminUI() {
+    const badge = document.getElementById("adminBadge");
+    const toggleBtn = document.getElementById("adminLockToggleBtn");
+    const protectedTabs = [
+      { id: "nav-inventory", label: "Inventory & Products", icon: "📦" },
+      { id: "nav-sales", label: "Sales Register & Profit", icon: "📊" },
+      { id: "nav-cloud", label: "Cloud Sync & Backup", icon: "☁️" },
+      { id: "nav-settings", label: "Shop Details & PIN", icon: "🏪" }
+    ];
 
-function switchTab(tab) {
-  ["sell", "inv", "sales", "reset"].forEach(t => {
-    document.getElementById(`page-${t}`).classList.add("hidden");
-    document.getElementById(`tab-btn-${t}`).classList.remove("active");
-  });
-  document.getElementById(`page-${tab}`).classList.remove("hidden");
-  document.getElementById(`tab-btn-${tab}`).classList.add("active");
-  refreshAllViews();
-}
-
-function updateLowStockBadge() {
-  const lowCount = products.filter(p => Number(p.qty) <= 3).length;
-  const badge = document.getElementById("low-stock-badge");
-  if (lowCount > 0) {
-    badge.textContent = `⚠️ ${lowCount} Low Stock`;
-    badge.classList.remove("hidden");
-  } else {
-    badge.classList.add("hidden");
+    if (isAdminUnlocked) {
+      badge.textContent = "👑 ADMIN UNLOCKED";
+      badge.classList.add("admin-on");
+      toggleBtn.textContent = "🔒 Lock Admin";
+      protectedTabs.forEach(t => {
+        const el = document.getElementById(t.id);
+        el.textContent = `${t.icon} ${t.label}`;
+        el.classList.remove("locked-tab");
+      });
+    } else {
+      badge.textContent = "🛡️ STAFF BILLING MODE";
+      badge.classList.remove("admin-on");
+      toggleBtn.textContent = "🔓 Unlock Admin";
+      protectedTabs.forEach(t => {
+        const el = document.getElementById(t.id);
+        el.textContent = `🔒 ${t.label}`;
+        el.classList.add("locked-tab");
+      });
+      // Force back to Sell Invoice tab when locked
+      activateTab("sell", document.getElementById("nav-sell"));
+    }
   }
-}
 
-function refreshAllViews() {
-  updateLowStockBadge();
-  populateSellDropdown();
-  renderCart();
-  renderInventoryPage();
-  populateMonthDropdown();
-  renderSalesPage();
-}
-
-// ==========================================
-// PAGE 1: SELL INVOICE LOGIC
-// ==========================================
-function populateSellDropdown() {
-  const sel = document.getElementById("sell-product-select");
-  const available = products.filter(p => Number(p.qty) > 0).sort((a, b) => a.name.localeCompare(b.name));
-  sel.innerHTML = "";
-  if (available.length === 0) {
-    sel.innerHTML = `<option value="">No stock available — Add products in Inventory</option>`;
-    document.getElementById("sell-stock-pill").textContent = "In Stock: 0 Units";
-    document.getElementById("sell-guar-pill").textContent = "Warranty: N/A";
-    document.getElementById("sell-rate").value = 0;
-    updateLineSubtotal();
-    return;
+  function requestTab(name, btn) {
+    if (name === "sell" || isAdminUnlocked) {
+      activateTab(name, btn);
+      return;
+    }
+    pendingTab = { name, btn };
+    openPinModal();
   }
-  available.forEach(p => {
-    const opt = document.createElement("option");
-    opt.value = p.name;
-    opt.textContent = `${p.name} (Stock: ${p.qty})`;
-    sel.appendChild(opt);
-  });
-  onSelectSellProduct();
-}
 
-function onSelectSellProduct() {
-  const name = document.getElementById("sell-product-select").value;
-  const prod = products.find(p => p.name === name);
-  if (!prod) return;
-  document.getElementById("sell-stock-pill").textContent = `In Stock: ${prod.qty} Units`;
-  document.getElementById("sell-guar-pill").textContent = `Warranty: ${prod.guarantee || "NO GUARANTEE"}`;
-  document.getElementById("sell-qty").max = prod.qty;
-  document.getElementById("sell-qty").value = 1;
-  document.getElementById("sell-rate").value = Number(prod.sell_rate).toFixed(2);
-  updateLineSubtotal();
-}
-
-function updateLineSubtotal() {
-  const q = Number(document.getElementById("sell-qty").value || 0);
-  const r = Number(document.getElementById("sell-rate").value || 0);
-  document.getElementById("line-subtotal").textContent = `₹${(q * r).toLocaleString("en-IN", {minimumFractionDigits:2, maximumFractionDigits:2})}`;
-}
-
-function addToCart() {
-  const name = document.getElementById("sell-product-select").value;
-  const prod = products.find(p => p.name === name);
-  if (!prod) return alert("Please select an available product.");
-  const qty = parseInt(document.getElementById("sell-qty").value || 0);
-  const sRate = parseFloat(document.getElementById("sell-rate").value || 0);
-  if (qty <= 0 || qty > prod.qty) return alert(`Invalid quantity. Available stock: ${prod.qty}`);
-
-  cart.push({
-    name: prod.name,
-    qty: qty,
-    purchase_rate: Number(prod.purchase_rate),
-    sell_rate: sRate,
-    total: qty * sRate,
-    guarantee: prod.guarantee || "NO GUARANTEE"
-  });
-  renderCart();
-}
-
-function removeCartItem(idx) {
-  cart.splice(idx, 1);
-  renderCart();
-}
-
-function clearCart() {
-  cart = [];
-  renderCart();
-}
-
-function renderCart() {
-  const emptyMsg = document.getElementById("empty-cart-msg");
-  const cartArea = document.getElementById("cart-area");
-  const tbody = document.getElementById("cart-tbody");
-  if (cart.length === 0) {
-    emptyMsg.classList.remove("hidden");
-    cartArea.classList.add("hidden");
-    return;
+  function activateTab(name, btn) {
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-" + name).classList.remove("hidden");
+    btn.classList.add("active");
   }
-  emptyMsg.classList.add("hidden");
-  cartArea.classList.remove("hidden");
-  tbody.innerHTML = "";
-  let total = 0;
-  cart.forEach((item, idx) => {
-    total += item.total;
-    tbody.innerHTML += `
-      <tr>
-        <td><strong>${item.name}</strong></td>
-        <td>${item.qty}</td>
-        <td>₹${item.sell_rate.toFixed(2)}</td>
-        <td>${item.guarantee}</td>
-        <td><strong>₹${item.total.toFixed(2)}</strong></td>
-        <td><button class="btn-danger" style="padding:4px 8px;" onclick="removeCartItem(${idx})">✕</button></td>
-      </tr>
-    `;
-  });
-  document.getElementById("calc-bill-total").textContent = `₹${total.toLocaleString("en-IN", {minimumFractionDigits:2})}`;
-  document.getElementById("cust-paid-total").value = total.toFixed(2);
-}
 
-function formatIndianPhone(raw) {
-  const digits = String(raw || "").replace(/\D/g, "");
-  if (digits.length === 10) return "91" + digits;
-  if (digits.length === 11 && digits.startsWith("0")) return "91" + digits.slice(1);
-  return digits;
-}
+  function openPinModal() {
+    document.getElementById("adminPinInput").value = "";
+    document.getElementById("pinModal").classList.remove("hidden");
+    setTimeout(() => document.getElementById("adminPinInput").focus(), 50);
+  }
 
-function buildWhatsAppUrl(rec) {
-  const lines = rec.items.map((i, idx) =>
-    `${idx+1}. *${i.name}* (x${i.qty}) @ ₹${i.sell_rate.toFixed(2)} [${i.guarantee}] = *₹${i.total.toFixed(2)}*`
-  ).join("\n");
-  const slip =
-    `*HN COLLECTION*\nMain Road, Sohanpur Bazar\n--------------------------------\n` +
-    `*Invoice No:* ${rec.inv_no}\n*Date:* ${rec.date}\n*Customer:* ${rec.customer}\n` +
-    `*Payment Mode:* ${rec.payment_mode} (PAID)\n--------------------------------\n` +
-    `${lines}\n--------------------------------\n*CUSTOMER PAID TOTAL: ₹${rec.total.toFixed(2)}*\n` +
-    `--------------------------------\nThank You for Shopping With Us!`;
-  const cleanPhone = formatIndianPhone(rec.phone);
-  const enc = encodeURIComponent(slip);
-  const url = cleanPhone ? `https://web.whatsapp.com/send?phone=${cleanPhone}&text=${enc}` : `https://web.whatsapp.com/send?text=${enc}`;
-  return { slip, url };
-}
+  function closePinModal() {
+    document.getElementById("pinModal").classList.add("hidden");
+    pendingTab = null;
+  }
 
-function generatePaidInvoice() {
-  if (cart.length === 0) return;
-  const custName = document.getElementById("cust-name").value.trim() || "Walk-in Customer";
-  const custPhone = document.getElementById("cust-phone").value.trim();
-  const calcTotal = cart.reduce((s, i) => s + i.total, 0);
-  const paidTotal = parseFloat(document.getElementById("cust-paid-total").value || 0);
-  const payMode = document.querySelector('input[name="pay-mode"]:checked').value;
-  const ratio = calcTotal > 0 ? (paidTotal / calcTotal) : 1;
+  function verifyAdminPin(e) {
+    e.preventDefault();
+    const s = getSettings();
+    const entered = document.getElementById("adminPinInput").value.trim();
+    if (entered !== s.pin) {
+      alert("❌ Wrong Admin Security PIN!");
+      document.getElementById("adminPinInput").value = "";
+      return;
+    }
+    isAdminUnlocked = true;
+    const target = pendingTab;
+    closePinModal();
+    updateAdminUI();
+    if (target) {
+      activateTab(target.name, target.btn);
+    }
+  }
 
-  const existingNums = sales
-    .map(s => parseInt(String(s.invoice_no).replace("HNC-", "")))
-    .filter(n => !isNaN(n));
-  const nextNum = existingNums.length > 0 ? Math.max(...existingNums) + 1 : 1;
-  const invNo = `HNC-${nextNum}`;
-  const todayStr = formatDateDisplay();
+  function toggleAdminLock() {
+    if (isAdminUnlocked) {
+      isAdminUnlocked = false;
+      updateAdminUI();
+    } else {
+      pendingTab = null;
+      openPinModal();
+    }
+  }
 
-  cart.forEach(item => {
-    const itemPaid = Math.round(item.total * ratio * 100) / 100;
-    const itemCost = item.purchase_rate * item.qty;
-    const itemProfit = Math.round((itemPaid - itemCost) * 100) / 100;
+  // ==================== APP INIT ====================
+  let cart = [];
+  let lastInvoiceRecord = null;
 
-    sales.push({
-      id: Date.now() + Math.random(),
-      invoice_no: invNo,
-      date: todayStr,
-      customer_name: custName,
-      customer_phone: custPhone,
-      product_name: item.name,
-      qty: item.qty,
-      purchase_rate: item.purchase_rate,
-      sell_rate: item.sell_rate,
-      total_amount: itemPaid,
-      net_profit: itemProfit,
-      guarantee: item.guarantee,
-      payment_mode: payMode
+  function applyBranding() {
+    const s = getSettings();
+    document.title = s.shopName + " — Executive Retail POS";
+    document.getElementById("loginTitle").textContent = "🪑 " + s.shopName;
+    document.getElementById("loginSubtitle").textContent = `${s.address} • Retail Billing & Inventory`;
+    document.getElementById("loginUserId").value = s.userId;
+
+    document.getElementById("hdrShopName").textContent = `${s.shopName} — RETAIL MANAGEMENT SYSTEM`;
+    document.getElementById("hdrShopMeta").textContent = `📍 ${s.address} • Proprietor: ${s.owner} • 📞 ${s.phone}`;
+    document.getElementById("cloudUrlInput").value = s.cloudUrl || "";
+
+    document.getElementById("setShopName").value = s.shopName;
+    document.getElementById("setAddress").value = s.address;
+    document.getElementById("setOwner").value = s.owner;
+    document.getElementById("setPhone").value = s.phone;
+    document.getElementById("setUserId").value = s.userId;
+    document.getElementById("setPin").value = s.pin;
+    document.getElementById("setNewPass").value = "";
+  }
+
+  function openApp() {
+    applyBranding();
+    const s = getSettings();
+    document.getElementById("authScreen").classList.add("hidden");
+    document.getElementById("posApp").classList.remove("hidden");
+    updateAdminUI();
+    updateSyncBadge(!!s.cloudUrl);
+    renderAll();
+    if (s.cloudUrl) pullFromCloud(false);
+  }
+
+  function saveSettings() {
+    const s = getSettings();
+    s.shopName = document.getElementById("setShopName").value.trim() || s.shopName;
+    s.address = document.getElementById("setAddress").value.trim() || s.address;
+    s.owner = document.getElementById("setOwner").value.trim() || s.owner;
+    s.phone = document.getElementById("setPhone").value.trim() || s.phone;
+    s.userId = document.getElementById("setUserId").value.trim().toUpperCase() || s.userId;
+    s.pin = document.getElementById("setPin").value.trim() || s.pin;
+    const np = document.getElementById("setNewPass").value;
+    if (np) s.password = np;
+    saveSettingsObj(s);
+    applyBranding();
+    alert("✅ Shop details & Admin PIN saved!");
+  }
+
+  // ==================== INVENTORY & BILLING ====================
+  function saveProduct() {
+    const name = document.getElementById("prodName").value.trim();
+    const qty = Number(document.getElementById("prodQty").value || 0);
+    const buy = Number(document.getElementById("prodBuy").value || 0);
+    const sell = Number(document.getElementById("prodSell").value || 0);
+    const guar = document.getElementById("prodGuar").value.trim() || "No Guarantee";
+    if (!name || qty <= 0) { alert("Enter product name and quantity."); return; }
+
+    const data = getShopData();
+    const existing = data.products.find(p => p.name.trim().toLowerCase() === name.toLowerCase());
+    if (existing) {
+      existing.qty = Number(existing.qty || 0) + qty;
+      existing.total_purchased = Number(existing.total_purchased || existing.qty) + qty;
+      if (buy > 0) existing.purchase_rate = buy;
+      if (sell > 0) existing.sell_rate = sell;
+      if (guar) existing.guarantee = guar;
+    } else {
+      data.products.push({
+        name, qty, total_purchased: qty, sold: 0,
+        purchase_rate: buy, sell_rate: sell, guarantee: guar
+      });
+    }
+    setShopData(data);
+    document.getElementById("prodName").value = "";
+    document.getElementById("prodQty").value = "";
+  }
+
+  function deleteProduct(idx) {
+    if (!confirm("Delete this item from inventory?")) return;
+    const data = getShopData();
+    data.products.splice(idx, 1);
+    setShopData(data);
+  }
+
+  function onSelectSellProduct() {
+    const idx = document.getElementById("sellProductSelect").value;
+    const data = getShopData();
+    if (data.products[idx]) {
+      document.getElementById("sellRate").value = data.products[idx].sell_rate;
+    }
+  }
+
+  function addToCart() {
+    const idx = document.getElementById("sellProductSelect").value;
+    const data = getShopData();
+    const prod = data.products[idx];
+    const qty = Number(document.getElementById("sellQty").value || 1);
+    const rate = Number(document.getElementById("sellRate").value || 0);
+    if (!prod || qty <= 0) return;
+    if (qty > prod.qty) { alert("⚠️ Only " + prod.qty + " units available in stock!"); return; }
+
+    const existingCart = cart.find(c => c.name === prod.name && c.rate === rate);
+    if (existingCart) {
+      existingCart.qty += qty;
+    } else {
+      cart.push({
+        name: prod.name, qty, rate,
+        buy: prod.purchase_rate, guarantee: prod.guarantee
+      });
+    }
+    renderCart();
+  }
+
+  function clearCart() { cart = []; renderCart(); }
+
+  function renderCart() {
+    const tbody = document.getElementById("cartBody");
+    tbody.innerHTML = "";
+    let total = 0;
+    cart.forEach((c, i) => {
+      const amt = c.qty * c.rate;
+      total += amt;
+      tbody.innerHTML += `<tr>
+        <td>${c.name}</td><td>${c.qty}</td><td>₹${c.rate}</td><td>${c.guarantee}</td>
+        <td>₹${amt.toFixed(2)}</td>
+        <td><button class="btn btn-red" style="padding:3px 7px;" onclick="cart.splice(${i},1);renderCart()">X</button></td>
+      </tr>`;
+    });
+    document.getElementById("cartTotal").textContent = total.toFixed(2);
+    document.getElementById("paidAmount").value = total.toFixed(2);
+  }
+
+  function generateInvoice() {
+    if (!cart.length) { alert("Cart is empty!"); return; }
+    const data = getShopData();
+    const cust = document.getElementById("custName").value.trim() || "Walk-in Customer";
+    const phone = document.getElementById("custPhone").value.trim();
+    const mode = document.getElementById("payMode").value;
+    const invNo = "INV-" + Date.now().toString().slice(-6);
+    const dateStr = new Date().toLocaleDateString("en-IN");
+
+    lastInvoiceRecord = {
+      invNo, date: dateStr, customer: cust, phone, mode,
+      items: JSON.parse(JSON.stringify(cart)),
+      total: Number(document.getElementById("paidAmount").value || 0)
+    };
+
+    cart.forEach(item => {
+      const p = data.products.find(x => x.name === item.name);
+      if (p) {
+        p.qty = Math.max(0, Number(p.qty) - item.qty);
+        p.sold = Number(p.sold || 0) + item.qty;
+      }
+      const totalAmt = item.qty * item.rate;
+      const profit = (item.rate - item.buy) * item.qty;
+      data.sales.unshift({
+        invoice_no: invNo, date: dateStr, customer_name: cust, customer_phone: phone,
+        product_name: item.name, qty: item.qty, purchase_rate: item.buy,
+        sell_rate: item.rate, total_amount: totalAmt, net_profit: profit,
+        guarantee: item.guarantee, payment_mode: mode
+      });
     });
 
-    const pObj = products.find(p => p.name === item.name);
-    if (pObj) pObj.qty = Math.max(0, Number(pObj.qty) - item.qty);
-  });
-
-  lastReceipt = {
-    inv_no: invNo,
-    date: todayStr,
-    customer: custName,
-    phone: custPhone,
-    payment_mode: payMode,
-    items: JSON.parse(JSON.stringify(cart)),
-    total: paidTotal
-  };
-
-  cart = [];
-  saveData();
-  refreshAllViews();
-
-  const { slip, url } = buildWhatsAppUrl(lastReceipt);
-  document.getElementById("rec-title").textContent = `Tax / Retail Invoice — ${invNo}`;
-  document.getElementById("rec-text-preview").textContent = slip.replace(/\*/g, "");
-  document.getElementById("rec-wa-link").href = url;
-  document.getElementById("last-receipt-card").classList.remove("hidden");
-
-  if (document.getElementById("auto-wa-check").checked) {
-    window.open(url, "HN_WhatsApp_Session");
-  }
-}
-
-function openPrintPopup(rec) {
-  const rows = rec.items.map((i, idx) => `
-    <tr>
-      <td>${idx+1}</td>
-      <td>${i.name}</td>
-      <td>${i.guarantee}</td>
-      <td style="text-align:center;">${i.qty}</td>
-      <td style="text-align:right;">₹${Number(i.sell_rate).toFixed(2)}</td>
-      <td style="text-align:right;">₹${Number(i.total).toFixed(2)}</td>
-    </tr>
-  `).join("");
-  const w = window.open("", "_blank", "width=800,height=700");
-  w.document.write(`
-    <html><head><title>Invoice - ${rec.inv_no}</title>
-    <style>
-      body { font-family: 'Segoe UI', Arial, sans-serif; padding: 24px; color: #111; max-width: 720px; margin: auto; }
-      .header { text-align: center; border-bottom: 2px solid #111; padding-bottom: 12px; margin-bottom: 16px; }
-      .header h1 { margin: 0; font-size: 24px; }
-      .meta { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 16px; line-height: 1.6; }
-      table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px; }
-      th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; }
-      th { background: #f3f4f6; }
-      .total { text-align: right; font-size: 18px; font-weight: 800; border-top: 2px solid #111; padding-top: 10px; }
-      .footer { text-align: center; margin-top: 26px; font-size: 12px; color: #555; border-top: 1px dashed #aaa; padding-top: 10px; }
-    </style></head><body>
-      <div class="header"><h1>HN COLLECTION</h1><p>Main Road, Sohanpur Bazar • Retail Cash / Tax Memo</p></div>
-      <div class="meta">
-        <div><strong>Customer:</strong> ${rec.customer}<br><strong>Mobile:</strong> ${rec.phone || "N/A"}</div>
-        <div style="text-align:right;"><strong>Invoice No:</strong> ${rec.inv_no}<br><strong>Date:</strong> ${rec.date}<br><strong>Paid Via:</strong> ${rec.payment_mode} (PAID)</div>
-      </div>
-      <table>
-        <thead><tr><th>#</th><th>Product Description</th><th>Guarantee</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Amount</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-      <div class="total">CUSTOMER PAID TOTAL: ₹${Number(rec.total).toFixed(2)}</div>
-      <div class="footer">Thank You for Shopping at HN COLLECTION! • Goods once sold will be covered as per warranty terms.</div>
-      <script>window.onload = function(){ window.focus(); window.print(); };<\/script>
-    </body></html>
-  `);
-  w.document.close();
-}
-
-function printLastInvoice() {
-  if (lastReceipt) openPrintPopup(lastReceipt);
-}
-
-// ==========================================
-// PAGE 2: INVENTORY LOGIC
-// ==========================================
-function calcEstProfit() {
-  const b = parseFloat(document.getElementById("add-p-buy").value || 0);
-  const s = parseFloat(document.getElementById("add-p-sell").value || 0);
-  document.getElementById("est-unit-profit").textContent = `Estimated Unit Profit: ₹${(s - b).toFixed(2)}`;
-}
-
-function saveNewProduct() {
-  const name = document.getElementById("add-p-name").value.trim().toUpperCase();
-  const qty = parseInt(document.getElementById("add-p-qty").value || 0);
-  const buy = parseFloat(document.getElementById("add-p-buy").value);
-  const sell = parseFloat(document.getElementById("add-p-sell").value);
-  const guar = document.getElementById("add-p-guar").value.trim().toUpperCase() || "NO GUARANTEE";
-
-  if (!name || qty <= 0 || isNaN(buy) || isNaN(sell)) {
-    return alert("Please enter Product Name, Quantity, Purchase Rate, and Selling Rate.");
+    setShopData(data);
+    clearCart();
+    document.getElementById("lastBillActions").classList.remove("hidden");
+    alert("✅ Paid Invoice " + invNo + " generated!");
   }
 
-  const existing = products.find(p => p.name === name);
-  if (existing) {
-    existing.qty = Number(existing.qty) + qty;
-    existing.purchase_rate = buy;
-    existing.sell_rate = sell;
-    existing.guarantee = guar;
-  } else {
-    products.push({ id: products.length + 1, name, qty, purchase_rate: buy, sell_rate: sell, guarantee: guar });
+  function shareLastWhatsApp() {
+    if (!lastInvoiceRecord) return;
+    const s = getSettings();
+    const r = lastInvoiceRecord;
+    let lines = r.items.map((it, idx) => `${idx + 1}. ${it.name} x${it.qty} = ₹${(it.qty * it.rate).toFixed(2)} (${it.guarantee})`).join("\n");
+    let msg = `*${s.shopName}*\n📍 ${s.address}\n📞 ${s.phone}\n--------------------------\n*Invoice:* ${r.invNo} | *Date:* ${r.date}\n*Customer:* ${r.customer}\n--------------------------\n${lines}\n--------------------------\n*Total Paid:* ₹${r.total.toFixed(2)} (${r.mode})\nThank you for shopping with us!`;
+    let cleanPhone = r.phone.replace(/\D/g, "");
+    if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+    const url = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank");
   }
 
-  document.getElementById("add-p-name").value = "";
-  document.getElementById("add-p-qty").value = "";
-  document.getElementById("add-p-buy").value = "";
-  document.getElementById("add-p-sell").value = "";
-  document.getElementById("add-p-guar").value = "";
-  calcEstProfit();
-  saveData();
-  refreshAllViews();
-}
+  // ==================== A4 & 3-INCH THERMAL PRINT ENGINE ====================
+  function reprintFromRegister(invNo, format) {
+    const data = getShopData();
+    const matched = data.sales.filter(s => s.invoice_no === invNo);
+    if (!matched.length) return;
+    const first = matched[0];
+    const billObj = {
+      invNo: first.invoice_no,
+      date: first.date,
+      customer: first.customer_name,
+      phone: first.customer_phone || "",
+      mode: first.payment_mode || "Cash",
+      items: matched.map(m => ({
+        name: m.product_name,
+        qty: Number(m.qty),
+        rate: Number(m.sell_rate),
+        guarantee: m.guarantee || ""
+      })),
+      total: matched.reduce((acc, m) => acc + Number(m.total_amount || 0), 0)
+    };
+    printBill(billObj, format);
+  }
 
-function renderInventoryPage() {
-  const skus = products.length;
-  const units = products.reduce((s, p) => s + Number(p.qty), 0);
-  const costVal = products.reduce((s, p) => s + (Number(p.qty) * Number(p.purchase_rate)), 0);
-  const saleVal = products.reduce((s, p) => s + (Number(p.qty) * Number(p.sell_rate)), 0);
+  function printBill(bill, format) {
+    if (!bill) return;
+    const s = getSettings();
+    const w = window.open("", "_blank", format === "3INCH" ? "width=380,height=650" : "width=850,height=750");
 
-  document.getElementById("inv-kpi-skus").textContent = skus;
-  document.getElementById("inv-kpi-units").textContent = units;
-  document.getElementById("inv-kpi-cost").textContent = `₹${costVal.toLocaleString("en-IN", {minimumFractionDigits:2})}`;
-  document.getElementById("inv-kpi-sale").textContent = `₹${saleVal.toLocaleString("en-IN", {minimumFractionDigits:2})}`;
-
-  const editSel = document.getElementById("edit-p-select");
-  const prevVal = editSel.value;
-  editSel.innerHTML = "";
-  products.forEach(p => {
-    const opt = document.createElement("option");
-    opt.value = p.name;
-    opt.textContent = p.name;
-    editSel.appendChild(opt);
-  });
-  if (prevVal && products.some(p => p.name === prevVal)) editSel.value = prevVal;
-  loadEditProduct();
-  renderInventoryTable();
-}
-
-function loadEditProduct() {
-  const name = document.getElementById("edit-p-select").value;
-  const prod = products.find(p => p.name === name);
-  if (!prod) return;
-  document.getElementById("edit-p-qty").value = prod.qty;
-  document.getElementById("edit-p-buy").value = prod.purchase_rate;
-  document.getElementById("edit-p-sell").value = prod.sell_rate;
-  document.getElementById("edit-p-guar").value = prod.guarantee;
-}
-
-function updateExistingProduct() {
-  const name = document.getElementById("edit-p-select").value;
-  const prod = products.find(p => p.name === name);
-  if (!prod) return;
-  prod.qty = parseInt(document.getElementById("edit-p-qty").value || 0);
-  prod.purchase_rate = parseFloat(document.getElementById("edit-p-buy").value || 0);
-  prod.sell_rate = parseFloat(document.getElementById("edit-p-sell").value || 0);
-  prod.guarantee = document.getElementById("edit-p-guar").value.trim().toUpperCase() || "NO GUARANTEE";
-  saveData();
-  refreshAllViews();
-  alert(`Updated '${name}' successfully!`);
-}
-
-function deleteExistingProduct() {
-  const name = document.getElementById("edit-p-select").value;
-  if (!name) return;
-  if (!confirm(`Delete '${name}' from inventory?`)) return;
-  products = products.filter(p => p.name !== name);
-  saveData();
-  refreshAllViews();
-}
-
-function renderInventoryTable() {
-  const q = (document.getElementById("inv-search").value || "").toLowerCase();
-  const tbody = document.getElementById("inv-tbody");
-  tbody.innerHTML = "";
-  products
-    .filter(p => p.name.toLowerCase().includes(q))
-    .forEach((p, idx) => {
-      const soldQty = sales.filter(s => s.product_name === p.name).reduce((sum, s) => sum + Number(s.qty), 0);
-      const totalPurch = Number(p.qty) + soldQty;
-      const unitProf = Number(p.sell_rate) - Number(p.purchase_rate);
-      const stockVal = Number(p.qty) * Number(p.purchase_rate);
-      const lowStyle = Number(p.qty) <= 5 ? "background:#FEE2E2; color:#B91C1C; font-weight:800;" : "background:#ECFDF5; color:#047857; font-weight:700;";
-
-      tbody.innerHTML += `
+    if (format === "3INCH") {
+      const rows = bill.items.map(it => `
         <tr>
-          <td>${idx + 1}</td>
-          <td style="color:#1E3A8A; font-weight:700;">${p.name}</td>
-          <td style="color:#6B21A8; font-weight:600;">${totalPurch}</td>
-          <td style="color:#BE123C; font-weight:600;">${soldQty}</td>
-          <td style="${lowStyle}">${p.qty}</td>
-          <td>₹${Number(p.purchase_rate).toFixed(2)}</td>
-          <td>₹${Number(p.sell_rate).toFixed(2)}</td>
-          <td>${p.guarantee}</td>
-          <td style="color:#15803D; font-weight:700;">₹${unitProf.toFixed(2)}</td>
-          <td style="color:#92400E; font-weight:700;">₹${stockVal.toFixed(2)}</td>
+          <td style="padding:4px 0; border-bottom:1px dashed #999;">
+            <b>${it.name}</b><br>
+            <span style="font-size:10px;">${it.qty} x ₹${Number(it.rate).toFixed(2)} (${it.guarantee})</span>
+          </td>
+          <td style="text-align:right; vertical-align:top; padding:4px 0; border-bottom:1px dashed #999; font-weight:bold;">
+            ₹${(it.qty * it.rate).toFixed(2)}
+          </td>
         </tr>
-      `;
-    });
-}
+      `).join("");
 
-// ==========================================
-// PAGE 3: SALES REGISTER & MONTH-WISE REPORT
-// ==========================================
-function populateMonthDropdown() {
-  const sel = document.getElementById("month-filter-select");
-  const prev = sel.value;
-  const monthSet = new Set(sales.map(s => getMonthLabel(s.date)));
-  const sortedMonths = Array.from(monthSet).sort((a, b) => getMonthSortKey(b).localeCompare(getMonthSortKey(a)));
-
-  sel.innerHTML = `<option value="ALL">📅 All Months (Overall)</option>`;
-  sortedMonths.forEach(m => {
-    const opt = document.createElement("option");
-    opt.value = m;
-    opt.textContent = m;
-    sel.appendChild(opt);
-  });
-  if (prev && (prev === "ALL" || sortedMonths.includes(prev))) sel.value = prev;
-}
-
-function renderSalesPage() {
-  const selMonth = document.getElementById("month-filter-select").value || "ALL";
-  const periodText = selMonth === "ALL" ? "All Months (Overall)" : selMonth;
-  document.getElementById("active-period-badge").textContent = `Active Statement Period: ${periodText}`;
-  document.getElementById("cash-online-heading").textContent = `💳 Cash vs Online Payment Summary — ${periodText}`;
-
-  const filteredByMonth = selMonth === "ALL" ? sales : sales.filter(s => getMonthLabel(s.date) === selMonth);
-
-  const rev = filteredByMonth.reduce((s, r) => s + Number(r.total_amount), 0);
-  const cashRows = filteredByMonth.filter(r => (r.payment_mode || "Cash") === "Cash");
-  const onlineRows = filteredByMonth.filter(r => r.payment_mode === "Online");
-
-  const cashAmt = cashRows.reduce((s, r) => s + Number(r.total_amount), 0);
-  const onlineAmt = onlineRows.reduce((s, r) => s + Number(r.total_amount), 0);
-  const prof = filteredByMonth.reduce((s, r) => s + Number(r.net_profit), 0);
-  const margin = rev > 0 ? (prof / rev * 100) : 0;
-
-  document.getElementById("sales-kpi-rev").textContent = `₹${rev.toLocaleString("en-IN", {minimumFractionDigits:2})}`;
-  document.getElementById("sales-kpi-cash").textContent = `₹${cashAmt.toLocaleString("en-IN", {minimumFractionDigits:2})}`;
-  document.getElementById("sales-kpi-online").textContent = `₹${onlineAmt.toLocaleString("en-IN", {minimumFractionDigits:2})}`;
-  document.getElementById("sales-kpi-prof").textContent = `₹${prof.toLocaleString("en-IN", {minimumFractionDigits:2})}`;
-  document.getElementById("sales-kpi-margin").textContent = `${margin.toFixed(1)}%`;
-
-  const cashBills = new Set(cashRows.map(r => r.invoice_no)).size;
-  const onlineBills = new Set(onlineRows.map(r => r.invoice_no)).size;
-  const cashProf = cashRows.reduce((s, r) => s + Number(r.net_profit), 0);
-  const onlineProf = onlineRows.reduce((s, r) => s + Number(r.net_profit), 0);
-
-  document.getElementById("cash-online-tbody").innerHTML = `
-    <tr style="background:#FFFBEB;">
-      <td style="font-weight:700; color:#92400E;">💵 Cash</td>
-      <td style="text-align:center; font-weight:700;">${cashBills}</td>
-      <td style="text-align:right; font-weight:700; color:#B45309;">₹${cashAmt.toFixed(2)}</td>
-      <td style="text-align:right; font-weight:700; color:#047857;">₹${cashProf.toFixed(2)}</td>
-    </tr>
-    <tr style="background:#EFF6FF;">
-      <td style="font-weight:700; color:#1E3A8A;">📱 Online (UPI / Bank)</td>
-      <td style="text-align:center; font-weight:700;">${onlineBills}</td>
-      <td style="text-align:right; font-weight:700; color:#1D4ED8;">₹${onlineAmt.toFixed(2)}</td>
-      <td style="text-align:right; font-weight:700; color:#047857;">₹${onlineProf.toFixed(2)}</td>
-    </tr>
-    <tr style="background:#ECFDF5; border-top:2px solid #10B981;">
-      <td style="font-weight:800; color:#064E3B;">✅ GRAND TOTAL (${periodText})</td>
-      <td style="text-align:center; font-weight:800;">${cashBills + onlineBills}</td>
-      <td style="text-align:right; font-weight:800; color:#065F46;">₹${rev.toFixed(2)}</td>
-      <td style="text-align:right; font-weight:800; color:#047857;">₹${prof.toFixed(2)}</td>
-    </tr>
-  `;
-
-  const monthMap = {};
-  sales.forEach(r => {
-    const m = getMonthLabel(r.date);
-    if (!monthMap[m]) monthMap[m] = { invs: new Set(), units: 0, cash: 0, online: 0, total: 0, profit: 0 };
-    monthMap[m].invs.add(r.invoice_no);
-    monthMap[m].units += Number(r.qty);
-    if (r.payment_mode === "Online") monthMap[m].online += Number(r.total_amount);
-    else monthMap[m].cash += Number(r.total_amount);
-    monthMap[m].total += Number(r.total_amount);
-    monthMap[m].profit += Number(r.net_profit);
-  });
-
-  const mTbody = document.getElementById("monthly-summary-tbody");
-  mTbody.innerHTML = "";
-  Object.keys(monthMap)
-    .sort((a, b) => getMonthSortKey(b).localeCompare(getMonthSortKey(a)))
-    .forEach(m => {
-      const d = monthMap[m];
-      mTbody.innerHTML += `
+      w.document.write(`<!DOCTYPE html><html><head><title>${bill.invNo} - 3" Receipt</title>
+        <style>
+          @page { size: 80mm auto; margin: 2mm; }
+          body { width: 74mm; margin: 0 auto; font-family: 'Courier New', monospace; font-size: 12px; color: #000; }
+          .center { text-align: center; }
+          .line { border-top: 1px dashed #000; margin: 6px 0; }
+          table { width: 100%; border-collapse: collapse; }
+        </style></head><body>
+        <div class="center">
+          <div style="font-size:16px; font-weight:bold;">${s.shopName}</div>
+          <div style="font-size:11px;">${s.address}</div>
+          <div style="font-size:11px;">Mob: ${s.phone}</div>
+        </div>
+        <div class="line"></div>
+        <div style="font-size:11px;">
+          <b>Bill No:</b> ${bill.invNo}<br>
+          <b>Date:</b> ${bill.date}<br>
+          <b>Customer:</b> ${bill.customer}${bill.phone ? " (" + bill.phone + ")" : ""}<br>
+          <b>Mode:</b> ${bill.mode}
+        </div>
+        <div class="line"></div>
+        <table>
+          <thead><tr><th style="text-align:left; font-size:11px;">ITEM</th><th style="text-align:right; font-size:11px;">AMT</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="line"></div>
+        <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:bold;">
+          <span>TOTAL PAID:</span>
+          <span>₹${Number(bill.total).toFixed(2)}</span>
+        </div>
+        <div class="line"></div>
+        <div class="center" style="font-size:11px; margin-top:6px;">
+          Thank You! Visit Again.<br>Goods once sold will be replaced as per guarantee terms.
+        </div>
+        <script>window.onload = function(){ window.print(); };<\/script>
+      </body></html>`);
+    } else {
+      const rows = bill.items.map((it, i) => `
         <tr>
-          <td style="font-weight:800; color:#1E3A8A;">${m}</td>
-          <td style="text-align:center; font-weight:700;">${d.invs.size}</td>
-          <td style="text-align:center;">${d.units}</td>
-          <td style="text-align:right; color:#B45309; font-weight:700;">₹${d.cash.toFixed(2)}</td>
-          <td style="text-align:right; color:#0369A1; font-weight:700;">₹${d.online.toFixed(2)}</td>
-          <td style="text-align:right; color:#1D4ED8; font-weight:800;">₹${d.total.toFixed(2)}</td>
-          <td style="text-align:right; color:#15803D; font-weight:800;">₹${d.profit.toFixed(2)}</td>
+          <td>${i + 1}</td>
+          <td><b>${it.name}</b></td>
+          <td>${it.guarantee}</td>
+          <td style="text-align:center;">${it.qty}</td>
+          <td style="text-align:right;">₹${Number(it.rate).toFixed(2)}</td>
+          <td style="text-align:right; font-weight:bold;">₹${(it.qty * it.rate).toFixed(2)}</td>
         </tr>
-      `;
-    });
+      `).join("");
 
-  const searchQ = (document.getElementById("sales-search").value || "").toLowerCase();
-  const modeQ = document.getElementById("sales-mode-filter").value;
-  const sTbody = document.getElementById("sales-tbody");
-  sTbody.innerHTML = "";
+      w.document.write(`<!DOCTYPE html><html><head><title>${bill.invNo} - A4 Invoice</title>
+        <style>
+          @page { size: A4 portrait; margin: 14mm; }
+          body { font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; margin: 0; }
+          .box { border: 2px solid #0f172a; padding: 20px; border-radius: 6px; }
+          .header { display: flex; justify-content: space-between; border-bottom: 2px solid #0f172a; padding-bottom: 12px; }
+          .shop-title { font-size: 24px; font-weight: 800; color: #1e3a8a; margin: 0; }
+          .meta-grid { display: flex; justify-content: space-between; margin: 14px 0; background: #f8fafc; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 13px; }
+          table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+          th { background: #0f172a; color: #facc15; padding: 10px; text-align: left; border: 1px solid #0f172a; }
+          td { padding: 9px 10px; border: 1px solid #cbd5e1; }
+          .total-box { text-align: right; margin-top: 16px; font-size: 18px; font-weight: 800; color: #0f172a; }
+          .footer { display: flex; justify-content: space-between; margin-top: 45px; font-size: 12px; color: #475569; }
+        </style></head><body>
+        <div class="box">
+          <div class="header">
+            <div>
+              <h1 class="shop-title">${s.shopName}</h1>
+              <p style="margin:4px 0; font-size:13px;">📍 ${s.address}</p>
+              <p style="margin:2px 0; font-size:13px;">📞 Contact: ${s.phone} • Proprietor: ${s.owner}</p>
+            </div>
+            <div style="text-align:right;">
+              <div style="background:#0f172a; color:#facc15; padding:5px 12px; font-weight:700; border-radius:4px; display:inline-block;">RETAIL CASH MEMO</div>
+              <p style="margin:8px 0 2px; font-size:13px;"><b>Invoice No:</b> ${bill.invNo}</p>
+              <p style="margin:0; font-size:13px;"><b>Date:</b> ${bill.date}</p>
+            </div>
+          </div>
 
-  filteredByMonth
-    .filter(r => modeQ === "All" || (r.payment_mode || "Cash") === modeQ)
-    .filter(r =>
-      String(r.invoice_no).toLowerCase().includes(searchQ) ||
-      String(r.customer_name).toLowerCase().includes(searchQ) ||
-      String(r.product_name).toLowerCase().includes(searchQ)
-    )
-    .forEach(r => {
-      const realIdx = sales.indexOf(r);
-      const modeBadge = r.payment_mode === "Online"
-        ? `<span style="background:#E0E7FF; color:#1E40AF; padding:3px 8px; border-radius:6px; font-weight:700;">Online</span>`
-        : `<span style="background:#FEF3C7; color:#92400E; padding:3px 8px; border-radius:6px; font-weight:700;">Cash</span>`;
-      sTbody.innerHTML += `
-        <tr>
-          <td style="font-weight:800;">${r.invoice_no}</td>
-          <td>${r.date}</td>
-          <td style="color:#6B21A8; font-weight:700;">${r.customer_name}</td>
-          <td style="color:#1E3A8A; font-weight:700;">${r.product_name}</td>
-          <td style="text-align:center; font-weight:700;">${r.qty}</td>
-          <td>₹${Number(r.purchase_rate).toFixed(2)}</td>
-          <td>₹${Number(r.sell_rate).toFixed(2)}</td>
-          <td style="color:#1D4ED8; font-weight:800;">₹${Number(r.total_amount).toFixed(2)}</td>
-          <td style="color:#15803D; font-weight:800;">₹${Number(r.net_profit).toFixed(2)}</td>
-          <td>${modeBadge}</td>
-          <td><button class="btn-danger" style="padding:4px 8px;" onclick="deleteSalesEntry(${realIdx})">🗑️</button></td>
-        </tr>
-      `;
-    });
+          <div class="meta-grid">
+            <div><b>Billed To:</b> ${bill.customer}${bill.phone ? " &nbsp;|&nbsp; <b>Mobile:</b> " + bill.phone : ""}</div>
+            <div><b>Payment Mode:</b> ${bill.mode} (PAID)</div>
+          </div>
 
-  const pastSel = document.getElementById("past-inv-select");
-  const uniqueInvs = Array.from(new Set(sales.map(s => s.invoice_no)));
-  pastSel.innerHTML = "";
-  uniqueInvs.forEach(inv => {
-    const opt = document.createElement("option");
-    opt.value = inv;
-    opt.textContent = inv;
-    pastSel.appendChild(opt);
-  });
-}
+          <table>
+            <thead>
+              <tr>
+                <th style="width:45px;">#</th>
+                <th>Product Description</th>
+                <th>Guarantee / Warranty</th>
+                <th style="text-align:center; width:65px;">Qty</th>
+                <th style="text-align:right; width:100px;">Rate (₹)</th>
+                <th style="text-align:right; width:115px;">Amount (₹)</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
 
-function deleteSalesEntry(idx) {
-  const row = sales[idx];
-  if (!row) return;
-  if (!confirm(`Delete ${row.invoice_no} (${row.product_name}) and restore ${row.qty} units to stock?`)) return;
-  const prod = products.find(p => p.name === row.product_name);
-  if (prod) prod.qty = Number(prod.qty) + Number(row.qty);
-  sales.splice(idx, 1);
-  saveData();
-  refreshAllViews();
-}
+          <div class="total-box">Grand Total Paid: ₹${Number(bill.total).toFixed(2)}</div>
 
-function getPastReceiptObject(invNo) {
-  const rows = sales.filter(s => s.invoice_no === invNo);
-  if (rows.length === 0) return null;
-  return {
-    inv_no: invNo,
-    date: rows[0].date,
-    customer: rows[0].customer_name,
-    phone: rows[0].customer_phone,
-    payment_mode: rows[0].payment_mode || "Cash",
-    items: rows.map(r => ({
-      name: r.product_name,
-      qty: r.qty,
-      sell_rate: r.sell_rate,
-      guarantee: r.guarantee,
-      total: r.total_amount
-    })),
-    total: rows.reduce((s, r) => s + Number(r.total_amount), 0)
-  };
-}
-
-function reprintPastInvoice() {
-  const inv = document.getElementById("past-inv-select").value;
-  const rec = getPastReceiptObject(inv);
-  if (rec) openPrintPopup(rec);
-}
-
-function resendPastWhatsApp() {
-  const inv = document.getElementById("past-inv-select").value;
-  const rec = getPastReceiptObject(inv);
-  if (rec) {
-    const { url } = buildWhatsAppUrl(rec);
-    window.open(url, "HN_WhatsApp_Session");
+          <div class="footer">
+            <div>
+              <b>Terms & Conditions:</b><br>
+              1. Please retain this invoice for warranty/guarantee claims.<br>
+              2. Thank you for shopping at ${s.shopName}!
+            </div>
+            <div style="text-align:right; padding-top:24px;">
+              __________________________<br>
+              <b>Authorized Signatory (${s.shopName})</b>
+            </div>
+          </div>
+        </div>
+        <script>window.onload = function(){ window.print(); };<\/script>
+      </body></html>`);
+    }
+    w.document.close();
   }
-}
 
-function downloadCSV(filename, rows) {
-  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  a.click();
-}
+  function renderAll() {
+    const data = getShopData();
+    const invBody = document.getElementById("invBody");
+    const sel = document.getElementById("sellProductSelect");
+    const dl = document.getElementById("existingProdList");
+    invBody.innerHTML = ""; sel.innerHTML = ""; dl.innerHTML = "";
 
-function exportMonthlyCSV() {
-  const rows = [["Month","Invoices","Units Sold","Cash Sales","Online Sales","Total Sales","Net Profit"]];
-  document.querySelectorAll("#monthly-summary-tbody tr").forEach(tr => {
-    rows.push(Array.from(tr.children).map(td => td.textContent.replace("₹", "")));
-  });
-  downloadCSV(`HN_Collection_Monthly_Summary_${formatDateDisplay()}.csv`, rows);
-}
+    let units = 0, val = 0;
+    data.products.forEach((p, i) => {
+      units += Number(p.qty || 0);
+      val += Number(p.qty || 0) * Number(p.purchase_rate || 0);
+      invBody.innerHTML += `<tr>
+        <td>${i + 1}</td><td><b>${p.name}</b></td><td>${p.total_purchased || p.qty}</td>
+        <td>${p.sold || 0}</td><td><b>${p.qty}</b></td><td>₹${p.purchase_rate}</td>
+        <td>₹${p.sell_rate}</td><td>${p.guarantee}</td>
+        <td><button class="btn btn-red" style="padding:4px 8px;" onclick="deleteProduct(${i})">Delete</button></td>
+      </tr>`;
+      sel.innerHTML += `<option value="${i}">${p.name} (Stock: ${p.qty})</option>`;
+      dl.innerHTML += `<option value="${p.name}">`;
+    });
+    if (data.products.length) onSelectSellProduct();
 
-function exportSalesCSV() {
-  const rows = [["Invoice No","Date","Customer","Mobile","Product","Qty","Purchase Rate","Sell Rate","Paid Amount","Net Profit","Guarantee","Mode"]];
-  sales.forEach(s => {
-    rows.push([s.invoice_no, s.date, s.customer_name, s.customer_phone, s.product_name, s.qty, s.purchase_rate, s.sell_rate, s.total_amount, s.net_profit, s.guarantee, s.payment_mode]);
-  });
-  downloadCSV(`HN_Collection_Sales_Register_${formatDateDisplay()}.csv`, rows);
-}
+    document.getElementById("statSkus").textContent = data.products.length;
+    document.getElementById("statUnits").textContent = units;
+    document.getElementById("statValue").textContent = "₹" + val.toFixed(2);
 
-// ==========================================
-// PAGE 4: BACKUP, RESTORE & RESET
-// ==========================================
-function downloadFullBackup() {
-  const payload = JSON.stringify({ products, sales, exported_at: new Date().toISOString() }, null, 2);
-  const blob = new Blob([payload], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `HN_COLLECTION_BACKUP_${formatDateDisplay()}.json`;
-  a.click();
-}
+    const salesBody = document.getElementById("salesBody");
+    salesBody.innerHTML = "";
+    let rev = 0, prof = 0;
+    data.sales.forEach(s => {
+      rev += Number(s.total_amount || 0);
+      prof += Number(s.net_profit || 0);
+      salesBody.innerHTML += `<tr>
+        <td><b>${s.invoice_no}</b></td><td>${s.date}</td><td>${s.customer_name}</td>
+        <td>${s.product_name}</td><td>${s.qty}</td><td>₹${s.total_amount}</td>
+        <td style="color:var(--green);font-weight:600;">₹${s.net_profit}</td><td>${s.payment_mode}</td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-outline" style="padding:3px 7px; font-size:11px;" onclick="reprintFromRegister('${s.invoice_no}','A4')">A4</button>
+          <button class="btn btn-gold" style="padding:3px 7px; font-size:11px;" onclick="reprintFromRegister('${s.invoice_no}','3INCH')">3"</button>
+        </td>
+      </tr>`;
+    });
+    document.getElementById("statInvoices").textContent = data.sales.length;
+    document.getElementById("statRevenue").textContent = "₹" + rev.toFixed(2);
+    document.getElementById("statProfit").textContent = "₹" + prof.toFixed(2);
+  }
 
-function restoreFullBackup() {
-  const fileInput = document.getElementById("restore-file-input");
-  if (!fileInput.files.length) return alert("Please select a .json backup file first.");
-  const reader = new FileReader();
-  reader.onload = function(e) {
+  function exportCSV() {
+    const data = getShopData();
+    let csv = "Invoice No,Date,Customer,Mobile,Product,Qty,Paid Amount,Net Profit,Mode\n";
+    data.sales.forEach(s => {
+      csv += `"${s.invoice_no}","${s.date}","${s.customer_name}","${s.customer_phone}","${s.product_name}",${s.qty},${s.total_amount},${s.net_profit},"${s.payment_mode}"\n`;
+    });
+    const blob = new Blob([csv], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "HN_COLLECTION_Sales_Register.csv";
+    a.click();
+  }
+
+  // ==================== CLOUD SYNC ====================
+  function updateSyncBadge(ok) {
+    const b = document.getElementById("syncBadge");
+    b.textContent = ok ? "☁️ CLOUD SYNCED" : "☁️ LOCAL ONLY";
+    b.classList.toggle("synced", ok);
+  }
+
+  function saveCloudUrl() {
+    const s = getSettings();
+    s.cloudUrl = document.getElementById("cloudUrlInput").value.trim();
+    saveSettingsObj(s);
+    updateSyncBadge(!!s.cloudUrl);
+    if (s.cloudUrl) pullFromCloud(true);
+  }
+
+  async function pushToCloud(notify) {
+    const s = getSettings();
+    if (!s.cloudUrl) {
+      if (notify) alert("Please save your Google Apps Script Web App URL first.");
+      return;
+    }
     try {
-      const data = JSON.parse(e.target.result);
-      if (Array.isArray(data.products) && Array.isArray(data.sales)) {
-        products = data.products;
-        sales = data.sales;
-        saveData();
-        refreshAllViews();
-        alert("✅ Backup restored successfully!");
-      } else {
-        alert("Invalid backup file format.");
+      await fetch(s.cloudUrl, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(getShopData())
+      });
+      updateSyncBadge(true);
+      if (notify) alert("✅ Data synced to Google Sheet!");
+    } catch (err) {
+      if (notify) alert("❌ Sync error: " + err.message);
+    }
+  }
+
+  async function pullFromCloud(notify) {
+    const s = getSettings();
+    if (!s.cloudUrl) {
+      if (notify) alert("No Cloud URL saved yet.");
+      return;
+    }
+    try {
+      const res = await fetch(s.cloudUrl);
+      const cloudData = await res.json();
+      if (cloudData && (cloudData.products || cloudData.sales)) {
+        setShopData({
+          products: cloudData.products || [],
+          sales: cloudData.sales || []
+        }, false);
+        updateSyncBadge(true);
+        if (notify) alert("✅ Latest data loaded from Google Cloud!");
       }
     } catch (err) {
-      alert("Error reading backup file.");
+      if (notify) alert("❌ Could not pull from cloud: " + err.message);
     }
-  };
-  reader.readAsText(fileInput.files[0]);
-}
+  }
 
-function resetSalesOnly() {
-  const code = document.getElementById("reset-pass-input").value.trim();
-  if (code !== MASTER_RESET) return alert("❌ Invalid Reset Password!");
-  if (!confirm("Clear all sales records while keeping products?")) return;
-  sales = [];
-  saveData();
-  refreshAllViews();
-  alert("✅ Sales Register cleared!");
-}
-
-function factoryResetAll() {
-  const code = document.getElementById("reset-pass-input").value.trim();
-  if (code !== MASTER_RESET) return alert("❌ Invalid Reset Password!");
-  if (!confirm("Permanently delete ALL products and sales data?")) return;
-  products = [];
-  sales = [];
-  cart = [];
-  saveData();
-  refreshAllViews();
-  alert("✅ Factory Reset complete!");
-}
+  applyBranding();
+  if (sessionStorage.getItem(SESSION_KEY) === "1") {
+    openApp();
+  }
 </script>
 </body>
 </html>
