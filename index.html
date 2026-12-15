@@ -47,8 +47,8 @@
       font-size: 15px; color: var(--muted); padding: 4px;
     }
 
-    /* Main Container & Dark Banner (Exact Match to Screenshot) */
-    .wrap { max-width: 1300px; margin: 14px auto; padding: 0 14px; }
+    /* Main Container & Dark Banner */
+    .wrap { max-width: 1320px; margin: 14px auto; padding: 0 14px; }
     .top-banner {
       background: linear-gradient(90deg, #1A1F26 0%, #242B35 100%);
       border-radius: 12px; padding: 18px 22px; color: #fff;
@@ -85,7 +85,7 @@
     .nav-btn:hover { background: #374151; }
     .nav-btn.active { background: #111827; color: var(--gold-bright); border: 1.5px solid var(--gold-bright); }
 
-    /* 4 Colored Gradient Stat Cards (Exact Screenshot Colors) */
+    /* 4 Colored Gradient Stat Cards */
     .stat-grid-4 {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0 18px;
     }
@@ -123,6 +123,7 @@
     .btn-gold { background: var(--gold-bright); color: #111827; }
     .btn-green { background: #15803D; color: #fff; }
     .btn-red { background: #FEE2E2; color: #B91C1C; }
+    .btn-red:hover { background: #FCA5A5; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: #111827; }
     .link-btn { background: none; border: none; color: #2563EB; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline; }
 
@@ -132,8 +133,8 @@
     details.bulk-box summary { font-size: 13px; font-weight: 600; cursor: pointer; color: #374151; }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th { background: #2D343E; color: #F9FAFB; text-align: left; padding: 10px 12px; font-weight: 600; white-space: nowrap; }
-    td { padding: 9px 12px; border-bottom: 1px solid #E5E7EB; }
+    th { background: #2D343E; color: #F9FAFB; text-align: left; padding: 10px 10px; font-weight: 600; white-space: nowrap; }
+    td { padding: 9px 10px; border-bottom: 1px solid #E5E7EB; }
     .row-grand { background: #D1FAE5; font-weight: 700; color: #065F46; }
     .table-scroll { overflow-x: auto; }
     .hidden { display: none !important; }
@@ -221,7 +222,7 @@
   </div>
 </div>
 
-<!-- ==================== MAIN APP (EXACT SCREENSHOT LAYOUT) ==================== -->
+<!-- ==================== MAIN APP ==================== -->
 <div id="posApp" class="wrap hidden">
   <!-- TOP DARK BANNER -->
   <div class="top-banner">
@@ -308,12 +309,11 @@
           </div>
         </div>
 
-        <!-- AUTO-PRINT (A4 / 3-INCH) & MESSAGE OPTIONS -->
         <div class="grid-2" style="background:#F9FAFB; padding:9px 11px; border:1px solid var(--border); border-radius:8px; margin-bottom:10px; align-items:center;">
           <div>
             <label style="font-size:11px; font-weight:700; display:block; margin-bottom:3px;">🖨️ Auto-Print Format on Save</label>
             <select id="autoPrintMode" onchange="savePrintPref()" style="padding:6px 8px; font-size:12px;">
-              <option value="A4">🖨️ Auto-Print: A4 Invoice</option>
+              <option value="A4">🖨️ Auto-Print: 1/4 A4 (4 per Sheet)</option>
               <option value="3INCH">🧾 Auto-Print: 3" Thermal Receipt</option>
               <option value="OFF">⏸️ Auto-Print: Off (Manual)</option>
             </select>
@@ -336,7 +336,7 @@
         </div>
 
         <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:8px; padding-top:10px; border-top:1px dashed var(--border);">
-          <button class="btn btn-dark" onclick="printBill(lastInvoiceRecord, 'A4')">🖨️ Print A4 Invoice</button>
+          <button class="btn btn-dark" onclick="printBill(lastInvoiceRecord, 'A4')">🖨️ Print 1/4 A4 (A6)</button>
           <button class="btn btn-gold" onclick="printBill(lastInvoiceRecord, '3INCH')">🧾 Print 3" Thermal</button>
           <button class="btn btn-green" onclick="shareLastWhatsApp()">📲 Send WhatsApp</button>
           <button class="btn btn-royal" onclick="shareLastSMS()">💬 Send Normal SMS</button>
@@ -345,7 +345,7 @@
     </div>
   </div>
 
-  <!-- ==================== TAB 2: INVENTORY & PRODUCTS (SCREENSHOT 1 LAYOUT) ==================== -->
+  <!-- ==================== TAB 2: INVENTORY & PRODUCTS ==================== -->
   <div id="tab-inventory" class="tab-panel hidden">
     <details class="bulk-box">
       <summary>📤 Excel से एक साथ सारे आइटम Import करें (Bulk Upload)</summary>
@@ -356,7 +356,6 @@
       </div>
     </details>
 
-    <!-- 4 GRADIENT CARDS (SCREENSHOT 1) -->
     <div class="stat-grid-4">
       <div class="g-card g-purple"><span>📦 TOTAL ITEMS (SKUS)</span><strong id="statSkus" class="mono">0</strong></div>
       <div class="g-card g-teal"><span>📊 TOTAL AVAILABLE UNITS</span><strong id="statUnits" class="mono">0</strong></div>
@@ -430,9 +429,8 @@
     </div>
   </div>
 
-  <!-- ==================== TAB 3: SALES REGISTER & PROFIT (EXACT SCREENSHOT 2 LAYOUT) ==================== -->
+  <!-- ==================== TAB 3: SALES REGISTER & PROFIT ==================== -->
   <div id="tab-sales" class="tab-panel hidden">
-    <!-- 4 GRADIENT CARDS (EXACT SCREENSHOT 2 ORDER & COLORS) -->
     <div class="stat-grid-4">
       <div class="g-card g-slate"><span>💰 TOTAL CUSTOMER PAID</span><strong id="statRevenue" class="mono">₹0.00</strong></div>
       <div class="g-card g-amber"><span>💵 CASH COLLECTION</span><strong id="statCash" class="mono">₹0.00</strong></div>
@@ -440,7 +438,6 @@
       <div class="g-card g-forest"><span>📈 NET PROFIT EARNED</span><strong id="statProfit" class="mono" style="color:#34D399;">₹0.00</strong></div>
     </div>
 
-    <!-- CASH VS ONLINE PAYMENT SUMMARY TABLE (EXACT SCREENSHOT 2) -->
     <div class="card">
       <h3>💳 Cash vs Online Payment Summary</h3>
       <div class="table-scroll">
@@ -477,7 +474,6 @@
       </div>
     </div>
 
-    <!-- COMPLETE ITEM-WISE SALES REGISTER WITH RE-PRINT & WHATSAPP -->
     <div class="card">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
         <h3 style="margin:0;">📊 Complete Sales Register & Profit Ledger</h3>
@@ -501,7 +497,7 @@
               <th>Paid</th>
               <th>Profit</th>
               <th>Mode</th>
-              <th>Print / Share</th>
+              <th>Print / Share / Delete</th>
             </tr>
           </thead>
           <tbody id="salesBody"></tbody>
@@ -908,7 +904,31 @@
     reader.readAsText(file);
   }
 
-  // ==================== BILLING, WHATSAPP, SMS & PRINT ====================
+  // ==================== DELETE INVOICE ENTRY & RESTORE STOCK ====================
+  function deleteSaleEntry(saleIndex) {
+    const s = getSettings();
+    const data = getShopData();
+    const entry = data.sales[saleIndex];
+    if (!entry) return;
+
+    const pinCheck = prompt(`Enter Admin Security PIN to delete "${entry.invoice_no}" (${entry.product_name}):`);
+    if (pinCheck !== s.pin) {
+      alert("❌ Wrong Admin PIN! Entry was NOT deleted.");
+      return;
+    }
+
+    const prod = data.products.find(p => p.name.trim().toLowerCase() === (entry.product_name || "").trim().toLowerCase());
+    if (prod) {
+      prod.qty = Number(prod.qty || 0) + Number(entry.qty || 0);
+      prod.sold = Math.max(0, Number(prod.sold || 0) - Number(entry.qty || 0));
+    }
+
+    data.sales.splice(saleIndex, 1);
+    setShopData(data, true);
+    alert(`✅ Deleted ${entry.invoice_no} and restored ${entry.qty} unit(s) back to stock!`);
+  }
+
+  // ==================== BILLING, WHATSAPP, SMS & 1/4 A4 PRINT ====================
   function onSelectSellProduct() {
     const idx = document.getElementById("sellProductSelect").value;
     const p = getShopData().products[idx];
@@ -1031,10 +1051,11 @@
   function reprintFromRegister(invNo, format) { const b = getBillByInvNo(invNo); if (b) printBill(b, format); }
   function whatsappFromRegister(invNo) { const b = getBillByInvNo(invNo); if (b) openWhatsAppForBill(b); }
 
+  // ==================== 1/4 A4 (QUARTER SHEET / A6) & 3" THERMAL PRINT ====================
   function printBill(bill, format) {
     if (!bill) { alert("Generate an invoice first."); return; }
     const s = getSettings();
-    const w = window.open("", "_blank", format === "3INCH" ? "width=380,height=650" : "width=850,height=750");
+    const w = window.open("", "_blank", format === "3INCH" ? "width=380,height=650" : "width=620,height=720");
 
     if (format === "3INCH") {
       const rows = bill.items.map(it => `
@@ -1060,29 +1081,88 @@
         <div class="center" style="font-size:11px;margin-top:6px;">Thank You! Visit Again.</div>
         <script>window.onload=function(){window.print();};<\/script></body></html>`);
     } else {
+      // 1/4 A4 Quarter-Page (98mm x 138mm — 4 Bills fit on 1 A4 Sheet)
       const rows = bill.items.map((it, i) => `
-        <tr><td>${i + 1}</td><td><b>${it.name}</b></td><td>${it.guarantee}</td>
-        <td style="text-align:center;">${it.qty}</td><td style="text-align:right;">₹${Number(it.rate).toFixed(2)}</td>
-        <td style="text-align:right;font-weight:bold;">₹${(it.qty * it.rate).toFixed(2)}</td></tr>`).join("");
+        <tr>
+          <td style="text-align:center;">${i + 1}</td>
+          <td><b>${it.name}</b><br><span style="font-size:7.5px;color:#4B5563;">${it.guarantee}</span></td>
+          <td style="text-align:center;">${it.qty}</td>
+          <td style="text-align:right;">₹${Number(it.rate).toFixed(0)}</td>
+          <td style="text-align:right;font-weight:700;">₹${(it.qty * it.rate).toFixed(2)}</td>
+        </tr>`).join("");
 
-      w.document.write(`<!DOCTYPE html><html><head><title>${bill.invNo} - A4 Invoice</title>
-        <style>@page{size:A4 portrait;margin:14mm;}body{font-family:'Segoe UI',Arial,sans-serif;color:#111827;margin:0;}.box{border:2px solid #1E242B;padding:20px;border-radius:6px;}.header{display:flex;justify-content:space-between;border-bottom:2px solid #1E242B;padding-bottom:12px;}.meta{display:flex;justify-content:space-between;margin:14px 0;background:#F9FAFB;padding:10px 14px;border:1px solid #D1D5DB;font-size:13px;}table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px;}th{background:#1E242B;color:#FBBF24;padding:10px;text-align:left;border:1px solid #1E242B;}td{padding:9px 10px;border:1px solid #D1D5DB;}.total{text-align:right;margin-top:16px;font-size:18px;font-weight:800;}.footer{display:flex;justify-content:space-between;margin-top:45px;font-size:12px;color:#4B5563;}</style></head><body>
-        <div class="box">
-          <div class="header">
-            <div><h1 style="margin:0;font-size:24px;color:#111827;">${s.shopName}</h1><p style="margin:4px 0;font-size:13px;">📍 ${s.address}</p><p style="margin:2px 0;font-size:13px;">📞 ${s.phone} • Proprietor: ${s.owner}</p></div>
-            <div style="text-align:right;"><div style="background:#1E242B;color:#FBBF24;padding:5px 12px;font-weight:700;border-radius:4px;display:inline-block;">RETAIL CASH MEMO</div><p style="margin:8px 0 2px;font-size:13px;"><b>Invoice:</b> ${bill.invNo}</p><p style="margin:0;font-size:13px;"><b>Date:</b> ${bill.date}</p></div>
+      w.document.write(`<!DOCTYPE html><html><head><title>${bill.invNo} - 1/4 A4 Invoice</title>
+        <style>
+          @page { size: A4 portrait; margin: 5mm; }
+          * { box-sizing: border-box; }
+          body { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #111827; }
+          .quarter-box {
+            width: 98mm;
+            min-height: 138mm;
+            border: 1.5px solid #1E242B;
+            border-radius: 4px;
+            padding: 7px 9px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+          }
+          .hdr { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px solid #1E242B; padding-bottom: 4px; }
+          .shop-name { font-size: 13px; font-weight: 800; color: #111827; margin: 0; line-height: 1.1; }
+          .shop-sub { font-size: 8px; color: #374151; margin: 2px 0 0; line-height: 1.25; }
+          .tag { background: #1E242B; color: #FBBF24; font-size: 7.5px; font-weight: 700; padding: 2px 5px; border-radius: 2px; display: inline-block; }
+          .meta { background: #F3F4F6; border: 1px solid #D1D5DB; padding: 4px 6px; margin: 5px 0; font-size: 8.5px; display: flex; justify-content: space-between; }
+          table { width: 100%; border-collapse: collapse; font-size: 8.5px; }
+          th { background: #1E242B; color: #FBBF24; padding: 4px; text-align: left; border: 1px solid #1E242B; }
+          td { padding: 3.5px 4px; border: 1px solid #D1D5DB; vertical-align: top; }
+          .total-row { text-align: right; font-size: 11px; font-weight: 800; margin-top: 6px; padding-top: 4px; border-top: 1px solid #1E242B; }
+          .ftr { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10px; font-size: 7.5px; color: #4B5563; }
+        </style></head><body>
+        <div class="quarter-box">
+          <div>
+            <div class="hdr">
+              <div>
+                <div class="shop-name">${s.shopName}</div>
+                <div class="shop-sub">📍 ${s.address}<br>📞 ${s.phone}</div>
+              </div>
+              <div style="text-align:right;">
+                <span class="tag">CASH MEMO</span>
+                <div style="font-size:8px; margin-top:2px;"><b>No:</b> ${bill.invNo}<br><b>Date:</b> ${bill.date}</div>
+              </div>
+            </div>
+
+            <div class="meta">
+              <div><b>To:</b> ${bill.customer}${bill.phone ? " (" + bill.phone + ")" : ""}</div>
+              <div><b>Mode:</b> ${bill.mode}</div>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:18px; text-align:center;">#</th>
+                  <th>Item & Warranty</th>
+                  <th style="width:24px; text-align:center;">Qty</th>
+                  <th style="width:42px; text-align:right;">Rate</th>
+                  <th style="width:52px; text-align:right;">Amount</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+
+            <div class="total-row">Grand Total Paid: ₹${Number(bill.total).toFixed(2)}</div>
           </div>
-          <div class="meta"><div><b>Billed To:</b> ${bill.customer}${bill.phone ? " | <b>Mob:</b> " + bill.phone : ""}</div><div><b>Payment:</b> ${bill.mode} (PAID)</div></div>
-          <table><thead><tr><th>#</th><th>Product</th><th>Guarantee</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Rate (₹)</th><th style="text-align:right;">Amount (₹)</th></tr></thead><tbody>${rows}</tbody></table>
-          <div class="total">Grand Total Paid: ₹${Number(bill.total).toFixed(2)}</div>
-          <div class="footer"><div>1. Retain this invoice for guarantee claims.<br>2. Thank you for shopping at ${s.shopName}!</div><div style="text-align:right;padding-top:24px;">__________________________<br><b>Authorized Signatory</b></div></div>
+
+          <div class="ftr">
+            <div>Retain for warranty claims.<br>Thank you for visiting!</div>
+            <div style="text-align:right;">__________________<br><b>Authorized Sign</b></div>
+          </div>
         </div>
-        <script>window.onload=function(){window.print();};<\/script></body></html>`);
+        <script>window.onload = function(){ window.print(); };<\/script>
+      </body></html>`);
     }
     w.document.close();
   }
 
-  // ==================== RENDER ALL (EXACT SCREENSHOT 1 & 2 METRICS) ====================
+  // ==================== RENDER ALL ====================
   function renderAll() {
     const data = getShopData();
     const filter = (document.getElementById("invSearch")?.value || "").toLowerCase();
@@ -1135,7 +1215,7 @@
     const onlineInvSet = new Set();
     const allInvSet = new Set();
 
-    data.sales.forEach(s => {
+    data.sales.forEach((s, idx) => {
       const amt = Number(s.total_amount || 0);
       const pft = Number(s.net_profit || 0);
       const modeStr = (s.payment_mode || "Cash").toLowerCase();
@@ -1173,6 +1253,7 @@
             <button class="btn btn-dark" style="padding:3px 7px; font-size:11px;" onclick="reprintFromRegister('${s.invoice_no}','A4')">A4</button>
             <button class="btn btn-gold" style="padding:3px 7px; font-size:11px;" onclick="reprintFromRegister('${s.invoice_no}','3INCH')">3"</button>
             <button class="btn btn-green" style="padding:3px 7px; font-size:11px;" onclick="whatsappFromRegister('${s.invoice_no}')">WA</button>
+            <button class="btn btn-red" style="padding:3px 7px; font-size:11px;" title="Delete & Restore Stock" onclick="deleteSaleEntry(${idx})">🗑️</button>
           </td>
         </tr>`;
       }
