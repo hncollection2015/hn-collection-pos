@@ -3,145 +3,149 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HN COLLECTION | Executive Retail POS</title>
+  <title>HN COLLECTION — RETAIL MANAGEMENT SYSTEM</title>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy-dark: #090016;
-      --navy: #0F172A;
-      --royal: #1E3A8A;
-      --gold: #FACC15;
-      --gold-dark: #D97706;
-      --slate-bg: #F1F5F9;
-      --card-bg: #FFFFFF;
+      --bg: #E5E7EB;
+      --banner-bg: #1E242B;
+      --btn-dark: #232A34;
+      --btn-border: #374151;
+      --gold: #F59E0B;
+      --gold-bright: #FBBF24;
+      --card: #FFFFFF;
       --border: #CBD5E1;
-      --text: #0F172A;
-      --muted: #64748B;
-      --green: #15803D;
-      --red: #B91C1C;
+      --text: #111827;
+      --muted: #6B7280;
     }
     * { box-sizing: border-box; font-family: 'Outfit', system-ui, sans-serif; }
-    body { margin: 0; background: var(--slate-bg); color: var(--text); }
+    body { margin: 0; background: var(--bg); color: var(--text); }
     .mono { font-family: 'JetBrains Mono', monospace; }
 
     /* Login Screen */
     .auth-wrap {
       min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 45%, var(--royal) 100%);
-      padding: 16px;
+      background: linear-gradient(135deg, #111827 0%, #1E293B 100%); padding: 16px;
     }
     .auth-card {
-      background: #fff; width: 100%; max-width: 420px; border-radius: 16px;
-      padding: 28px; box-shadow: 0 24px 48px rgba(0,0,0,0.4); border-top: 5px solid var(--gold);
+      background: #fff; width: 100%; max-width: 410px; border-radius: 14px;
+      padding: 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.45); border-top: 5px solid var(--gold-bright);
     }
-    .auth-brand { text-align: center; margin-bottom: 20px; }
-    .auth-brand h1 { margin: 0; font-size: 23px; font-weight: 800; color: var(--navy); letter-spacing: 0.5px; }
-    .auth-brand p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+    .auth-card h1 { margin: 0; font-size: 22px; font-weight: 800; color: #111827; text-align: center; }
+    .auth-card p { margin: 4px 0 18px; font-size: 12px; color: var(--muted); text-align: center; }
 
-    .form-group { margin-bottom: 13px; }
-    .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #374151; }
     .input-wrap { position: relative; display: flex; align-items: center; }
     input, select {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
-      font-size: 14px; outline: none; background: #fff; color: var(--text);
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 13px; outline: none; background: #fff; color: var(--text);
     }
-    input:focus, select:focus { border-color: var(--royal); box-shadow: 0 0 0 3px rgba(30,58,138,0.12); }
+    input:focus, select:focus { border-color: #2563EB; box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
     .eye-btn {
       position: absolute; right: 10px; background: none; border: none; cursor: pointer;
-      font-size: 16px; color: var(--muted); padding: 4px;
+      font-size: 15px; color: var(--muted); padding: 4px;
     }
+
+    /* Main Container & Dark Banner (Exact Match to Screenshot) */
+    .wrap { max-width: 1300px; margin: 14px auto; padding: 0 14px; }
+    .top-banner {
+      background: linear-gradient(90deg, #1A1F26 0%, #242B35 100%);
+      border-radius: 12px; padding: 18px 22px; color: #fff;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    }
+    .top-banner h2 { margin: 0; font-size: 20px; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.4px; }
+    .top-banner small { display: block; font-size: 12px; color: #D1D5DB; margin-top: 4px; }
+    .status-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill-warn {
+      background: rgba(245,158,11,0.12); border: 1px solid #F59E0B; color: #FBBF24;
+      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .pill-online {
+      background: rgba(16,185,129,0.12); border: 1px solid #10B981; color: #34D399;
+      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .pill-admin {
+      background: rgba(255,255,255,0.08); border: 1px solid #6B7280; color: #E5E7EB;
+      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    /* 7-Button Dark Navigation Row */
+    .nav-row {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 12px 0 16px;
+    }
+    @media (max-width: 980px) { .nav-row { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .nav-row { grid-template-columns: repeat(2, 1fr); } }
+    .nav-btn {
+      background: var(--btn-dark); color: #F3F4F6; border: 1px solid var(--btn-border);
+      border-radius: 8px; padding: 10px 8px; font-size: 12px; font-weight: 600;
+      cursor: pointer; text-align: center; transition: 0.15s;
+    }
+    .nav-btn:hover { background: #374151; }
+    .nav-btn.active { background: #111827; color: var(--gold-bright); border: 1.5px solid var(--gold-bright); }
+
+    /* 4 Colored Gradient Stat Cards (Exact Screenshot Colors) */
+    .stat-grid-4 {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0 18px;
+    }
+    @media (max-width: 860px) { .stat-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .stat-grid-4 { grid-template-columns: 1fr; } }
+    .g-card {
+      border-radius: 10px; padding: 16px 18px; color: #fff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    .g-card span { font-size: 11px; font-weight: 700; text-transform: uppercase; opacity: 0.88; letter-spacing: 0.4px; }
+    .g-card strong { display: block; font-size: 24px; font-weight: 800; margin-top: 6px; }
+    .g-purple { background: linear-gradient(135deg, #312E81 0%, #4338CA 100%); }
+    .g-teal   { background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%); }
+    .g-blue   { background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%); }
+    .g-amber  { background: linear-gradient(135deg, #78350F 0%, #B45309 100%); }
+    .g-slate  { background: linear-gradient(135deg, #334155 0%, #475569 100%); }
+    .g-forest { background: linear-gradient(135deg, #14362D 0%, #1E4D3F 100%); }
+
+    /* Content Cards & Tables */
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .card h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: #111827; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 15px; border: none; border-radius: 8px; font-weight: 600;
-      font-size: 13px; cursor: pointer; transition: 0.15s;
+      padding: 9px 14px; border: none; border-radius: 7px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-navy:hover { background: var(--royal); }
-    .btn-royal { background: var(--royal); color: #fff; }
-    .btn-gold { background: var(--gold); color: var(--navy); font-weight: 700; }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-red { background: #FEE2E2; color: var(--red); }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .link-btn {
-      background: none; border: none; color: var(--royal); font-size: 12px;
-      font-weight: 600; cursor: pointer; padding: 0; text-decoration: underline;
-    }
+    .btn-dark { background: #1E242B; color: #fff; }
+    .btn-dark:hover { background: #111827; }
+    .btn-royal { background: #1E3A8A; color: #fff; }
+    .btn-gold { background: var(--gold-bright); color: #111827; }
+    .btn-green { background: #15803D; color: #fff; }
+    .btn-red { background: #FEE2E2; color: #B91C1C; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: #111827; }
+    .link-btn { background: none; border: none; color: #2563EB; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline; }
 
-    /* Executive Header */
-    .topbar {
-      background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 55%, var(--royal) 100%);
-      color: #fff; padding: 14px 20px; border-bottom: 3px solid var(--gold);
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    details.bulk-box {
+      background: #F3F4F6; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px;
     }
-    .topbar h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; }
-    .topbar small { display: block; font-size: 12px; color: #CBD5E1; margin-top: 2px; }
-    .pill {
-      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      background: rgba(255,255,255,0.08); color: #CBD5E1; border: 1px solid rgba(255,255,255,0.18);
-    }
-    .pill.synced { background: #064E3B; color: #6EE7B7; border-color: #10B981; }
-    .pill.admin { background: #78350F; color: #FDE68A; border-color: #F59E0B; }
-
-    /* Navigation Tabs */
-    .nav-bar {
-      background: #fff; padding: 10px 18px; border-bottom: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-    }
-    .nav-btn {
-      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
-      background: #F8FAFC; font-weight: 600; font-size: 13px; cursor: pointer; color: #334155;
-    }
-    .nav-btn.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
-    .nav-btn.locked { background: #F1F5F9; color: #64748B; border-style: dashed; }
-
-    .container { max-width: 1260px; margin: 16px auto; padding: 0 14px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
-    .grid-inv { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
-    @media (max-width: 860px) { .grid-2, .grid-3, .grid-inv { grid-template-columns: 1fr; } }
-
-    .card {
-      background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.05); margin-bottom: 16px;
-    }
-    .card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--navy); }
-    .card-sub { margin: 0 0 14px; font-size: 12px; color: var(--muted); }
-
-    .stat-box {
-      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px;
-    }
-    .stat-box span { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-    .stat-box strong { display: block; font-size: 22px; color: var(--royal); margin-top: 4px; }
-
-    .info-strip {
-      background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A;
-      padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
-      margin-bottom: 12px; display: flex; justify-content: space-between;
-    }
-
-    .auto-options-box {
-      background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px;
-      padding: 10px 12px; margin-bottom: 12px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center;
-    }
-    @media (max-width: 540px) { .auto-options-box { grid-template-columns: 1fr; } }
+    details.bulk-box summary { font-size: 13px; font-weight: 600; cursor: pointer; color: #374151; }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th { background: var(--navy); color: var(--gold); text-align: left; padding: 9px 10px; font-weight: 600; }
-    td { padding: 9px 10px; border-bottom: 1px solid #E2E8F0; }
+    th { background: #2D343E; color: #F9FAFB; text-align: left; padding: 10px 12px; font-weight: 600; white-space: nowrap; }
+    td { padding: 9px 12px; border-bottom: 1px solid #E5E7EB; }
+    .row-grand { background: #D1FAE5; font-weight: 700; color: #065F46; }
     .table-scroll { overflow-x: auto; }
     .hidden { display: none !important; }
 
     /* PIN Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(9, 0, 22, 0.76);
+      position: fixed; inset: 0; background: rgba(17,24,39,0.75);
       display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px;
     }
     .modal-box {
-      background: #fff; width: 100%; max-width: 360px; border-radius: 14px;
-      padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.45); border-top: 4px solid var(--gold);
-      text-align: center;
+      background: #fff; width: 100%; max-width: 350px; border-radius: 12px;
+      padding: 22px; border-top: 4px solid var(--gold-bright); text-align: center;
     }
   </style>
 </head>
@@ -150,10 +154,8 @@
 <!-- ==================== LOGIN SCREEN ==================== -->
 <div id="authScreen" class="auth-wrap">
   <div class="auth-card">
-    <div class="auth-brand">
-      <h1 id="loginShopTitle">🪑 HN COLLECTION</h1>
-      <p id="loginShopSub">Main Road, Sohanpur Bazar • Retail POS System</p>
-    </div>
+    <h1 id="loginTitle">🪑 HN COLLECTION</h1>
+    <p id="loginSub">Main Road, Sohanpur Bazar • Retail Management System</p>
 
     <form id="loginForm" onsubmit="handleLogin(event)">
       <div class="form-group">
@@ -167,15 +169,15 @@
           <button type="button" class="eye-btn" onclick="togglePass('loginPassword')" title="Show/Hide Password">👁️</button>
         </div>
       </div>
-      <div style="display:flex; justify-content:flex-end; margin-bottom:14px;">
+      <div style="text-align:right; margin-bottom:12px;">
         <button type="button" class="link-btn" onclick="toggleForgot(true)">Forgot / Reset Password?</button>
       </div>
-      <button type="submit" class="btn btn-navy" style="width:100%;">🔐 Login to Store POS →</button>
+      <button type="submit" class="btn btn-dark" style="width:100%;">🔐 Login to Store POS →</button>
     </form>
 
     <form id="forgotForm" class="hidden" onsubmit="handleForgot(event)">
-      <div style="background:#EFF6FF; color:#1E3A8A; padding:10px; border-radius:8px; font-size:12px; margin-bottom:12px;">
-        Enter your <b>Admin Security PIN</b> (Default: <code class="mono">2015</code>) to set a new password.
+      <div style="background:#FEF3C7; color:#92400E; padding:9px; border-radius:7px; font-size:12px; margin-bottom:10px;">
+        Enter <b>Admin Security PIN</b> (Default: <code class="mono">2015</code>) to set a new password.
       </div>
       <div class="form-group">
         <label>Admin Security PIN</label>
@@ -184,25 +186,25 @@
       <div class="form-group">
         <label>New Password</label>
         <div class="input-wrap">
-          <input type="password" id="fpNewPass" placeholder="Enter new password" required />
+          <input type="password" id="fpNewPass" placeholder="New password" required />
           <button type="button" class="eye-btn" onclick="togglePass('fpNewPass')">👁️</button>
         </div>
       </div>
-      <button type="submit" class="btn btn-navy" style="width:100%;">Save New Password</button>
-      <div style="text-align:center; margin-top:12px;">
+      <button type="submit" class="btn btn-dark" style="width:100%;">Update Password</button>
+      <div style="text-align:center; margin-top:10px;">
         <button type="button" class="link-btn" onclick="toggleForgot(false)">← Back to Login</button>
       </div>
     </form>
   </div>
 </div>
 
-<!-- ==================== ADMIN SECURITY PIN MODAL ==================== -->
+<!-- ==================== ADMIN PIN UNLOCK MODAL ==================== -->
 <div id="pinModal" class="modal-backdrop hidden">
   <div class="modal-box">
-    <div style="font-size:30px; margin-bottom:6px;">🔐</div>
-    <h3 style="margin:0 0 6px; color:var(--navy);">Admin Security PIN Required</h3>
-    <p style="margin:0 0 14px; font-size:12px; color:var(--muted);">
-      Inventory, Purchase Rates, Profit & Settings are locked. Enter Admin PIN to unlock.
+    <div style="font-size:28px; margin-bottom:6px;">🔐</div>
+    <h3 style="margin:0 0 6px;">Admin Security PIN</h3>
+    <p style="margin:0 0 12px; font-size:12px; color:var(--muted);">
+      Enter Admin PIN to unlock Inventory, Profit, Cloud Sync & Shop Settings.
     </p>
     <form onsubmit="verifyAdminPin(event)">
       <div class="form-group">
@@ -213,317 +215,345 @@
       </div>
       <div style="display:flex; gap:8px;">
         <button type="button" class="btn btn-outline" style="flex:1;" onclick="closePinModal()">Cancel</button>
-        <button type="submit" class="btn btn-navy" style="flex:1;">Unlock Admin</button>
+        <button type="submit" class="btn btn-dark" style="flex:1;">Unlock</button>
       </div>
     </form>
   </div>
 </div>
 
-<!-- ==================== MAIN POS APP ==================== -->
-<div id="posApp" class="hidden">
-  <div class="topbar">
+<!-- ==================== MAIN APP (EXACT SCREENSHOT LAYOUT) ==================== -->
+<div id="posApp" class="wrap hidden">
+  <!-- TOP DARK BANNER -->
+  <div class="top-banner">
     <div>
       <h2 id="hdrShopName">HN COLLECTION — RETAIL MANAGEMENT SYSTEM</h2>
       <small id="hdrShopMeta">📍 Main Road, Sohanpur Bazar • Proprietor: Irfan Ahmad • 📅 <span id="hdrDate"></span></small>
     </div>
-    <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-      <span id="adminBadge" class="pill">🛡️ STAFF BILLING MODE</span>
-      <span id="syncBadge" class="pill">☁️ LOCAL ONLY</span>
-      <button id="adminToggleBtn" class="btn btn-outline" style="padding:6px 10px; font-size:12px;" onclick="toggleAdminLock()">🔓 Unlock Admin</button>
-      <button class="btn btn-outline" style="padding:6px 10px; font-size:12px;" onclick="pullFromCloud(true)">🔄 Sync Now</button>
-      <button class="btn btn-gold" style="padding:6px 10px; font-size:12px;" onclick="logoutShop()">🔒 Lock</button>
+    <div class="status-pills">
+      <span id="lowStockPill" class="pill-warn">⚠️ 0 Low Stock</span>
+      <span id="sysStatusPill" class="pill-online">● SYSTEM ONLINE</span>
+      <span id="adminModePill" class="pill-admin" onclick="toggleAdminLock()">🛡️ STAFF MODE (Unlock Admin)</span>
     </div>
   </div>
 
-  <div class="nav-bar">
+  <!-- 7-BUTTON NAVIGATION ROW -->
+  <div class="nav-row">
     <button id="nav-sell" class="nav-btn active" onclick="requestTab('sell', this)">🧾 Sell Invoice</button>
-    <button id="nav-inventory" class="nav-btn locked" onclick="requestTab('inventory', this)">🔒 Inventory & Products</button>
-    <button id="nav-sales" class="nav-btn locked" onclick="requestTab('sales', this)">🔒 Sales Register & Profit</button>
-    <button id="nav-cloud" class="nav-btn locked" onclick="requestTab('cloud', this)">🔒 Cloud Sync & Backup</button>
-    <button id="nav-settings" class="nav-btn locked" onclick="requestTab('settings', this)">🔒 Shop Details & PIN</button>
+    <button id="nav-inventory" class="nav-btn" onclick="requestTab('inventory', this)">🔒 Inventory & Products</button>
+    <button id="nav-sales" class="nav-btn" onclick="requestTab('sales', this)">🔒 Sales Register & Profit</button>
+    <button id="nav-reset" class="nav-btn" onclick="requestTab('reset', this)">🔒 System Reset</button>
+    <button class="nav-btn" onclick="pullFromCloud(true)">🔄 Refresh</button>
+    <button class="nav-btn" onclick="lockToStaff()">🔒 Lock</button>
+    <button class="nav-btn" onclick="logoutShop()">🛑 Close App</button>
   </div>
 
-  <div class="container">
-    <!-- ==================== TAB 1: SELL INVOICE ==================== -->
-    <div id="tab-sell" class="tab-panel">
-      <div class="grid-2">
-        <div class="card">
-          <h3>Create Paid Customer Invoice</h3>
-          <p class="card-sub">Enter customer details and select items from inventory</p>
-          <div class="grid-2">
-            <div class="form-group">
-              <label>Customer Name</label>
-              <input type="text" id="custName" placeholder="Walk-in Customer" />
-            </div>
-            <div class="form-group">
-              <label>WhatsApp Number (10-digit)</label>
-              <input type="tel" id="custPhone" placeholder="e.g. 9835012345" />
-            </div>
-          </div>
-          <div class="form-group">
-            <label>Search & Select Product</label>
-            <select id="sellProductSelect" onchange="onSelectSellProduct()"></select>
-          </div>
-          <div class="info-strip">
-            <span id="sellStockInfo">In-Stock: 0 Units</span>
-            <span id="sellGuarInfo">Warranty: -</span>
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label>Quantity</label>
-              <input type="number" id="sellQty" value="1" min="1" oninput="updateItemSubtotal()" />
-            </div>
-            <div class="form-group">
-              <label>Selling Rate (₹)</label>
-              <input type="number" id="sellRate" step="0.01" oninput="updateItemSubtotal()" />
-            </div>
-          </div>
-          <div style="text-align:right; font-weight:700; color:var(--navy); margin-bottom:10px;">
-            Item Subtotal: ₹<span id="itemSubtotal" class="mono">0.00</span>
-          </div>
-          <button class="btn btn-navy" style="width:100%;" onclick="addToCart()">+ Add Item to Invoice</button>
-        </div>
-
-        <div class="card">
-          <h3>Live Invoice Summary</h3>
-          <p class="card-sub">Review items, enter paid amount, and generate bill</p>
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr><th>Item</th><th>Qty</th><th>Rate (₹)</th><th>Guarantee</th><th>Amount (₹)</th><th></th></tr>
-              </thead>
-              <tbody id="cartBody"></tbody>
-            </table>
-          </div>
-          <h3 style="text-align:right; margin-top:12px;">Calculated Bill Total: ₹<span id="cartTotal" class="mono">0.00</span></h3>
-          <div class="grid-2">
-            <div class="form-group">
-              <label>Customer Paid Total (₹)</label>
-              <input type="number" id="paidAmount" step="0.01" />
-            </div>
-            <div class="form-group">
-              <label>Payment Received In</label>
-              <select id="payMode">
-                <option value="Cash">💵 Cash</option>
-                <option value="Online">📱 Online</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- AUTOMATIC PRINT & WHATSAPP PREFERENCES -->
-          <div class="auto-options-box">
-            <div>
-              <label style="display:block; font-size:11px; font-weight:700; color:var(--navy); margin-bottom:4px;">
-                🖨️ Auto-Print Mode on Save
-              </label>
-              <select id="autoPrintMode" onchange="savePrintPref()" style="padding:7px 10px; font-size:12px; font-weight:600;">
-                <option value="A4">🖨️ Auto-Print: A4 Invoice</option>
-                <option value="3INCH">🧾 Auto-Print: 3" Thermal Receipt</option>
-                <option value="OFF">⏸️ Auto-Print: Off (Manual)</option>
-              </select>
-            </div>
-            <div>
-              <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:600; cursor:pointer; padding-top:14px;">
-                <input type="checkbox" id="autoWaCheck" onchange="saveWaPref()" checked style="width:auto;" />
-                📲 Auto-open WhatsApp on save
-              </label>
-            </div>
-          </div>
-
-          <div style="display:flex; gap:10px;">
-            <button class="btn btn-outline" style="flex:1;" onclick="clearCart()">🗑️ Clear Cart</button>
-            <button class="btn btn-navy" style="flex:2;" onclick="generateInvoice()">✅ Generate Paid Invoice</button>
-          </div>
-
-          <!-- MANUAL RE-PRINT (A4 + 3-INCH THERMAL) & WHATSAPP ACTIONS -->
-          <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border);">
-            <div style="font-size:12px; font-weight:700; color:var(--navy); margin-bottom:8px;">
-              🖨️ Manual Print (A4 / 3" Thermal) & 📲 WhatsApp Actions
-              <span style="display:block; font-weight:400; color:var(--muted); font-size:11px;">Customer copy excludes internal purchase rate & profit</span>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button class="btn btn-navy" style="flex:1;" onclick="printBill(lastInvoiceRecord, 'A4')">🖨️ Print A4 Invoice</button>
-              <button class="btn btn-gold" style="flex:1;" onclick="printBill(lastInvoiceRecord, '3INCH')">🧾 Print 3" Thermal</button>
-              <button class="btn btn-green" style="flex:1;" onclick="shareLastWhatsApp()">📲 Send WhatsApp</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== TAB 2: INVENTORY & PRODUCTS ==================== -->
-    <div id="tab-inventory" class="tab-panel hidden">
-      <div class="grid-3">
-        <div class="stat-box"><span>Total Items (SKUs)</span><strong id="statSkus" class="mono">0</strong></div>
-        <div class="stat-box"><span>Total Available Units</span><strong id="statUnits" class="mono">0</strong></div>
-        <div class="stat-box"><span>Total Stock Cost Value</span><strong id="statValue" class="mono">₹0.00</strong></div>
-      </div>
-
-      <div class="grid-inv">
-        <div class="card">
-          <h3>+ Add New Stock Product</h3>
-          <p class="card-sub">Adding an existing product name automatically adds to its stock</p>
-          <div class="grid-2">
-            <div class="form-group">
-              <label>Product Name *</label>
-              <input type="text" id="prodName" list="existingProdList" placeholder="e.g. Nilkamal Arm Chair" />
-              <datalist id="existingProdList"></datalist>
-            </div>
-            <div class="form-group">
-              <label>Quantity to Add *</label>
-              <input type="number" id="prodQty" placeholder="e.g. 10" />
-            </div>
-            <div class="form-group">
-              <label>Purchase Rate per Unit (₹) *</label>
-              <input type="number" id="prodBuy" step="0.01" placeholder="0.00" oninput="calcEstProfit()" />
-            </div>
-            <div class="form-group">
-              <label>Selling Rate per Unit (₹) *</label>
-              <input type="number" id="prodSell" step="0.01" placeholder="0.00" oninput="calcEstProfit()" />
-            </div>
-            <div class="form-group">
-              <label>Guarantee / Warranty</label>
-              <input type="text" id="prodGuar" placeholder="e.g. 1 Year Guarantee" />
-            </div>
-            <div class="form-group" style="display:flex; align-items:flex-end;">
-              <div style="width:100%; background:#DCFCE7; color:var(--green); padding:10px; border-radius:8px; font-size:13px; font-weight:700; text-align:center;">
-                Estimated Unit Profit: ₹<span id="estProfit" class="mono">0.00</span>
-              </div>
-            </div>
-          </div>
-          <button class="btn btn-navy" style="width:100%;" onclick="saveProduct()">💾 Save Product to Inventory</button>
-        </div>
-
-        <div class="card">
-          <h3>✏️ Edit or Remove Existing Item</h3>
-          <p class="card-sub">Modify rates, adjust stock count, or remove a product</p>
-          <div class="form-group">
-            <label>Select Product</label>
-            <select id="editProdSelect" onchange="loadEditProduct()"></select>
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label>Available Stock</label>
-              <input type="number" id="editProdQty" />
-            </div>
-            <div class="form-group">
-              <label>Guarantee</label>
-              <input type="text" id="editProdGuar" />
-            </div>
-            <div class="form-group">
-              <label>Purchase Rate (₹)</label>
-              <input type="number" id="editProdBuy" step="0.01" />
-            </div>
-            <div class="form-group">
-              <label>Sell Rate (₹)</label>
-              <input type="number" id="editProdSell" step="0.01" />
-            </div>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-navy" style="flex:2;" onclick="updateEditedProduct()">💾 Update Details</button>
-            <button class="btn btn-red" style="flex:1;" onclick="deleteEditedProduct()">🗑️ Remove</button>
-          </div>
-        </div>
-      </div>
-
+  <!-- ==================== TAB 1: SELL INVOICE ==================== -->
+  <div id="tab-sell" class="tab-panel">
+    <div class="grid-2">
       <div class="card">
-        <h3>📋 Current Inventory Ledger</h3>
-        <div class="form-group">
-          <input type="text" id="invSearch" placeholder="🔍 Filter Inventory by Product Name..." oninput="renderAll()" />
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr><th>ID</th><th>Product Name</th><th>Total Purchased</th><th>Sold (-)</th><th>Available Stock</th><th>Purchase Rate (₹)</th><th>Sell Rate (₹)</th><th>Guarantee</th><th>Unit Profit (₹)</th></tr>
-            </thead>
-            <tbody id="invBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== TAB 3: SALES REGISTER ==================== -->
-    <div id="tab-sales" class="tab-panel hidden">
-      <div class="grid-3">
-        <div class="stat-box"><span>Total Invoices</span><strong id="statInvoices" class="mono">0</strong></div>
-        <div class="stat-box"><span>Total Revenue</span><strong id="statRevenue" class="mono">₹0.00</strong></div>
-        <div class="stat-box"><span>Total Net Profit</span><strong id="statProfit" class="mono">₹0.00</strong></div>
-      </div>
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h3 style="margin:0;">Sales Register & Profit</h3>
-          <button class="btn btn-outline" onclick="exportCSV()">📥 Export CSV</button>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Product</th><th>Qty</th><th>Paid</th><th>Profit</th><th>Mode</th><th>Print</th></tr>
-            </thead>
-            <tbody id="salesBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== TAB 4: CLOUD SYNC ==================== -->
-    <div id="tab-cloud" class="tab-panel hidden">
-      <div class="card">
-        <h3>☁️ Google Sheet Cloud Sync (HN_Collection_POS_DB)</h3>
-        <p class="card-sub">Keep your mobile & laptop synced with your Google Sheet</p>
-        <div class="form-group">
-          <label>Google Apps Script Web App URL</label>
-          <input type="url" id="cloudUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button class="btn btn-navy" onclick="saveCloudUrl()">🔗 Save & Sync With Cloud</button>
-          <button class="btn btn-green" onclick="pushToCloud(true)">⬆️ Push Current Data to Cloud</button>
-          <button class="btn btn-outline" onclick="pullFromCloud(true)">⬇️ Pull / Load Data from Cloud</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== TAB 5: SHOP DETAILS & PIN ==================== -->
-    <div id="tab-settings" class="tab-panel hidden">
-      <div class="card">
-        <h3>🏪 Shop Details, Admin Security PIN & Login Password</h3>
-        <p class="card-sub">Customize shop name, address, phone numbers, Admin PIN, or login password</p>
+        <h3>🧾 Create Paid Customer Invoice</h3>
         <div class="grid-2">
           <div class="form-group">
-            <label>Shop Name</label>
-            <input type="text" id="setShopName" />
+            <label>Customer Name</label>
+            <input type="text" id="custName" placeholder="Walk-in Customer" />
           </div>
           <div class="form-group">
-            <label>Shop Address</label>
-            <input type="text" id="setAddress" />
+            <label>Customer Mobile (WhatsApp & Normal SMS)</label>
+            <input type="tel" id="custPhone" placeholder="e.g. 9835012345" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Select Product</label>
+          <select id="sellProductSelect" onchange="onSelectSellProduct()"></select>
+        </div>
+        <div style="background:#F3F4F6; padding:8px 12px; border-radius:7px; font-size:12px; font-weight:600; margin-bottom:10px; display:flex; justify-content:space-between;">
+          <span id="sellStockInfo">Available Stock: 0</span>
+          <span id="sellGuarInfo">Guarantee: -</span>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" id="sellQty" value="1" min="1" />
           </div>
           <div class="form-group">
-            <label>Proprietor Name</label>
-            <input type="text" id="setOwner" />
+            <label>Selling Rate (₹)</label>
+            <input type="number" id="sellRate" step="0.01" />
+          </div>
+        </div>
+        <button class="btn btn-dark" style="width:100%;" onclick="addToCart()">+ Add Item to Invoice</button>
+      </div>
+
+      <div class="card">
+        <h3>📋 Live Invoice Summary</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Item</th><th>Qty</th><th>Rate</th><th>Guarantee</th><th>Amount</th><th></th></tr>
+            </thead>
+            <tbody id="cartBody"></tbody>
+          </table>
+        </div>
+        <h3 style="text-align:right; margin-top:12px;">Total Bill: ₹<span id="cartTotal" class="mono">0.00</span></h3>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Customer Paid Total (₹)</label>
+            <input type="number" id="paidAmount" step="0.01" />
           </div>
           <div class="form-group">
-            <label>Shop Mobile Number(s)</label>
-            <input type="text" id="setPhone" />
+            <label>Payment Mode</label>
+            <select id="payMode">
+              <option value="Cash">💵 Cash</option>
+              <option value="Online (UPI / Bank)">📱 Online (UPI / Bank)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- AUTO-PRINT (A4 / 3-INCH) & MESSAGE OPTIONS -->
+        <div class="grid-2" style="background:#F9FAFB; padding:9px 11px; border:1px solid var(--border); border-radius:8px; margin-bottom:10px; align-items:center;">
+          <div>
+            <label style="font-size:11px; font-weight:700; display:block; margin-bottom:3px;">🖨️ Auto-Print Format on Save</label>
+            <select id="autoPrintMode" onchange="savePrintPref()" style="padding:6px 8px; font-size:12px;">
+              <option value="A4">🖨️ Auto-Print: A4 Invoice</option>
+              <option value="3INCH">🧾 Auto-Print: 3" Thermal Receipt</option>
+              <option value="OFF">⏸️ Auto-Print: Off (Manual)</option>
+            </select>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <label style="display:flex; align-items:center; gap:7px; font-size:12px; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="autoWaCheck" onchange="saveWaPref()" checked style="width:auto;" />
+              📲 Auto-open WhatsApp on save
+            </label>
+            <label style="display:flex; align-items:center; gap:7px; font-size:12px; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="autoSmsCheck" onchange="saveSmsPref()" style="width:auto;" />
+              💬 Auto-open Normal SMS on save
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <button class="btn btn-outline" style="flex:1;" onclick="clearCart()">🗑️ Clear Cart</button>
+          <button class="btn btn-green" style="flex:2;" onclick="generateInvoice()">✅ Generate Paid Invoice</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:8px; padding-top:10px; border-top:1px dashed var(--border);">
+          <button class="btn btn-dark" onclick="printBill(lastInvoiceRecord, 'A4')">🖨️ Print A4 Invoice</button>
+          <button class="btn btn-gold" onclick="printBill(lastInvoiceRecord, '3INCH')">🧾 Print 3" Thermal</button>
+          <button class="btn btn-green" onclick="shareLastWhatsApp()">📲 Send WhatsApp</button>
+          <button class="btn btn-royal" onclick="shareLastSMS()">💬 Send Normal SMS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: INVENTORY & PRODUCTS (SCREENSHOT 1 LAYOUT) ==================== -->
+  <div id="tab-inventory" class="tab-panel hidden">
+    <details class="bulk-box">
+      <summary>📤 Excel से एक साथ सारे आइटम Import करें (Bulk Upload)</summary>
+      <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <input type="file" id="bulkCsvFile" accept=".csv" style="max-width:300px;" />
+        <button class="btn btn-dark" onclick="importBulkCSV()">⬆️ Import CSV</button>
+        <small style="color:var(--muted);">Columns: Product Name, Qty, Purchase Rate, Sell Rate, Guarantee</small>
+      </div>
+    </details>
+
+    <!-- 4 GRADIENT CARDS (SCREENSHOT 1) -->
+    <div class="stat-grid-4">
+      <div class="g-card g-purple"><span>📦 TOTAL ITEMS (SKUS)</span><strong id="statSkus" class="mono">0</strong></div>
+      <div class="g-card g-teal"><span>📊 TOTAL AVAILABLE UNITS</span><strong id="statUnits" class="mono">0</strong></div>
+      <div class="g-card g-blue"><span>💰 TOTAL STOCK COST VALUE</span><strong id="statCostVal" class="mono">₹0.00</strong></div>
+      <div class="g-card g-amber"><span>🏷️ POTENTIAL SALE VALUE</span><strong id="statSaleVal" class="mono">₹0.00</strong></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>➕ Add New Stock Product</h3>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Product Name *</label>
+            <input type="text" id="prodName" list="existingProdList" placeholder="e.g. AVRO SUPER" />
+            <datalist id="existingProdList"></datalist>
           </div>
           <div class="form-group">
-            <label>Login User ID</label>
-            <input type="text" id="setUserId" />
+            <label>Quantity to Add *</label>
+            <input type="number" id="prodQty" placeholder="e.g. 10" />
           </div>
           <div class="form-group">
-            <label>Admin Security PIN (Unlocks Inventory, Profit & Reset)</label>
+            <label>Purchase Rate (₹) *</label>
+            <input type="number" id="prodBuy" step="0.01" placeholder="0.00" />
+          </div>
+          <div class="form-group">
+            <label>Selling Rate (₹) *</label>
+            <input type="number" id="prodSell" step="0.01" placeholder="0.00" />
+          </div>
+          <div class="form-group">
+            <label>Guarantee / Warranty</label>
+            <input type="text" id="prodGuar" placeholder="e.g. 1 YEAR GUARANTEE" />
+          </div>
+          <div class="form-group" style="display:flex; align-items:flex-end;">
+            <button class="btn btn-dark" style="width:100%;" onclick="saveProduct()">💾 Save Product</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>✏️ Edit or Remove Item</h3>
+        <div class="form-group">
+          <label>Select Product</label>
+          <select id="editProdSelect" onchange="loadEditProduct()"></select>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label>Available Stock</label><input type="number" id="editProdQty" /></div>
+          <div class="form-group"><label>Guarantee</label><input type="text" id="editProdGuar" /></div>
+          <div class="form-group"><label>Purchase Rate (₹)</label><input type="number" id="editProdBuy" step="0.01" /></div>
+          <div class="form-group"><label>Sell Rate (₹)</label><input type="number" id="editProdSell" step="0.01" /></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-dark" style="flex:2;" onclick="updateEditedProduct()">💾 Update Item</button>
+          <button class="btn btn-red" style="flex:1;" onclick="deleteEditedProduct()">🗑️ Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📋 Current Inventory Ledger</h3>
+      <div class="form-group">
+        <input type="text" id="invSearch" placeholder="🔍 Search product name..." oninput="renderAll()" />
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Product Name</th><th>Purchased</th><th>Sold (-)</th><th>Available</th><th>Purchase Rate</th><th>Sell Rate</th><th>Guarantee</th><th>Unit Profit</th></tr>
+          </thead>
+          <tbody id="invBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: SALES REGISTER & PROFIT (EXACT SCREENSHOT 2 LAYOUT) ==================== -->
+  <div id="tab-sales" class="tab-panel hidden">
+    <!-- 4 GRADIENT CARDS (EXACT SCREENSHOT 2 ORDER & COLORS) -->
+    <div class="stat-grid-4">
+      <div class="g-card g-slate"><span>💰 TOTAL CUSTOMER PAID</span><strong id="statRevenue" class="mono">₹0.00</strong></div>
+      <div class="g-card g-amber"><span>💵 CASH COLLECTION</span><strong id="statCash" class="mono">₹0.00</strong></div>
+      <div class="g-card g-blue"><span>📱 ONLINE COLLECTION</span><strong id="statOnline" class="mono">₹0.00</strong></div>
+      <div class="g-card g-forest"><span>📈 NET PROFIT EARNED</span><strong id="statProfit" class="mono" style="color:#34D399;">₹0.00</strong></div>
+    </div>
+
+    <!-- CASH VS ONLINE PAYMENT SUMMARY TABLE (EXACT SCREENSHOT 2) -->
+    <div class="card">
+      <h3>💳 Cash vs Online Payment Summary</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Payment Mode</th>
+              <th>Total Invoices</th>
+              <th>Total Amount Received (₹)</th>
+              <th>Net Profit (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>💵 Cash</td>
+              <td id="sumCashInv">0</td>
+              <td id="sumCashAmt" class="mono">₹0.00</td>
+              <td id="sumCashProf" class="mono">₹0.00</td>
+            </tr>
+            <tr>
+              <td>📱 Online (UPI / Bank)</td>
+              <td id="sumOnlineInv">0</td>
+              <td id="sumOnlineAmt" class="mono">₹0.00</td>
+              <td id="sumOnlineProf" class="mono">₹0.00</td>
+            </tr>
+            <tr class="row-grand">
+              <td>✅ GRAND TOTAL (ALL PAID)</td>
+              <td id="sumGrandInv">0</td>
+              <td id="sumGrandAmt" class="mono">₹0.00</td>
+              <td id="sumGrandProf" class="mono">₹0.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- COMPLETE ITEM-WISE SALES REGISTER WITH RE-PRINT & WHATSAPP -->
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <h3 style="margin:0;">📊 Complete Sales Register & Profit Ledger</h3>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="salesSearch" placeholder="🔍 Search Invoice / Customer / Item..." oninput="renderAll()" style="width:230px;" />
+          <button class="btn btn-outline" onclick="exportCSV()">📥 Export CSV</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Invoice</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Mobile</th>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Buy Rate</th>
+              <th>Sell Rate</th>
+              <th>Paid</th>
+              <th>Profit</th>
+              <th>Mode</th>
+              <th>Print / Share</th>
+            </tr>
+          </thead>
+          <tbody id="salesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: SYSTEM RESET, SHOP DETAILS & CLOUD SYNC ==================== -->
+  <div id="tab-reset" class="tab-panel hidden">
+    <div class="grid-2">
+      <div class="card">
+        <h3>🏪 Shop Details, Admin PIN & Password</h3>
+        <div class="grid-2">
+          <div class="form-group"><label>Shop Name</label><input type="text" id="setShopName" /></div>
+          <div class="form-group"><label>Shop Address</label><input type="text" id="setAddress" /></div>
+          <div class="form-group"><label>Proprietor Name</label><input type="text" id="setOwner" /></div>
+          <div class="form-group"><label>Mobile Number(s)</label><input type="text" id="setPhone" /></div>
+          <div class="form-group"><label>Login User ID</label><input type="text" id="setUserId" /></div>
+          <div class="form-group">
+            <label>Admin Security PIN</label>
             <div class="input-wrap">
               <input type="password" id="setPin" />
               <button type="button" class="eye-btn" onclick="togglePass('setPin')">👁️</button>
             </div>
           </div>
           <div class="form-group">
-            <label>Change Login Password (Leave blank to keep current)</label>
+            <label>New Login Password (Optional)</label>
             <div class="input-wrap">
-              <input type="password" id="setNewPass" placeholder="New password" />
+              <input type="password" id="setNewPass" placeholder="Leave blank to keep same" />
               <button type="button" class="eye-btn" onclick="togglePass('setNewPass')">👁️</button>
             </div>
           </div>
         </div>
-        <button class="btn btn-navy" onclick="saveSettings()">💾 Save Shop Settings & PIN</button>
+        <button class="btn btn-dark" onclick="saveSettings()">💾 Save Shop Settings</button>
+      </div>
+
+      <div class="card">
+        <h3>☁️ Google Sheet Cloud Sync & System Reset</h3>
+        <div class="form-group">
+          <label>Google Apps Script Web App URL</label>
+          <input type="url" id="cloudUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
+          <button class="btn btn-dark" onclick="saveCloudUrl()">🔗 Save & Sync</button>
+          <button class="btn btn-green" onclick="pushToCloud(true)">⬆️ Push to Cloud</button>
+          <button class="btn btn-outline" onclick="pullFromCloud(true)">⬇️ Pull from Cloud</button>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+        <h3 style="color:#B91C1C;">⚠️ Annual System Reset (PIN Protected)</h3>
+        <p style="font-size:12px; color:var(--muted);">Downloads CSV backup before clearing all shop records.</p>
+        <button class="btn btn-red" onclick="resetSystemData()">🗑️ Reset All Shop Data</button>
       </div>
     </div>
   </div>
@@ -550,6 +580,7 @@
       }
       if (!saved.defaultPrint) saved.defaultPrint = "A4";
       if (typeof saved.autoWa === "undefined") saved.autoWa = true;
+      if (typeof saved.autoSms === "undefined") saved.autoSms = false;
       return saved;
     }
     const def = {
@@ -562,7 +593,8 @@
       pin: "2015",
       cloudUrl: legacyUrl,
       defaultPrint: "A4",
-      autoWa: true
+      autoWa: true,
+      autoSms: false
     };
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(def));
     return def;
@@ -582,6 +614,12 @@
   function saveWaPref() {
     const s = getSettings();
     s.autoWa = document.getElementById("autoWaCheck").checked;
+    saveSettingsObj(s);
+  }
+
+  function saveSmsPref() {
+    const s = getSettings();
+    s.autoSms = document.getElementById("autoSmsCheck").checked;
     saveSettingsObj(s);
   }
 
@@ -624,13 +662,11 @@
   function handleForgot(e) {
     e.preventDefault();
     const s = getSettings();
-    const pin = document.getElementById("fpPin").value.trim();
-    const newPass = document.getElementById("fpNewPass").value;
-    if (pin !== s.pin) {
+    if (document.getElementById("fpPin").value.trim() !== s.pin) {
       alert("❌ Wrong Admin Security PIN!");
       return;
     }
-    s.password = newPass;
+    s.password = document.getElementById("fpNewPass").value;
     saveSettingsObj(s);
     alert("✅ Password updated! Please login now.");
     toggleForgot(false);
@@ -643,33 +679,34 @@
     document.getElementById("authScreen").classList.remove("hidden");
   }
 
+  function lockToStaff() {
+    isAdminUnlocked = false;
+    updateAdminUI();
+  }
+
   function updateAdminUI() {
-    const badge = document.getElementById("adminBadge");
-    const btn = document.getElementById("adminToggleBtn");
-    const tabs = [
+    const pill = document.getElementById("adminModePill");
+    const lockedList = [
       { id: "nav-inventory", icon: "📦", label: "Inventory & Products" },
       { id: "nav-sales", icon: "📊", label: "Sales Register & Profit" },
-      { id: "nav-cloud", icon: "☁️", label: "Cloud Sync & Backup" },
-      { id: "nav-settings", icon: "🏪", label: "Shop Details & PIN" }
+      { id: "nav-reset", icon: "⚙️", label: "System Reset" }
     ];
 
     if (isAdminUnlocked) {
-      badge.textContent = "👑 ADMIN UNLOCKED";
-      badge.classList.add("admin");
-      btn.textContent = "🔒 Lock Admin";
-      tabs.forEach(t => {
+      pill.textContent = "👑 ADMIN UNLOCKED (Click to Lock)";
+      pill.style.borderColor = "#FBBF24";
+      pill.style.color = "#FBBF24";
+      lockedList.forEach(t => {
         const el = document.getElementById(t.id);
         el.textContent = `${t.icon} ${t.label}`;
-        el.classList.remove("locked");
       });
     } else {
-      badge.textContent = "🛡️ STAFF BILLING MODE";
-      badge.classList.remove("admin");
-      btn.textContent = "🔓 Unlock Admin";
-      tabs.forEach(t => {
+      pill.textContent = "🛡️ STAFF MODE (Unlock Admin)";
+      pill.style.borderColor = "#6B7280";
+      pill.style.color = "#E5E7EB";
+      lockedList.forEach(t => {
         const el = document.getElementById(t.id);
         el.textContent = `🔒 ${t.label}`;
-        el.classList.add("locked");
       });
       activateTab("sell", document.getElementById("nav-sell"));
     }
@@ -718,21 +755,16 @@
   }
 
   function toggleAdminLock() {
-    if (isAdminUnlocked) {
-      isAdminUnlocked = false;
-      updateAdminUI();
-    } else {
-      pendingTab = null;
-      openPinModal();
-    }
+    if (isAdminUnlocked) lockToStaff();
+    else { pendingTab = null; openPinModal(); }
   }
 
   // ==================== APP INIT & SETTINGS ====================
   function applyBranding() {
     const s = getSettings();
-    document.title = `${s.shopName} | Executive Retail POS`;
-    document.getElementById("loginShopTitle").textContent = "🪑 " + s.shopName;
-    document.getElementById("loginShopSub").textContent = `${s.address} • Retail POS System`;
+    document.title = `${s.shopName} — RETAIL MANAGEMENT SYSTEM`;
+    document.getElementById("loginTitle").textContent = "🪑 " + s.shopName;
+    document.getElementById("loginSub").textContent = `${s.address} • Retail Management System`;
     document.getElementById("loginUserId").value = s.userId;
 
     const todayStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
@@ -742,6 +774,7 @@
 
     document.getElementById("autoPrintMode").value = s.defaultPrint || "A4";
     document.getElementById("autoWaCheck").checked = s.autoWa !== false;
+    document.getElementById("autoSmsCheck").checked = !!s.autoSms;
 
     document.getElementById("setShopName").value = s.shopName;
     document.getElementById("setAddress").value = s.address;
@@ -758,7 +791,7 @@
     document.getElementById("authScreen").classList.add("hidden");
     document.getElementById("posApp").classList.remove("hidden");
     updateAdminUI();
-    updateSyncBadge(!!s.cloudUrl);
+    updateSyncPill(!!s.cloudUrl);
     renderAll();
     if (s.cloudUrl) pullFromCloud(false);
   }
@@ -775,23 +808,28 @@
     if (np) s.password = np;
     saveSettingsObj(s);
     applyBranding();
-    alert("✅ Shop Details & Admin PIN Saved!");
+    alert("✅ Shop Details & PIN Saved!");
   }
 
-  // ==================== INVENTORY & EDIT/REMOVE ====================
-  function calcEstProfit() {
-    const buy = Number(document.getElementById("prodBuy").value || 0);
-    const sell = Number(document.getElementById("prodSell").value || 0);
-    document.getElementById("estProfit").textContent = (sell - buy).toFixed(2);
+  function resetSystemData() {
+    const s = getSettings();
+    if (prompt("Enter Admin Security PIN to confirm FULL DATA RESET:") !== s.pin) {
+      alert("❌ Wrong PIN! Reset cancelled.");
+      return;
+    }
+    exportCSV();
+    setShopData({ products: [], sales: [] }, true);
+    alert("✅ System reset complete. CSV backup downloaded.");
   }
 
+  // ==================== INVENTORY & BULK UPLOAD ====================
   function saveProduct() {
     const name = document.getElementById("prodName").value.trim();
     const qty = Number(document.getElementById("prodQty").value || 0);
     const buy = Number(document.getElementById("prodBuy").value || 0);
     const sell = Number(document.getElementById("prodSell").value || 0);
     const guar = document.getElementById("prodGuar").value.trim() || "No Guarantee";
-    if (!name || qty <= 0) { alert("Enter valid product name & quantity."); return; }
+    if (!name || qty <= 0) { alert("Enter product name & quantity."); return; }
 
     const data = getShopData();
     const existing = data.products.find(p => p.name.trim().toLowerCase() === name.toLowerCase());
@@ -810,16 +848,11 @@
     setShopData(data);
     document.getElementById("prodName").value = "";
     document.getElementById("prodQty").value = "";
-    document.getElementById("prodBuy").value = "";
-    document.getElementById("prodSell").value = "";
-    document.getElementById("prodGuar").value = "";
-    calcEstProfit();
   }
 
   function loadEditProduct() {
     const idx = document.getElementById("editProdSelect").value;
-    const data = getShopData();
-    const p = data.products[idx];
+    const p = getShopData().products[idx];
     if (!p) return;
     document.getElementById("editProdQty").value = p.qty;
     document.getElementById("editProdGuar").value = p.guarantee || "";
@@ -837,52 +870,66 @@
     p.purchase_rate = Number(document.getElementById("editProdBuy").value || 0);
     p.sell_rate = Number(document.getElementById("editProdSell").value || 0);
     setShopData(data);
-    alert("✅ Product details updated!");
+    alert("✅ Item updated!");
   }
 
   function deleteEditedProduct() {
     const idx = document.getElementById("editProdSelect").value;
     const data = getShopData();
     if (!data.products[idx]) return;
-    if (!confirm(`Remove "${data.products[idx].name}" from inventory?`)) return;
+    if (!confirm(`Delete "${data.products[idx].name}"?`)) return;
     data.products.splice(idx, 1);
     setShopData(data);
   }
 
-  // ==================== BILLING & CART ====================
-  function onSelectSellProduct() {
-    const idx = document.getElementById("sellProductSelect").value;
-    const data = getShopData();
-    const p = data.products[idx];
-    if (p) {
-      document.getElementById("sellRate").value = p.sell_rate;
-      document.getElementById("sellStockInfo").textContent = `In-Stock: ${p.qty} Units`;
-      document.getElementById("sellGuarInfo").textContent = `Warranty: ${p.guarantee || "None"}`;
-      updateItemSubtotal();
-    }
+  function importBulkCSV() {
+    const file = document.getElementById("bulkCsvFile").files[0];
+    if (!file) { alert("Please choose a CSV file first."); return; }
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const lines = ev.target.result.split(/\r?\n/).slice(1);
+      const data = getShopData();
+      lines.forEach(line => {
+        const cols = line.split(",");
+        if (cols.length >= 4 && cols[0].trim()) {
+          const name = cols[0].trim();
+          const qty = Number(cols[1] || 0);
+          const buy = Number(cols[2] || 0);
+          const sell = Number(cols[3] || 0);
+          const guar = (cols[4] || "No Guarantee").trim();
+          const ex = data.products.find(p => p.name.toLowerCase() === name.toLowerCase());
+          if (ex) { ex.qty += qty; ex.total_purchased += qty; }
+          else { data.products.push({ name, qty, total_purchased: qty, sold: 0, purchase_rate: buy, sell_rate: sell, guarantee: guar }); }
+        }
+      });
+      setShopData(data);
+      alert("✅ Bulk CSV Imported!");
+    };
+    reader.readAsText(file);
   }
 
-  function updateItemSubtotal() {
-    const qty = Number(document.getElementById("sellQty").value || 0);
-    const rate = Number(document.getElementById("sellRate").value || 0);
-    document.getElementById("itemSubtotal").textContent = (qty * rate).toFixed(2);
+  // ==================== BILLING, WHATSAPP, SMS & PRINT ====================
+  function onSelectSellProduct() {
+    const idx = document.getElementById("sellProductSelect").value;
+    const p = getShopData().products[idx];
+    if (p) {
+      document.getElementById("sellRate").value = p.sell_rate;
+      document.getElementById("sellStockInfo").textContent = `Available Stock: ${p.qty}`;
+      document.getElementById("sellGuarInfo").textContent = `Guarantee: ${p.guarantee || "None"}`;
+    }
   }
 
   function addToCart() {
     const idx = document.getElementById("sellProductSelect").value;
-    const data = getShopData();
-    const prod = data.products[idx];
+    const prod = getShopData().products[idx];
     const qty = Number(document.getElementById("sellQty").value || 1);
     const rate = Number(document.getElementById("sellRate").value || 0);
     if (!prod || qty <= 0) return;
-    if (qty > prod.qty) { alert(`⚠️ Only ${prod.qty} units available in stock!`); return; }
+    if (qty > prod.qty) { alert(`⚠️ Only ${prod.qty} units in stock!`); return; }
 
-    const existing = cart.find(c => c.name === prod.name && c.rate === rate);
-    if (existing) {
-      existing.qty += qty;
-    } else {
-      cart.push({ name: prod.name, qty, rate, buy: prod.purchase_rate, guarantee: prod.guarantee });
-    }
+    const ex = cart.find(c => c.name === prod.name && c.rate === rate);
+    if (ex) ex.qty += qty;
+    else cart.push({ name: prod.name, qty, rate, buy: prod.purchase_rate, guarantee: prod.guarantee });
     renderCart();
   }
 
@@ -898,11 +945,17 @@
       tbody.innerHTML += `<tr>
         <td><b>${c.name}</b></td><td>${c.qty}</td><td>₹${c.rate.toFixed(2)}</td><td>${c.guarantee}</td>
         <td><b>₹${amt.toFixed(2)}</b></td>
-        <td><button class="btn btn-red" style="padding:3px 7px;" onclick="cart.splice(${i},1);renderCart()">X</button></td>
+        <td><button class="btn btn-red" style="padding:2px 6px;" onclick="cart.splice(${i},1);renderCart()">X</button></td>
       </tr>`;
     });
     document.getElementById("cartTotal").textContent = total.toFixed(2);
     document.getElementById("paidAmount").value = total.toFixed(2);
+  }
+
+  function buildCustomerMessageText(r) {
+    const s = getSettings();
+    const lines = r.items.map((it, idx) => `${idx + 1}. ${it.name} x${it.qty} = Rs.${(it.qty * it.rate).toFixed(2)} (${it.guarantee})`).join("\n");
+    return `${s.shopName}\n${s.address}\nPh: ${s.phone}\n--------------------\nInvoice: ${r.invNo} | Date: ${r.date}\nCustomer: ${r.customer}\n--------------------\n${lines}\n--------------------\nTotal Paid: Rs.${r.total.toFixed(2)} (${r.mode})\nThank you for shopping with us!`;
   }
 
   function generateInvoice() {
@@ -926,12 +979,11 @@
         p.qty = Math.max(0, Number(p.qty) - item.qty);
         p.sold = Number(p.sold || 0) + item.qty;
       }
-      const totalAmt = item.qty * item.rate;
-      const profit = (item.rate - item.buy) * item.qty;
       data.sales.unshift({
         invoice_no: invNo, date: dateStr, customer_name: cust, customer_phone: phone,
         product_name: item.name, qty: item.qty, purchase_rate: item.buy,
-        sell_rate: item.rate, total_amount: totalAmt, net_profit: profit,
+        sell_rate: item.rate, total_amount: item.qty * item.rate,
+        net_profit: (item.rate - item.buy) * item.qty,
         guarantee: item.guarantee, payment_mode: mode
       });
     });
@@ -939,46 +991,45 @@
     setShopData(data);
     clearCart();
 
-    // Automatic Print (A4 or 3-Inch Thermal) based on selected dropdown
     const printChoice = document.getElementById("autoPrintMode").value;
-    if (printChoice === "A4" || printChoice === "3INCH") {
-      printBill(lastInvoiceRecord, printChoice);
-    }
-
-    // Automatic WhatsApp Share if checked
-    if (document.getElementById("autoWaCheck").checked) {
-      shareLastWhatsApp();
-    }
+    if (printChoice === "A4" || printChoice === "3INCH") printBill(lastInvoiceRecord, printChoice);
+    if (document.getElementById("autoWaCheck").checked) shareLastWhatsApp();
+    if (document.getElementById("autoSmsCheck").checked) shareLastSMS();
   }
 
-  function shareLastWhatsApp() {
-    if (!lastInvoiceRecord) { alert("Generate an invoice first."); return; }
-    const s = getSettings();
-    const r = lastInvoiceRecord;
-    let lines = r.items.map((it, idx) => `${idx + 1}. ${it.name} x${it.qty} = ₹${(it.qty * it.rate).toFixed(2)} (${it.guarantee})`).join("\n");
-    let msg = `*${s.shopName}*\n📍 ${s.address}\n📞 ${s.phone}\n--------------------------\n*Invoice:* ${r.invNo} | *Date:* ${r.date}\n*Customer:* ${r.customer}\n--------------------------\n${lines}\n--------------------------\n*Total Paid:* ₹${r.total.toFixed(2)} (${r.mode})\nThank you for shopping with us!`;
-    let cleanPhone = r.phone.replace(/\D/g, "");
+  function openWhatsAppForBill(billObj) {
+    if (!billObj) { alert("Generate an invoice first."); return; }
+    const msg = buildCustomerMessageText(billObj);
+    let cleanPhone = (billObj.phone || "").replace(/\D/g, "");
     if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
     const url = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
     window.open(url, "_blank");
   }
 
-  // ==================== A4 & 3-INCH THERMAL PRINT ====================
-  function reprintFromRegister(invNo, format) {
-    const data = getShopData();
-    const matched = data.sales.filter(s => s.invoice_no === invNo);
-    if (!matched.length) return;
+  function shareLastWhatsApp() { openWhatsAppForBill(lastInvoiceRecord); }
+
+  function shareLastSMS() {
+    if (!lastInvoiceRecord) { alert("Generate an invoice first."); return; }
+    const msg = buildCustomerMessageText(lastInvoiceRecord);
+    const cleanPhone = (lastInvoiceRecord.phone || "").replace(/\D/g, "");
+    const sep = /iPad|iPhone|iPod/.test(navigator.userAgent) ? "&" : "?";
+    window.location.href = `sms:${cleanPhone}${sep}body=${encodeURIComponent(msg)}`;
+  }
+
+  function getBillByInvNo(invNo) {
+    const matched = getShopData().sales.filter(s => s.invoice_no === invNo);
+    if (!matched.length) return null;
     const first = matched[0];
-    printBill({
+    return {
       invNo: first.invoice_no, date: first.date, customer: first.customer_name,
       phone: first.customer_phone || "", mode: first.payment_mode || "Cash",
-      items: matched.map(m => ({
-        name: m.product_name, qty: Number(m.qty),
-        rate: Number(m.sell_rate), guarantee: m.guarantee || ""
-      })),
+      items: matched.map(m => ({ name: m.product_name, qty: Number(m.qty), rate: Number(m.sell_rate), guarantee: m.guarantee || "" })),
       total: matched.reduce((acc, m) => acc + Number(m.total_amount || 0), 0)
-    }, format);
+    };
   }
+
+  function reprintFromRegister(invNo, format) { const b = getBillByInvNo(invNo); if (b) printBill(b, format); }
+  function whatsappFromRegister(invNo) { const b = getBillByInvNo(invNo); if (b) openWhatsAppForBill(b); }
 
   function printBill(bill, format) {
     if (!bill) { alert("Generate an invoice first."); return; }
@@ -989,8 +1040,7 @@
       const rows = bill.items.map(it => `
         <tr>
           <td style="padding:4px 0; border-bottom:1px dashed #999;">
-            <b>${it.name}</b><br>
-            <span style="font-size:10px;">${it.qty} x ₹${Number(it.rate).toFixed(2)} (${it.guarantee})</span>
+            <b>${it.name}</b><br><span style="font-size:10px;">${it.qty} x ₹${Number(it.rate).toFixed(2)} (${it.guarantee})</span>
           </td>
           <td style="text-align:right; vertical-align:top; padding:4px 0; border-bottom:1px dashed #999; font-weight:bold;">
             ₹${(it.qty * it.rate).toFixed(2)}
@@ -998,91 +1048,41 @@
         </tr>`).join("");
 
       w.document.write(`<!DOCTYPE html><html><head><title>${bill.invNo} - 3" Receipt</title>
-        <style>
-          @page { size: 80mm auto; margin: 2mm; }
-          body { width: 74mm; margin: 0 auto; font-family: 'Courier New', monospace; font-size: 12px; color: #000; }
-          .center { text-align: center; }
-          .line { border-top: 1px dashed #000; margin: 6px 0; }
-          table { width: 100%; border-collapse: collapse; }
-        </style></head><body>
-        <div class="center">
-          <div style="font-size:16px; font-weight:bold;">${s.shopName}</div>
-          <div style="font-size:11px;">${s.address}</div>
-          <div style="font-size:11px;">Mob: ${s.phone}</div>
-        </div>
+        <style>@page{size:80mm auto;margin:2mm;}body{width:74mm;margin:0 auto;font-family:'Courier New',monospace;font-size:12px;color:#000;}.center{text-align:center;}.line{border-top:1px dashed #000;margin:6px 0;}table{width:100%;border-collapse:collapse;}</style></head><body>
+        <div class="center"><div style="font-size:16px;font-weight:bold;">${s.shopName}</div><div style="font-size:11px;">${s.address}</div><div style="font-size:11px;">Mob: ${s.phone}</div></div>
         <div class="line"></div>
-        <div style="font-size:11px;">
-          <b>Bill No:</b> ${bill.invNo}<br><b>Date:</b> ${bill.date}<br>
-          <b>Customer:</b> ${bill.customer}${bill.phone ? " (" + bill.phone + ")" : ""}<br>
-          <b>Mode:</b> ${bill.mode}
-        </div>
+        <div style="font-size:11px;"><b>Bill No:</b> ${bill.invNo}<br><b>Date:</b> ${bill.date}<br><b>Customer:</b> ${bill.customer}${bill.phone ? " (" + bill.phone + ")" : ""}<br><b>Mode:</b> ${bill.mode}</div>
         <div class="line"></div>
-        <table><thead><tr><th style="text-align:left; font-size:11px;">ITEM</th><th style="text-align:right; font-size:11px;">AMT</th></tr></thead><tbody>${rows}</tbody></table>
+        <table><thead><tr><th style="text-align:left;font-size:11px;">ITEM</th><th style="text-align:right;font-size:11px;">AMT</th></tr></thead><tbody>${rows}</tbody></table>
         <div class="line"></div>
-        <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:bold;">
-          <span>TOTAL PAID:</span><span>₹${Number(bill.total).toFixed(2)}</span>
-        </div>
+        <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:bold;"><span>TOTAL PAID:</span><span>₹${Number(bill.total).toFixed(2)}</span></div>
         <div class="line"></div>
-        <div class="center" style="font-size:11px; margin-top:6px;">Thank You! Visit Again.</div>
-        <script>window.onload = function(){ window.print(); };<\/script>
-      </body></html>`);
+        <div class="center" style="font-size:11px;margin-top:6px;">Thank You! Visit Again.</div>
+        <script>window.onload=function(){window.print();};<\/script></body></html>`);
     } else {
       const rows = bill.items.map((it, i) => `
-        <tr>
-          <td>${i + 1}</td><td><b>${it.name}</b></td><td>${it.guarantee}</td>
-          <td style="text-align:center;">${it.qty}</td>
-          <td style="text-align:right;">₹${Number(it.rate).toFixed(2)}</td>
-          <td style="text-align:right; font-weight:bold;">₹${(it.qty * it.rate).toFixed(2)}</td>
-        </tr>`).join("");
+        <tr><td>${i + 1}</td><td><b>${it.name}</b></td><td>${it.guarantee}</td>
+        <td style="text-align:center;">${it.qty}</td><td style="text-align:right;">₹${Number(it.rate).toFixed(2)}</td>
+        <td style="text-align:right;font-weight:bold;">₹${(it.qty * it.rate).toFixed(2)}</td></tr>`).join("");
 
       w.document.write(`<!DOCTYPE html><html><head><title>${bill.invNo} - A4 Invoice</title>
-        <style>
-          @page { size: A4 portrait; margin: 14mm; }
-          body { font-family: 'Segoe UI', Arial, sans-serif; color: #0F172A; margin: 0; }
-          .box { border: 2px solid #0F172A; padding: 20px; border-radius: 6px; }
-          .header { display: flex; justify-content: space-between; border-bottom: 2px solid #0F172A; padding-bottom: 12px; }
-          .shop-title { font-size: 24px; font-weight: 800; color: #1E3A8A; margin: 0; }
-          .meta-grid { display: flex; justify-content: space-between; margin: 14px 0; background: #F8FAFC; padding: 10px 14px; border: 1px solid #CBD5E1; border-radius: 4px; font-size: 13px; }
-          table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-          th { background: #0F172A; color: #FACC15; padding: 10px; text-align: left; border: 1px solid #0F172A; }
-          td { padding: 9px 10px; border: 1px solid #CBD5E1; }
-          .total-box { text-align: right; margin-top: 16px; font-size: 18px; font-weight: 800; color: #0F172A; }
-          .footer { display: flex; justify-content: space-between; margin-top: 45px; font-size: 12px; color: #475569; }
-        </style></head><body>
+        <style>@page{size:A4 portrait;margin:14mm;}body{font-family:'Segoe UI',Arial,sans-serif;color:#111827;margin:0;}.box{border:2px solid #1E242B;padding:20px;border-radius:6px;}.header{display:flex;justify-content:space-between;border-bottom:2px solid #1E242B;padding-bottom:12px;}.meta{display:flex;justify-content:space-between;margin:14px 0;background:#F9FAFB;padding:10px 14px;border:1px solid #D1D5DB;font-size:13px;}table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px;}th{background:#1E242B;color:#FBBF24;padding:10px;text-align:left;border:1px solid #1E242B;}td{padding:9px 10px;border:1px solid #D1D5DB;}.total{text-align:right;margin-top:16px;font-size:18px;font-weight:800;}.footer{display:flex;justify-content:space-between;margin-top:45px;font-size:12px;color:#4B5563;}</style></head><body>
         <div class="box">
           <div class="header">
-            <div>
-              <h1 class="shop-title">${s.shopName}</h1>
-              <p style="margin:4px 0; font-size:13px;">📍 ${s.address}</p>
-              <p style="margin:2px 0; font-size:13px;">📞 Contact: ${s.phone} • Proprietor: ${s.owner}</p>
-            </div>
-            <div style="text-align:right;">
-              <div style="background:#0F172A; color:#FACC15; padding:5px 12px; font-weight:700; border-radius:4px; display:inline-block;">RETAIL CASH MEMO</div>
-              <p style="margin:8px 0 2px; font-size:13px;"><b>Invoice No:</b> ${bill.invNo}</p>
-              <p style="margin:0; font-size:13px;"><b>Date:</b> ${bill.date}</p>
-            </div>
+            <div><h1 style="margin:0;font-size:24px;color:#111827;">${s.shopName}</h1><p style="margin:4px 0;font-size:13px;">📍 ${s.address}</p><p style="margin:2px 0;font-size:13px;">📞 ${s.phone} • Proprietor: ${s.owner}</p></div>
+            <div style="text-align:right;"><div style="background:#1E242B;color:#FBBF24;padding:5px 12px;font-weight:700;border-radius:4px;display:inline-block;">RETAIL CASH MEMO</div><p style="margin:8px 0 2px;font-size:13px;"><b>Invoice:</b> ${bill.invNo}</p><p style="margin:0;font-size:13px;"><b>Date:</b> ${bill.date}</p></div>
           </div>
-          <div class="meta-grid">
-            <div><b>Billed To:</b> ${bill.customer}${bill.phone ? " &nbsp;|&nbsp; <b>Mobile:</b> " + bill.phone : ""}</div>
-            <div><b>Payment Mode:</b> ${bill.mode} (PAID)</div>
-          </div>
-          <table>
-            <thead><tr><th style="width:45px;">#</th><th>Product Description</th><th>Guarantee / Warranty</th><th style="text-align:center; width:65px;">Qty</th><th style="text-align:right; width:100px;">Rate (₹)</th><th style="text-align:right; width:115px;">Amount (₹)</th></tr></thead>
-            <tbody>${rows}</tbody>
-          </table>
-          <div class="total-box">Grand Total Paid: ₹${Number(bill.total).toFixed(2)}</div>
-          <div class="footer">
-            <div><b>Terms & Conditions:</b><br>1. Retain this invoice for guarantee claims.<br>2. Thank you for shopping at ${s.shopName}!</div>
-            <div style="text-align:right; padding-top:24px;">__________________________<br><b>Authorized Signatory (${s.shopName})</b></div>
-          </div>
+          <div class="meta"><div><b>Billed To:</b> ${bill.customer}${bill.phone ? " | <b>Mob:</b> " + bill.phone : ""}</div><div><b>Payment:</b> ${bill.mode} (PAID)</div></div>
+          <table><thead><tr><th>#</th><th>Product</th><th>Guarantee</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Rate (₹)</th><th style="text-align:right;">Amount (₹)</th></tr></thead><tbody>${rows}</tbody></table>
+          <div class="total">Grand Total Paid: ₹${Number(bill.total).toFixed(2)}</div>
+          <div class="footer"><div>1. Retain this invoice for guarantee claims.<br>2. Thank you for shopping at ${s.shopName}!</div><div style="text-align:right;padding-top:24px;">__________________________<br><b>Authorized Signatory</b></div></div>
         </div>
-        <script>window.onload = function(){ window.print(); };<\/script>
-      </body></html>`);
+        <script>window.onload=function(){window.print();};<\/script></body></html>`);
     }
     w.document.close();
   }
 
-  // ==================== RENDER TABLES ====================
+  // ==================== RENDER ALL (EXACT SCREENSHOT 1 & 2 METRICS) ====================
   function renderAll() {
     const data = getShopData();
     const filter = (document.getElementById("invSearch")?.value || "").toLowerCase();
@@ -1092,14 +1092,16 @@
     const dl = document.getElementById("existingProdList");
 
     invBody.innerHTML = ""; sellSel.innerHTML = ""; editSel.innerHTML = ""; dl.innerHTML = "";
-    let units = 0, val = 0;
+    let units = 0, costVal = 0, saleVal = 0, lowCount = 0;
 
     data.products.forEach((p, i) => {
       const qty = Number(p.qty || 0);
       const buy = Number(p.purchase_rate || 0);
       const sell = Number(p.sell_rate || 0);
       units += qty;
-      val += qty * buy;
+      costVal += qty * buy;
+      saleVal += qty * sell;
+      if (qty <= 5) lowCount++;
 
       sellSel.innerHTML += `<option value="${i}">${p.name} (Stock: ${qty})</option>`;
       editSel.innerHTML += `<option value="${i}">${p.name}</option>`;
@@ -1108,48 +1110,100 @@
       if (!filter || p.name.toLowerCase().includes(filter)) {
         invBody.innerHTML += `<tr>
           <td>${i + 1}</td><td><b>${p.name}</b></td><td>${p.total_purchased || qty}</td>
-          <td>${p.sold || 0}</td><td style="background:#DCFCE7; font-weight:700;">${qty}</td>
+          <td>${p.sold || 0}</td><td style="font-weight:700; color:#0F766E;">${qty}</td>
           <td>₹${buy.toFixed(2)}</td><td>₹${sell.toFixed(2)}</td><td>${p.guarantee || "-"}</td>
-          <td style="color:var(--green); font-weight:700;">₹${(sell - buy).toFixed(2)}</td>
+          <td style="color:#15803D; font-weight:700;">₹${(sell - buy).toFixed(2)}</td>
         </tr>`;
       }
     });
 
-    if (data.products.length) {
-      onSelectSellProduct();
-      loadEditProduct();
-    }
+    if (data.products.length) { onSelectSellProduct(); loadEditProduct(); }
 
+    document.getElementById("lowStockPill").textContent = `⚠️ ${lowCount} Low Stock`;
     document.getElementById("statSkus").textContent = data.products.length;
     document.getElementById("statUnits").textContent = units;
-    document.getElementById("statValue").textContent = "₹" + val.toFixed(2);
+    document.getElementById("statCostVal").textContent = "₹" + costVal.toLocaleString("en-IN", { minimumFractionDigits: 2 });
+    document.getElementById("statSaleVal").textContent = "₹" + saleVal.toLocaleString("en-IN", { minimumFractionDigits: 2 });
 
+    // Sales Register & Cash vs Online Summary
+    const sFilter = (document.getElementById("salesSearch")?.value || "").toLowerCase();
     const salesBody = document.getElementById("salesBody");
     salesBody.innerHTML = "";
-    let rev = 0, prof = 0;
+
+    let cashAmt = 0, cashProf = 0, onlineAmt = 0, onlineProf = 0;
+    const cashInvSet = new Set();
+    const onlineInvSet = new Set();
+    const allInvSet = new Set();
+
     data.sales.forEach(s => {
-      rev += Number(s.total_amount || 0);
-      prof += Number(s.net_profit || 0);
-      salesBody.innerHTML += `<tr>
-        <td><b>${s.invoice_no}</b></td><td>${s.date}</td><td>${s.customer_name}</td>
-        <td>${s.product_name}</td><td>${s.qty}</td><td>₹${Number(s.total_amount).toFixed(2)}</td>
-        <td style="color:var(--green); font-weight:700;">₹${Number(s.net_profit).toFixed(2)}</td><td>${s.payment_mode}</td>
-        <td style="white-space:nowrap;">
-          <button class="btn btn-outline" style="padding:3px 7px; font-size:11px;" onclick="reprintFromRegister('${s.invoice_no}','A4')">A4</button>
-          <button class="btn btn-gold" style="padding:3px 7px; font-size:11px;" onclick="reprintFromRegister('${s.invoice_no}','3INCH')">3"</button>
-        </td>
-      </tr>`;
+      const amt = Number(s.total_amount || 0);
+      const pft = Number(s.net_profit || 0);
+      const modeStr = (s.payment_mode || "Cash").toLowerCase();
+      allInvSet.add(s.invoice_no);
+
+      if (modeStr.includes("online") || modeStr.includes("upi") || modeStr.includes("bank")) {
+        onlineAmt += amt;
+        onlineProf += pft;
+        onlineInvSet.add(s.invoice_no);
+      } else {
+        cashAmt += amt;
+        cashProf += pft;
+        cashInvSet.add(s.invoice_no);
+      }
+
+      const match = !sFilter ||
+        (s.invoice_no || "").toLowerCase().includes(sFilter) ||
+        (s.customer_name || "").toLowerCase().includes(sFilter) ||
+        (s.product_name || "").toLowerCase().includes(sFilter);
+
+      if (match) {
+        salesBody.innerHTML += `<tr>
+          <td><b>${s.invoice_no}</b></td>
+          <td>${s.date}</td>
+          <td>${s.customer_name}</td>
+          <td>${s.customer_phone || "-"}</td>
+          <td><b>${s.product_name}</b></td>
+          <td>${s.qty}</td>
+          <td>₹${Number(s.purchase_rate || 0).toFixed(2)}</td>
+          <td>₹${Number(s.sell_rate || 0).toFixed(2)}</td>
+          <td><b>₹${amt.toFixed(2)}</b></td>
+          <td style="color:#15803D; font-weight:700;">₹${pft.toFixed(2)}</td>
+          <td>${s.payment_mode}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-dark" style="padding:3px 7px; font-size:11px;" onclick="reprintFromRegister('${s.invoice_no}','A4')">A4</button>
+            <button class="btn btn-gold" style="padding:3px 7px; font-size:11px;" onclick="reprintFromRegister('${s.invoice_no}','3INCH')">3"</button>
+            <button class="btn btn-green" style="padding:3px 7px; font-size:11px;" onclick="whatsappFromRegister('${s.invoice_no}')">WA</button>
+          </td>
+        </tr>`;
+      }
     });
-    document.getElementById("statInvoices").textContent = data.sales.length;
-    document.getElementById("statRevenue").textContent = "₹" + rev.toFixed(2);
-    document.getElementById("statProfit").textContent = "₹" + prof.toFixed(2);
+
+    const totalRev = cashAmt + onlineAmt;
+    const totalProf = cashProf + onlineProf;
+
+    document.getElementById("statRevenue").textContent = "₹" + totalRev.toFixed(2);
+    document.getElementById("statCash").textContent = "₹" + cashAmt.toFixed(2);
+    document.getElementById("statOnline").textContent = "₹" + onlineAmt.toFixed(2);
+    document.getElementById("statProfit").textContent = "₹" + totalProf.toFixed(2);
+
+    document.getElementById("sumCashInv").textContent = cashInvSet.size;
+    document.getElementById("sumCashAmt").textContent = "₹" + cashAmt.toFixed(2);
+    document.getElementById("sumCashProf").textContent = "₹" + cashProf.toFixed(2);
+
+    document.getElementById("sumOnlineInv").textContent = onlineInvSet.size;
+    document.getElementById("sumOnlineAmt").textContent = "₹" + onlineAmt.toFixed(2);
+    document.getElementById("sumOnlineProf").textContent = "₹" + onlineProf.toFixed(2);
+
+    document.getElementById("sumGrandInv").textContent = allInvSet.size;
+    document.getElementById("sumGrandAmt").textContent = "₹" + totalRev.toFixed(2);
+    document.getElementById("sumGrandProf").textContent = "₹" + totalProf.toFixed(2);
   }
 
   function exportCSV() {
     const data = getShopData();
-    let csv = "Invoice No,Date,Customer,Mobile,Product,Qty,Paid Amount,Net Profit,Mode\n";
+    let csv = "Invoice No,Date,Customer,Mobile,Product,Qty,Purchase Rate,Sell Rate,Paid Amount,Net Profit,Guarantee,Mode\n";
     data.sales.forEach(s => {
-      csv += `"${s.invoice_no}","${s.date}","${s.customer_name}","${s.customer_phone}","${s.product_name}",${s.qty},${s.total_amount},${s.net_profit},"${s.payment_mode}"\n`;
+      csv += `"${s.invoice_no}","${s.date}","${s.customer_name}","${s.customer_phone}","${s.product_name}",${s.qty},${s.purchase_rate},${s.sell_rate},${s.total_amount},${s.net_profit},"${s.guarantee}","${s.payment_mode}"\n`;
     });
     const blob = new Blob([csv], { type: "text/csv" });
     const a = document.createElement("a");
@@ -1159,59 +1213,41 @@
   }
 
   // ==================== CLOUD SYNC ====================
-  function updateSyncBadge(ok) {
-    const b = document.getElementById("syncBadge");
-    b.textContent = ok ? "☁️ CLOUD SYNCED" : "☁️ LOCAL ONLY";
-    b.classList.toggle("synced", ok);
+  function updateSyncPill(ok) {
+    const p = document.getElementById("sysStatusPill");
+    p.textContent = ok ? "● CLOUD SYNCED" : "● SYSTEM ONLINE";
   }
 
   function saveCloudUrl() {
     const s = getSettings();
     s.cloudUrl = document.getElementById("cloudUrlInput").value.trim();
     saveSettingsObj(s);
-    updateSyncBadge(!!s.cloudUrl);
+    updateSyncPill(!!s.cloudUrl);
     if (s.cloudUrl) pullFromCloud(true);
   }
 
   async function pushToCloud(notify) {
     const s = getSettings();
-    if (!s.cloudUrl) {
-      if (notify) alert("Please save your Google Apps Script Web App URL first.");
-      return;
-    }
+    if (!s.cloudUrl) { if (notify) alert("Save Google Apps Script Web App URL first."); return; }
     try {
-      await fetch(s.cloudUrl, {
-        method: "POST",
-        mode: "no-cors",
-        body: JSON.stringify(getShopData())
-      });
-      updateSyncBadge(true);
-      if (notify) alert("✅ Store data synced to Google Cloud!");
-    } catch (err) {
-      if (notify) alert("❌ Sync error: " + err.message);
-    }
+      await fetch(s.cloudUrl, { method: "POST", mode: "no-cors", body: JSON.stringify(getShopData()) });
+      updateSyncPill(true);
+      if (notify) alert("✅ Synced to Google Sheet!");
+    } catch (err) { if (notify) alert("❌ Sync error: " + err.message); }
   }
 
   async function pullFromCloud(notify) {
     const s = getSettings();
-    if (!s.cloudUrl) {
-      if (notify) alert("No Cloud URL saved yet.");
-      return;
-    }
+    if (!s.cloudUrl) { if (notify) alert("No Cloud URL saved yet."); return; }
     try {
       const res = await fetch(s.cloudUrl);
       const cloudData = await res.json();
       if (cloudData && (cloudData.products || cloudData.sales)) {
-        setShopData({
-          products: cloudData.products || [],
-          sales: cloudData.sales || []
-        }, false);
-        updateSyncBadge(true);
-        if (notify) alert("✅ Latest data loaded from Google Cloud!");
+        setShopData({ products: cloudData.products || [], sales: cloudData.sales || [] }, false);
+        updateSyncPill(true);
+        if (notify) alert("✅ Latest data loaded from Cloud!");
       }
-    } catch (err) {
-      if (notify) alert("❌ Could not pull from cloud: " + err.message);
-    }
+    } catch (err) { if (notify) alert("❌ Could not pull from cloud: " + err.message); }
   }
 
   applyBranding();
