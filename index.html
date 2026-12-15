@@ -155,14 +155,14 @@
     .table-scroll { overflow-x: auto; }
     .hidden { display: none !important; }
 
-    /* Colorful Cell Badges for Inventory */
+    /* Colorful Cell Badges */
     .cell-avail { background: #DCFCE7; color: #15803D; font-weight: 800; border-radius: 5px; padding: 3px 8px; display: inline-block; }
     .cell-low   { background: #FEE2E2; color: #B91C1C; font-weight: 800; border-radius: 5px; padding: 3px 8px; display: inline-block; }
     .cell-buy   { color: #475569; font-weight: 600; }
     .cell-sell  { color: #1D4ED8; font-weight: 700; }
     .cell-prof  { background: #ECFDF5; color: #047857; font-weight: 800; border-radius: 5px; padding: 3px 8px; display: inline-block; }
 
-    /* Modals (PIN Modal & Customer Invoice Photo Preview Modal) */
+    /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(9, 0, 22, 0.78);
       display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 14px;
@@ -261,7 +261,7 @@
   <div class="inv-preview-card">
     <div id="invoicePreviewContent"></div>
     <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
-      <button class="btn btn-dark" style="flex:1;" onclick="printBill(previewInvoiceObj)">🖨️ Print 1/4 A4</button>
+      <button class="btn btn-dark" style="flex:1;" onclick="printBill(previewInvoiceObj)">🖨️ Print 1/2 A4</button>
       <button class="btn btn-green" style="flex:1;" onclick="openWhatsAppForBill(previewInvoiceObj)">📲 WhatsApp</button>
       <button class="btn btn-outline" style="flex:1;" onclick="closeInvoicePreview()">✖ Close</button>
     </div>
@@ -298,7 +298,10 @@
   <div id="tab-sell" class="tab-panel">
     <div class="grid-2">
       <div class="card">
-        <h3>🧾 Create Paid Customer Invoice</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0;">🧾 Create Paid Customer Invoice</h3>
+          <span id="nextInvBadge" class="mono" style="background:#EFF6FF; border:1px solid #93C5FD; color:var(--royal); padding:3px 9px; border-radius:6px; font-size:12px; font-weight:700;">Next: HNC-1</span>
+        </div>
         <div class="grid-2">
           <div class="form-group">
             <label>Customer Name</label>
@@ -335,7 +338,7 @@
         <div class="table-scroll">
           <table>
             <thead>
-              <tr><th>Item</th><th>Qty</th><th>Rate</th><th>Guarantee</th><th>Amount</th><th></th></tr>
+              <tr><th>Sl.</th><th>Item</th><th>Qty</th><th>Rate</th><th>Guarantee</th><th>Amount</th><th></th></tr>
             </thead>
             <tbody id="cartBody"></tbody>
           </table>
@@ -355,13 +358,12 @@
           </div>
         </div>
 
-        <!-- AUTO-PRINT (1/4 A4) & WHATSAPP PREFERENCES -->
         <div class="grid-2" style="background:#EFF6FF; padding:9px 11px; border:1px solid #BFDBFE; border-radius:8px; margin-bottom:10px; align-items:center;">
           <div>
             <label style="font-size:11px; font-weight:700; display:block; margin-bottom:3px; color:var(--royal);">🖨️ Auto-Print on Save</label>
             <select id="autoPrintMode" onchange="savePrintPref()" style="padding:6px 8px; font-size:12px; font-weight:600;">
               <option value="OFF">👁️ Screen View Only (Photo Click)</option>
-              <option value="A4">🖨️ Auto-Print: 1/4 A4 (4 per Sheet)</option>
+              <option value="A4">🖨️ Auto-Print: 1/2 A4 (2 per Sheet)</option>
             </select>
           </div>
           <div>
@@ -379,7 +381,7 @@
 
         <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; padding-top:10px; border-top:1px dashed var(--border);">
           <button class="btn btn-gold" onclick="showInvoicePreview(lastInvoiceRecord)">👁️ View Bill (Photo)</button>
-          <button class="btn btn-dark" onclick="printBill(lastInvoiceRecord)">🖨️ Print 1/4 A4</button>
+          <button class="btn btn-dark" onclick="printBill(lastInvoiceRecord)">🖨️ Print 1/2 A4</button>
           <button class="btn btn-green" onclick="shareLastWhatsApp()">📲 Send WhatsApp</button>
         </div>
       </div>
@@ -462,7 +464,7 @@
       <div class="table-scroll">
         <table>
           <thead>
-            <tr><th>ID</th><th>Product Name</th><th>Purchased</th><th>Sold (-)</th><th>Available</th><th>Purchase Rate</th><th>Sell Rate</th><th>Guarantee</th><th>Unit Profit</th></tr>
+            <tr><th>Sl. No.</th><th>Product Name</th><th>Purchased</th><th>Sold (-)</th><th>Available</th><th>Purchase Rate</th><th>Sell Rate</th><th>Guarantee</th><th>Unit Profit</th></tr>
           </thead>
           <tbody id="invBody"></tbody>
         </table>
@@ -519,7 +521,7 @@
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
         <h3 style="margin:0;">📊 Complete Sales Register & Profit Ledger</h3>
         <div style="display:flex; gap:8px;">
-          <input type="text" id="salesSearch" placeholder="🔍 Search Invoice / Customer / Item..." oninput="renderAll()" style="width:230px;" />
+          <input type="text" id="salesSearch" placeholder="🔍 Search HNC / Customer / Item..." oninput="renderAll()" style="width:230px;" />
           <button class="btn btn-outline" onclick="exportCSV()">📥 Export CSV</button>
         </div>
       </div>
@@ -527,7 +529,8 @@
         <table>
           <thead>
             <tr>
-              <th>Invoice</th>
+              <th>Sl. No.</th>
+              <th>Invoice No</th>
               <th>Date</th>
               <th>Customer</th>
               <th>Mobile</th>
@@ -662,6 +665,19 @@
     localStorage.setItem(DATA_KEY, JSON.stringify(data));
     renderAll();
     if (autoPush) pushToCloud(false);
+  }
+
+  // ==================== SEQUENTIAL HNC-1, HNC-2... INVOICE GENERATOR ====================
+  function getNextHncInvoiceNo(data) {
+    let maxNum = 0;
+    (data.sales || []).forEach(s => {
+      const m = String(s.invoice_no || "").trim().match(/^HNC-(\d+)$/i);
+      if (m) {
+        const n = parseInt(m[1], 10);
+        if (n > maxNum) maxNum = n;
+      }
+    });
+    return "HNC-" + (maxNum + 1);
   }
 
   // ==================== AUTH & ADMIN PIN LOCK ====================
@@ -848,7 +864,7 @@
     }
     exportCSV();
     setShopData({ products: [], sales: [] }, true);
-    alert("✅ System reset complete. CSV backup downloaded.");
+    alert("✅ System reset complete. Next invoice will start from HNC-1.");
   }
 
   // ==================== INVENTORY & BULK UPLOAD ====================
@@ -996,6 +1012,7 @@
       const amt = c.qty * c.rate;
       total += amt;
       tbody.innerHTML += `<tr>
+        <td><b>${i + 1}</b></td>
         <td><b>${c.name}</b></td><td>${c.qty}</td><td>₹${c.rate.toFixed(2)}</td><td>${c.guarantee}</td>
         <td><b>₹${amt.toFixed(2)}</b></td>
         <td><button class="btn btn-red" style="padding:2px 6px;" onclick="cart.splice(${i},1);renderCart()">X</button></td>
@@ -1017,7 +1034,7 @@
     const cust = document.getElementById("custName").value.trim() || "Walk-in Customer";
     const phone = document.getElementById("custPhone").value.trim();
     const mode = document.getElementById("payMode").value;
-    const invNo = "INV-" + Date.now().toString().slice(-6);
+    const invNo = getNextHncInvoiceNo(data);
     const dateStr = new Date().toLocaleDateString("en-IN");
 
     lastInvoiceRecord = {
@@ -1044,7 +1061,6 @@
     setShopData(data);
     clearCart();
 
-    // Always display colorful on-screen invoice so customer can click a photo immediately
     showInvoicePreview(lastInvoiceRecord);
 
     if (document.getElementById("autoPrintMode").value === "A4") {
@@ -1062,7 +1078,7 @@
     const s = getSettings();
     const rows = bill.items.map((it, i) => `
       <tr>
-        <td>${i + 1}</td>
+        <td style="text-align:center;"><b>${i + 1}</b></td>
         <td><b>${it.name}</b><br><span style="font-size:10px;color:#475569;">${it.guarantee}</span></td>
         <td style="text-align:center;">${it.qty}</td>
         <td style="text-align:right;">₹${Number(it.rate).toFixed(2)}</td>
@@ -1088,7 +1104,7 @@
 
       <table style="font-size:12px;">
         <thead>
-          <tr><th>#</th><th>Item & Warranty</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Total</th></tr>
+          <tr><th style="text-align:center;">Sl.</th><th>Item & Warranty</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Total</th></tr>
         </thead>
         <tbody>${rows}</tbody>
       </table>
@@ -1135,73 +1151,90 @@
   function reprintFromRegister(invNo) { const b = getBillByInvNo(invNo); if (b) printBill(b); }
   function whatsappFromRegister(invNo) { const b = getBillByInvNo(invNo); if (b) openWhatsAppForBill(b); }
 
-  // ==================== 1/4 A4 QUARTER-PAGE PRINT ====================
+  // ==================== 1/2 A4 PORTRAIT HALF-PAGE PRINT (2 INVOICES PER A4) ====================
   function printBill(bill) {
     if (!bill) { alert("Generate an invoice first."); return; }
     const s = getSettings();
-    const w = window.open("", "_blank", "width=620,height=720");
+    const w = window.open("", "_blank", "width=820,height=650");
     const rows = bill.items.map((it, i) => `
       <tr>
         <td style="text-align:center;">${i + 1}</td>
-        <td><b>${it.name}</b><br><span style="font-size:7.5px;color:#4B5563;">${it.guarantee}</span></td>
+        <td><b>${it.name}</b><br><span style="font-size:9px;color:#475569;">${it.guarantee}</span></td>
         <td style="text-align:center;">${it.qty}</td>
-        <td style="text-align:right;">₹${Number(it.rate).toFixed(0)}</td>
+        <td style="text-align:right;">₹${Number(it.rate).toFixed(2)}</td>
         <td style="text-align:right;font-weight:700;">₹${(it.qty * it.rate).toFixed(2)}</td>
       </tr>`).join("");
 
-    w.document.write(`<!DOCTYPE html><html><head><title>${bill.invNo} - 1/4 A4 Invoice</title>
+    w.document.write(`<!DOCTYPE html><html><head><title>${bill.invNo} - 1/2 A4 Portrait Invoice</title>
       <style>
-        @page { size: A4 portrait; margin: 5mm; }
+        @page { size: A4 portrait; margin: 6mm; }
         * { box-sizing: border-box; }
         body { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #0F172A; }
-        .quarter-box {
-          width: 98mm; min-height: 138mm; border: 1.5px solid #1E3A8A; border-radius: 4px;
-          padding: 7px 9px; display: flex; flex-direction: column; justify-content: space-between;
+        .half-a4-box {
+          width: 196mm;
+          height: 136mm;
+          border: 2px solid #1E3A8A;
+          border-radius: 6px;
+          padding: 10px 14px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          page-break-inside: avoid;
         }
-        .hdr { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px solid #1E3A8A; padding-bottom: 4px; }
-        .shop-name { font-size: 13px; font-weight: 800; color: #1E3A8A; margin: 0; line-height: 1.1; }
-        .shop-sub { font-size: 8px; color: #334155; margin: 2px 0 0; line-height: 1.25; }
-        .tag { background: #0F172A; color: #FACC15; font-size: 7.5px; font-weight: 700; padding: 2px 5px; border-radius: 2px; display: inline-block; }
-        .meta { background: #EFF6FF; border: 1px solid #BFDBFE; padding: 4px 6px; margin: 5px 0; font-size: 8.5px; display: flex; justify-content: space-between; }
-        table { width: 100%; border-collapse: collapse; font-size: 8.5px; }
-        th { background: #0F172A; color: #FACC15; padding: 4px; text-align: left; border: 1px solid #0F172A; }
-        td { padding: 3.5px 4px; border: 1px solid #CBD5E1; vertical-align: top; }
-        .total-row { text-align: right; font-size: 11px; font-weight: 800; margin-top: 6px; padding-top: 4px; border-top: 1px solid #1E3A8A; }
-        .ftr { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10px; font-size: 7.5px; color: #475569; }
+        .hdr { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1E3A8A; padding-bottom: 6px; }
+        .shop-name { font-size: 18px; font-weight: 800; color: #1E3A8A; margin: 0; line-height: 1.15; }
+        .shop-sub { font-size: 10.5px; color: #334155; margin: 2px 0 0; line-height: 1.3; }
+        .tag { background: #0F172A; color: #FACC15; font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 3px; display: inline-block; }
+        .meta { background: #EFF6FF; border: 1px solid #BFDBFE; padding: 6px 10px; margin: 7px 0; border-radius: 4px; font-size: 11px; display: flex; justify-content: space-between; }
+        table { width: 100%; border-collapse: collapse; font-size: 11px; }
+        th { background: #0F172A; color: #FACC15; padding: 6px 7px; text-align: left; border: 1px solid #0F172A; }
+        td { padding: 5px 7px; border: 1px solid #CBD5E1; vertical-align: top; }
+        .total-row { text-align: right; font-size: 14px; font-weight: 800; margin-top: 8px; padding-top: 6px; border-top: 1.5px solid #1E3A8A; color: #0F172A; }
+        .ftr { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12px; font-size: 9.5px; color: #475569; }
       </style></head><body>
-      <div class="quarter-box">
+      <div class="half-a4-box">
         <div>
           <div class="hdr">
             <div>
               <div class="shop-name">${s.shopName}</div>
-              <div class="shop-sub">📍 ${s.address}<br>📞 ${s.phone}</div>
+              <div class="shop-sub">📍 ${s.address} &nbsp;•&nbsp; Proprietor: ${s.owner}<br>📞 Contact: ${s.phone}</div>
             </div>
             <div style="text-align:right;">
-              <span class="tag">CASH MEMO</span>
-              <div style="font-size:8px; margin-top:2px;"><b>No:</b> ${bill.invNo}<br><b>Date:</b> ${bill.date}</div>
+              <span class="tag">RETAIL CASH MEMO</span>
+              <div style="font-size:10.5px; margin-top:4px;"><b>Invoice No:</b> ${bill.invNo}<br><b>Date:</b> ${bill.date}</div>
             </div>
           </div>
+
           <div class="meta">
-            <div><b>To:</b> ${bill.customer}${bill.phone ? " (" + bill.phone + ")" : ""}</div>
-            <div><b>Mode:</b> ${bill.mode}</div>
+            <div><b>Billed To:</b> ${bill.customer}${bill.phone ? " &nbsp;|&nbsp; <b>Mobile:</b> " + bill.phone : ""}</div>
+            <div><b>Payment Mode:</b> ${bill.mode} (PAID)</div>
           </div>
+
           <table>
             <thead>
               <tr>
-                <th style="width:18px; text-align:center;">#</th>
-                <th>Item & Warranty</th>
-                <th style="width:24px; text-align:center;">Qty</th>
-                <th style="width:42px; text-align:right;">Rate</th>
-                <th style="width:52px; text-align:right;">Amount</th>
+                <th style="width:32px; text-align:center;">Sl.</th>
+                <th>Product Description & Warranty</th>
+                <th style="width:45px; text-align:center;">Qty</th>
+                <th style="width:75px; text-align:right;">Rate (₹)</th>
+                <th style="width:88px; text-align:right;">Amount (₹)</th>
               </tr>
             </thead>
             <tbody>${rows}</tbody>
           </table>
+
           <div class="total-row">Grand Total Paid: ₹${Number(bill.total).toFixed(2)}</div>
         </div>
+
         <div class="ftr">
-          <div>Retain for warranty claims.<br>Thank you for visiting!</div>
-          <div style="text-align:right;">__________________<br><b>Authorized Sign</b></div>
+          <div>
+            <b>Terms & Conditions:</b> Retain this invoice for guarantee/warranty claims.<br>
+            Thank you for shopping at <b>${s.shopName}</b>!
+          </div>
+          <div style="text-align:right;">
+            ___________________________<br>
+            <b>Authorized Signatory (${s.shopName})</b>
+          </div>
         </div>
       </div>
       <script>window.onload = function(){ window.print(); };<\/script>
@@ -1212,6 +1245,8 @@
   // ==================== RENDER ALL ====================
   function renderAll() {
     const data = getShopData();
+    document.getElementById("nextInvBadge").textContent = "Next: " + getNextHncInvoiceNo(data);
+
     const filter = (document.getElementById("invSearch")?.value || "").toLowerCase();
     const invBody = document.getElementById("invBody");
     const sellSel = document.getElementById("sellProductSelect");
@@ -1263,7 +1298,7 @@
     const salesBody = document.getElementById("salesBody");
     salesBody.innerHTML = "";
 
-    let cashAmt = 0, cashProf = 0, onlineAmt = 0, onlineProf = 0;
+    let cashAmt = 0, cashProf = 0, onlineAmt = 0, onlineProf = 0, slCounter = 0;
     const cashInvSet = new Set();
     const onlineInvSet = new Set();
     const allInvSet = new Set();
@@ -1290,8 +1325,10 @@
         (s.product_name || "").toLowerCase().includes(sFilter);
 
       if (match) {
+        slCounter++;
         salesBody.innerHTML += `<tr>
-          <td><b>${s.invoice_no}</b></td>
+          <td><b>${slCounter}</b></td>
+          <td><b style="color:var(--royal);">${s.invoice_no}</b></td>
           <td>${s.date}</td>
           <td>${s.customer_name}</td>
           <td>${s.customer_phone || "-"}</td>
@@ -1335,9 +1372,9 @@
 
   function exportCSV() {
     const data = getShopData();
-    let csv = "Invoice No,Date,Customer,Mobile,Product,Qty,Purchase Rate,Sell Rate,Paid Amount,Net Profit,Guarantee,Mode\n";
-    data.sales.forEach(s => {
-      csv += `"${s.invoice_no}","${s.date}","${s.customer_name}","${s.customer_phone}","${s.product_name}",${s.qty},${s.purchase_rate},${s.sell_rate},${s.total_amount},${s.net_profit},"${s.guarantee}","${s.payment_mode}"\n`;
+    let csv = "Sl No,Invoice No,Date,Customer,Mobile,Product,Qty,Purchase Rate,Sell Rate,Paid Amount,Net Profit,Guarantee,Mode\n";
+    data.sales.forEach((s, i) => {
+      csv += `${i + 1},"${s.invoice_no}","${s.date}","${s.customer_name}","${s.customer_phone}","${s.product_name}",${s.qty},${s.purchase_rate},${s.sell_rate},${s.total_amount},${s.net_profit},"${s.guarantee}","${s.payment_mode}"\n`;
     });
     const blob = new Blob([csv], { type: "text/csv" });
     const a = document.createElement("a");
