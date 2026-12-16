@@ -121,7 +121,8 @@
     }
     .card h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: var(--royal); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
     .btn {
       padding: 9px 14px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600;
@@ -362,18 +363,27 @@
           </div>
         </div>
 
-        <div class="grid-2" style="background:#EFF6FF; padding:9px 11px; border:1px solid #BFDBFE; border-radius:8px; margin-bottom:10px; align-items:center;">
+        <!-- PRINT, GUARANTEE LANGUAGE SELECTOR & WHATSAPP OPTIONS -->
+        <div class="grid-3" style="background:#EFF6FF; padding:9px 11px; border:1px solid #BFDBFE; border-radius:8px; margin-bottom:10px; align-items:center;">
           <div>
             <label style="font-size:11px; font-weight:700; display:block; margin-bottom:3px; color:var(--royal);">🖨️ Auto-Print on Save</label>
             <select id="autoPrintMode" onchange="savePrintPref()" style="padding:6px 8px; font-size:12px; font-weight:600;">
-              <option value="OFF">👁️ Screen View Only (Photo Click)</option>
-              <option value="A4">🖨️ Auto-Print: 1/2 A4 (2 per Sheet)</option>
+              <option value="OFF">👁️ Screen View Only</option>
+              <option value="A4">🖨️ Print 1/2 A4</option>
             </select>
           </div>
           <div>
-            <label style="display:flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--green); cursor:pointer; padding-top:14px;">
+            <label style="font-size:11px; font-weight:700; display:block; margin-bottom:3px; color:var(--royal);">🛡️ Guarantee Note Language</label>
+            <select id="guarLangMode" onchange="saveGuarLangPref()" style="padding:6px 8px; font-size:12px; font-weight:700; color:#1E3A8A;">
+              <option value="BOTH">🌐 Both (English + हिंदी)</option>
+              <option value="EN">🇬🇧 English Only</option>
+              <option value="HI">🇮🇳 हिंदी Only (केवल हिंदी)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--green); cursor:pointer; padding-top:15px;">
               <input type="checkbox" id="autoWaCheck" onchange="saveWaPref()" checked style="width:auto;" />
-              📲 Auto-open WhatsApp on save
+              📲 Auto WhatsApp
             </label>
           </div>
         </div>
@@ -431,14 +441,20 @@
             <label>Selling Rate (₹) *</label>
             <input type="number" id="prodSell" step="0.01" placeholder="0.00" />
           </div>
-          <div class="form-group">
-            <label>Guarantee (English)</label>
-            <input type="text" id="prodGuar" placeholder="1 year guarantee (chair replacement charge 100 rs per chair)" />
-          </div>
-          <div class="form-group" style="display:flex; align-items:flex-end;">
-            <button class="btn btn-dark" style="width:100%;" onclick="saveProduct()">💾 Save Product</button>
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Select Guarantee Option (Dropdown + Custom)</label>
+            <div class="grid-2">
+              <select id="prodGuarPreset" onchange="applyGuarPreset('prodGuarPreset', 'prodGuar')">
+                <option value="1 year guarantee (chair replacement charge 100 rs per chair)">1 year guarantee (chair replacement charge 100 rs per chair)</option>
+                <option value="3 year guarantee (chair replacement charge 150 rs per chair)">3 year guarantee (chair replacement charge 150 rs per chair)</option>
+                <option value="No Guarantee">No Guarantee</option>
+                <option value="CUSTOM">✍️ Custom Guarantee (खुद लिखें)</option>
+              </select>
+              <input type="text" id="prodGuar" value="1 year guarantee (chair replacement charge 100 rs per chair)" placeholder="Enter guarantee text" />
+            </div>
           </div>
         </div>
+        <button class="btn btn-dark" style="width:100%;" onclick="saveProduct()">💾 Save Product</button>
       </div>
 
       <div class="card">
@@ -449,7 +465,16 @@
         </div>
         <div class="grid-2">
           <div class="form-group"><label>Available Stock</label><input type="number" id="editProdQty" /></div>
-          <div class="form-group"><label>Guarantee</label><input type="text" id="editProdGuar" /></div>
+          <div class="form-group">
+            <label>Quick Select Guarantee</label>
+            <select id="editGuarPreset" onchange="applyGuarPreset('editGuarPreset', 'editProdGuar')">
+              <option value="CUSTOM">-- Keep / Custom --</option>
+              <option value="1 year guarantee (chair replacement charge 100 rs per chair)">1 year guarantee (₹100/chair)</option>
+              <option value="3 year guarantee (chair replacement charge 150 rs per chair)">3 year guarantee (₹150/chair)</option>
+              <option value="No Guarantee">No Guarantee</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column: span 2;"><label>Guarantee Text</label><input type="text" id="editProdGuar" /></div>
           <div class="form-group"><label>Purchase Rate (₹)</label><input type="number" id="editProdBuy" step="0.01" /></div>
           <div class="form-group"><label>Sell Rate (₹)</label><input type="number" id="editProdSell" step="0.01" /></div>
         </div>
@@ -625,6 +650,7 @@
         localStorage.setItem(SETTINGS_KEY, JSON.stringify(saved));
       }
       if (!saved.defaultPrint) saved.defaultPrint = "OFF";
+      if (!saved.guarLang) saved.guarLang = "BOTH";
       if (typeof saved.autoWa === "undefined") saved.autoWa = true;
       return saved;
     }
@@ -638,6 +664,7 @@
       pin: "2015",
       cloudUrl: legacyUrl,
       defaultPrint: "OFF",
+      guarLang: "BOTH",
       autoWa: true
     };
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(def));
@@ -655,10 +682,26 @@
     saveSettingsObj(s);
   }
 
+  function saveGuarLangPref() {
+    const s = getSettings();
+    s.guarLang = document.getElementById("guarLangMode").value;
+    saveSettingsObj(s);
+  }
+
   function saveWaPref() {
     const s = getSettings();
     s.autoWa = document.getElementById("autoWaCheck").checked;
     saveSettingsObj(s);
+  }
+
+  function applyGuarPreset(selectId, inputId) {
+    const val = document.getElementById(selectId).value;
+    const inp = document.getElementById(inputId);
+    if (val === "CUSTOM") {
+      inp.focus();
+    } else {
+      inp.value = val;
+    }
   }
 
   function getShopData() {
@@ -826,6 +869,7 @@
     document.getElementById("cloudUrlInput").value = s.cloudUrl || "";
 
     document.getElementById("autoPrintMode").value = s.defaultPrint || "OFF";
+    document.getElementById("guarLangMode").value = s.guarLang || "BOTH";
     document.getElementById("autoWaCheck").checked = s.autoWa !== false;
 
     document.getElementById("setShopName").value = s.shopName;
@@ -1030,7 +1074,7 @@
     document.getElementById("paidAmount").value = total.toFixed(2);
   }
 
-  // ==================== BILINGUAL (ENGLISH + HINDI) GUARANTEE NOTE ====================
+  // ==================== BILINGUAL / ENGLISH / HINDI GUARANTEE NOTE ====================
   function translateGuaranteeToHindi(engText) {
     let text = String(engText || "").trim();
     if (!text || /^no\s*guarantee$/i.test(text) || /^none$/i.test(text) || text === "-") {
@@ -1064,29 +1108,54 @@
     return list;
   }
 
-  function buildGuaranteeNoteHtml(items, fontSize = "11px") {
+  function buildGuaranteeNoteHtml(items, fontSize = "11px", langMode = null) {
+    const mode = langMode || document.getElementById("guarLangMode")?.value || getSettings().guarLang || "BOTH";
     const uniqueGuars = getUniqueGuarantees(items);
+
+    let title = "Note (Guarantee / गारंटी नोट):";
+    if (mode === "EN") title = "Note (Guarantee):";
+    else if (mode === "HI") title = "नोट (गारंटी):";
+
     const lines = uniqueGuars.map((g, idx) => {
       const bullet = uniqueGuars.length > 1 ? `${idx + 1}. ` : "• ";
-      return `<div style="margin-bottom:2px;">
-        <div><b>${bullet}English:</b> ${g.en}</div>
-        <div style="color:#1E3A8A; font-weight:700;"><b>${bullet}हिंदी:</b> ${g.hi}</div>
-      </div>`;
+      if (mode === "EN") {
+        return `<div style="margin-bottom:2px;"><b>${bullet}</b>${g.en}</div>`;
+      } else if (mode === "HI") {
+        return `<div style="margin-bottom:2px; color:#1E3A8A; font-weight:700;"><b>${bullet}</b>${g.hi}</div>`;
+      } else {
+        return `<div style="margin-bottom:2px;">
+          <div><b>${bullet}English:</b> ${g.en}</div>
+          <div style="color:#1E3A8A; font-weight:700;"><b>${bullet}हिंदी:</b> ${g.hi}</div>
+        </div>`;
+      }
     }).join("");
 
     return `<div style="font-size:${fontSize}; color:#0F172A; line-height:1.35;">
-      <div style="font-weight:800; color:#1E3A8A; text-decoration:underline; margin-bottom:3px;">Note (Guarantee / गारंटी नोट):</div>
+      <div style="font-weight:800; color:#1E3A8A; text-decoration:underline; margin-bottom:3px;">${title}</div>
       ${lines}
     </div>`;
   }
 
   function buildCustomerMessageText(r) {
     const s = getSettings();
+    const mode = r.guarLang || document.getElementById("guarLangMode")?.value || s.guarLang || "BOTH";
     const addrLine = r.address ? `\n🏠 Address: ${r.address}` : "";
     const lines = r.items.map((it, idx) => `${idx + 1}. ${it.name} x${it.qty} = Rs.${(it.qty * it.rate).toFixed(2)}`).join("\n");
     const uniqueGuars = getUniqueGuarantees(r.items);
-    const guarNotes = uniqueGuars.map(g => `• English: ${g.en}\n• हिंदी: ${g.hi}`).join("\n");
-    return `*${s.shopName}*\n📍 ${s.address}\n📞 ${s.phone}\n--------------------\n*Invoice:* ${r.invNo} | *Date:* ${r.date}\n*Customer:* ${r.customer}${addrLine}\n--------------------\n${lines}\n--------------------\n*Total Paid:* Rs.${r.total.toFixed(2)} (${r.mode})\n*Note (Guarantee / गारंटी नोट):*\n${guarNotes}\nThank you for shopping with us!`;
+
+    let guarHeader = "*Note (Guarantee / गारंटी नोट):*";
+    let guarNotes = "";
+    if (mode === "EN") {
+      guarHeader = "*Note (Guarantee):*";
+      guarNotes = uniqueGuars.map(g => `• ${g.en}`).join("\n");
+    } else if (mode === "HI") {
+      guarHeader = "*नोट (गारंटी):*";
+      guarNotes = uniqueGuars.map(g => `• ${g.hi}`).join("\n");
+    } else {
+      guarNotes = uniqueGuars.map(g => `• English: ${g.en}\n• हिंदी: ${g.hi}`).join("\n");
+    }
+
+    return `*${s.shopName}*\n📍 ${s.address}\n📞 ${s.phone}\n--------------------\n*Invoice:* ${r.invNo} | *Date:* ${r.date}\n*Customer:* ${r.customer}${addrLine}\n--------------------\n${lines}\n--------------------\n*Total Paid:* Rs.${r.total.toFixed(2)} (${r.mode})\n${guarHeader}\n${guarNotes}\nThank you for shopping with us!`;
   }
 
   function generateInvoice() {
@@ -1096,11 +1165,12 @@
     const phone = document.getElementById("custPhone").value.trim();
     const address = document.getElementById("custAddress").value.trim();
     const mode = document.getElementById("payMode").value;
+    const guarLang = document.getElementById("guarLangMode").value;
     const invNo = getNextHncInvoiceNo(data);
     const dateStr = new Date().toLocaleDateString("en-IN");
 
     lastInvoiceRecord = {
-      invNo, date: dateStr, customer: cust, phone, address, mode,
+      invNo, date: dateStr, customer: cust, phone, address, mode, guarLang,
       items: JSON.parse(JSON.stringify(cart)),
       total: Number(document.getElementById("paidAmount").value || 0)
     };
@@ -1116,7 +1186,7 @@
         customer_address: address, product_name: item.name, qty: item.qty, purchase_rate: item.buy,
         sell_rate: item.rate, total_amount: item.qty * item.rate,
         net_profit: (item.rate - item.buy) * item.qty,
-        guarantee: item.guarantee, payment_mode: mode
+        guarantee: item.guarantee, payment_mode: mode, guar_lang: guarLang
       });
     });
 
@@ -1141,6 +1211,7 @@
     if (!bill) { alert("Generate an invoice first."); return; }
     previewInvoiceObj = bill;
     const s = getSettings();
+    const activeLang = document.getElementById("guarLangMode")?.value || bill.guarLang || "BOTH";
     const rows = bill.items.map((it, i) => `
       <tr>
         <td style="text-align:center;"><b>${i + 1}</b></td>
@@ -1184,7 +1255,7 @@
       </div>
 
       <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:8px 10px; margin-top:10px;">
-        ${buildGuaranteeNoteHtml(bill.items, "12px")}
+        ${buildGuaranteeNoteHtml(bill.items, "12px", activeLang)}
       </div>
     `;
     document.getElementById("invoicePreviewModal").classList.remove("hidden");
@@ -1196,7 +1267,9 @@
 
   function openWhatsAppForBill(billObj) {
     if (!billObj) { alert("Generate an invoice first."); return; }
-    const msg = buildCustomerMessageText(billObj);
+    const activeLang = document.getElementById("guarLangMode")?.value || billObj.guarLang || "BOTH";
+    const copyBill = { ...billObj, guarLang: activeLang };
+    const msg = buildCustomerMessageText(copyBill);
     let cleanPhone = (billObj.phone || "").replace(/\D/g, "");
     if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
     const url = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
@@ -1212,7 +1285,7 @@
     return {
       invNo: first.invoice_no, date: first.date, customer: first.customer_name,
       phone: first.customer_phone || "", address: first.customer_address || "",
-      mode: first.payment_mode || "Cash",
+      mode: first.payment_mode || "Cash", guarLang: first.guar_lang || "BOTH",
       items: matched.map(m => ({ name: m.product_name, qty: Number(m.qty), rate: Number(m.sell_rate), guarantee: m.guarantee || "" })),
       total: matched.reduce((acc, m) => acc + Number(m.total_amount || 0), 0)
     };
@@ -1226,6 +1299,7 @@
   function printBill(bill) {
     if (!bill) { alert("Generate an invoice first."); return; }
     const s = getSettings();
+    const activeLang = document.getElementById("guarLangMode")?.value || bill.guarLang || "BOTH";
     const w = window.open("", "_blank", "width=820,height=650");
     const rows = bill.items.map((it, i) => `
       <tr>
@@ -1236,7 +1310,7 @@
         <td style="text-align:right; font-weight:800;">₹${(it.qty * it.rate).toFixed(2)}</td>
       </tr>`).join("");
 
-    const noteHtml = buildGuaranteeNoteHtml(bill.items, "11px");
+    const noteHtml = buildGuaranteeNoteHtml(bill.items, "11px", activeLang);
 
     w.document.write(`<!DOCTYPE html><html><head><title>${bill.invNo} - 1/2 A4 Portrait Invoice</title>
       <style>
