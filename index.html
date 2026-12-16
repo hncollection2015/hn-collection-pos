@@ -116,32 +116,33 @@
       font-size: 15px; color: var(--muted); padding: 4px;
     }
 
-    /* Main Container & Colorful Executive Banner */
+    /* Main Container & Middle-Centered Executive Banner */
     .wrap { max-width: 1340px; margin: 14px auto; padding: 0 14px; }
     .top-banner {
       background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 48%, var(--royal) 100%);
-      border-radius: 14px; padding: 16px 20px; color: #fff;
+      border-radius: 14px; padding: 18px 20px; color: #fff;
       border-bottom: 3px solid var(--gold);
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; gap: 10px;
       box-shadow: 0 8px 20px rgba(15,23,42,0.22);
     }
-    .top-banner h2 { margin: 0; font-size: 20px; font-weight: 800; color: var(--gold); letter-spacing: 0.4px; }
-    .top-banner small { display: block; font-size: 12px; color: #E2E8F0; margin-top: 4px; }
-    .status-pills { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .top-banner h2 { margin: 0; font-size: 22px; font-weight: 800; color: var(--gold); letter-spacing: 0.6px; text-align: center; }
+    .top-banner small { display: block; font-size: 12.5px; color: #E2E8F0; margin-top: 4px; text-align: center; }
+    .status-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
     .pill-warn {
       background: rgba(250,204,21,0.16); border: 1px solid var(--gold); color: var(--gold);
-      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
     }
     .pill-online {
       background: rgba(16,185,129,0.18); border: 1px solid #34D399; color: #6EE7B7;
-      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
     }
     .pill-admin {
       background: rgba(255,255,255,0.12); border: 1px solid var(--soft-border); color: #F8FAFC;
-      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;
+      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
     .style-picker {
-      width: auto; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      width: auto; padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
       background: rgba(255,255,255,0.15); color: #fff; border: 1px solid var(--gold); cursor: pointer;
     }
     .style-picker option { background: #0F172A; color: #fff; }
@@ -341,7 +342,7 @@
 
 <!-- ==================== MAIN APP ==================== -->
 <div id="posApp" class="wrap hidden">
-  <!-- TOP EXECUTIVE BANNER WITH PRESENT + 2 NEW THEMES + STYLISH FONT PICKER -->
+  <!-- TOP EXECUTIVE BANNER (MIDDLE-CENTER ALIGNED) -->
   <div class="top-banner">
     <div>
       <h2 id="hdrShopName">HN COLLECTION — RETAIL MANAGEMENT SYSTEM</h2>
