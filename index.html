@@ -38,7 +38,7 @@
     .auth-card h1 { margin: 0; font-size: 23px; font-weight: 800; color: var(--navy); text-align: center; }
     .auth-card p { margin: 4px 0 18px; font-size: 12px; color: var(--muted); text-align: center; }
 
-    .form-group { margin-bottom: 12px; }
+    .form-group { margin-bottom: 11px; }
     .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #334155; }
     .input-wrap { position: relative; display: flex; align-items: center; }
     input, select {
@@ -52,7 +52,7 @@
     }
 
     /* Main Container & Colorful Executive Banner */
-    .wrap { max-width: 1320px; margin: 14px auto; padding: 0 14px; }
+    .wrap { max-width: 1340px; margin: 14px auto; padding: 0 14px; }
     .top-banner {
       background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 48%, var(--royal) 100%);
       border-radius: 14px; padding: 18px 22px; color: #fff;
@@ -173,7 +173,7 @@
       box-shadow: 0 24px 48px rgba(0,0,0,0.45);
     }
     .inv-preview-card {
-      background: #fff; width: 100%; max-width: 460px; border-radius: 14px;
+      background: #fff; width: 100%; max-width: 480px; border-radius: 14px;
       padding: 20px; border: 3px solid var(--royal); box-shadow: 0 24px 50px rgba(0,0,0,0.5);
       max-height: 92vh; overflow-y: auto;
     }
@@ -313,12 +313,16 @@
           </div>
         </div>
         <div class="form-group">
+          <label>Customer Address</label>
+          <input type="text" id="custAddress" placeholder="e.g. Sohanpur Bazar, Deoria" />
+        </div>
+        <div class="form-group">
           <label>Select Product</label>
           <select id="sellProductSelect" onchange="onSelectSellProduct()"></select>
         </div>
-        <div style="background:linear-gradient(90deg,#EFF6FF,#DBEAFE); border:1px solid #93C5FD; color:#1E3A8A; padding:8px 12px; border-radius:8px; font-size:12px; font-weight:700; margin-bottom:10px; display:flex; justify-content:space-between;">
+        <div style="background:linear-gradient(90deg,#EFF6FF,#DBEAFE); border:1px solid #93C5FD; color:#1E3A8A; padding:10px 12px; border-radius:8px; font-size:13px; font-weight:700; margin-bottom:10px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px;">
           <span id="sellStockInfo">Available Stock: 0</span>
-          <span id="sellGuarInfo">Guarantee: -</span>
+          <span id="sellGuarInfo" style="color:#0F172A;">Guarantee: -</span>
         </div>
         <div class="grid-2">
           <div class="form-group">
@@ -428,8 +432,8 @@
             <input type="number" id="prodSell" step="0.01" placeholder="0.00" />
           </div>
           <div class="form-group">
-            <label>Guarantee / Warranty</label>
-            <input type="text" id="prodGuar" placeholder="e.g. 1 YEAR GUARANTEE" />
+            <label>Guarantee (English)</label>
+            <input type="text" id="prodGuar" placeholder="1 year guarantee (chair replacement charge 100 rs per chair)" />
           </div>
           <div class="form-group" style="display:flex; align-items:flex-end;">
             <button class="btn btn-dark" style="width:100%;" onclick="saveProduct()">💾 Save Product</button>
@@ -472,7 +476,7 @@
     </div>
   </div>
 
-  <!-- ==================== TAB 3: SALES REGISTER & PROFIT ==================== -->
+  <!-- ==================== TAB 3: SALES REGISTER & PROFIT (ASCENDING ORDER) ==================== -->
   <div id="tab-sales" class="tab-panel hidden">
     <div class="stat-grid-4">
       <div class="g-card g-slate"><span>💰 TOTAL CUSTOMER PAID</span><strong id="statRevenue" class="mono">₹0.00</strong></div>
@@ -519,9 +523,9 @@
 
     <div class="card">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-        <h3 style="margin:0;">📊 Complete Sales Register & Profit Ledger</h3>
+        <h3 style="margin:0;">📊 Complete Sales Register & Profit Ledger (Ascending Order)</h3>
         <div style="display:flex; gap:8px;">
-          <input type="text" id="salesSearch" placeholder="🔍 Search HNC / Customer / Item..." oninput="renderAll()" style="width:230px;" />
+          <input type="text" id="salesSearch" placeholder="🔍 Search HNC / Customer / Address / Item..." oninput="renderAll()" style="width:250px;" />
           <button class="btn btn-outline" onclick="exportCSV()">📥 Export CSV</button>
         </div>
       </div>
@@ -533,6 +537,7 @@
               <th>Invoice No</th>
               <th>Date</th>
               <th>Customer</th>
+              <th>Address</th>
               <th>Mobile</th>
               <th>Product</th>
               <th>Qty</th>
@@ -668,14 +673,16 @@
   }
 
   // ==================== SEQUENTIAL HNC-1, HNC-2... INVOICE GENERATOR ====================
+  function extractHncNum(invStr) {
+    const m = String(invStr || "").trim().match(/^HNC-(\d+)$/i);
+    return m ? parseInt(m[1], 10) : null;
+  }
+
   function getNextHncInvoiceNo(data) {
     let maxNum = 0;
     (data.sales || []).forEach(s => {
-      const m = String(s.invoice_no || "").trim().match(/^HNC-(\d+)$/i);
-      if (m) {
-        const n = parseInt(m[1], 10);
-        if (n > maxNum) maxNum = n;
-      }
+      const n = extractHncNum(s.invoice_no);
+      if (n !== null && n > maxNum) maxNum = n;
     });
     return "HNC-" + (maxNum + 1);
   }
@@ -1013,7 +1020,8 @@
       total += amt;
       tbody.innerHTML += `<tr>
         <td><b>${i + 1}</b></td>
-        <td><b>${c.name}</b></td><td>${c.qty}</td><td>₹${c.rate.toFixed(2)}</td><td>${c.guarantee}</td>
+        <td><b>${c.name}</b></td><td>${c.qty}</td><td>₹${c.rate.toFixed(2)}</td>
+        <td style="font-size:12px; font-weight:600; color:var(--royal);">${c.guarantee}</td>
         <td><b>₹${amt.toFixed(2)}</b></td>
         <td><button class="btn btn-red" style="padding:2px 6px;" onclick="cart.splice(${i},1);renderCart()">X</button></td>
       </tr>`;
@@ -1022,10 +1030,63 @@
     document.getElementById("paidAmount").value = total.toFixed(2);
   }
 
+  // ==================== BILINGUAL (ENGLISH + HINDI) GUARANTEE NOTE ====================
+  function translateGuaranteeToHindi(engText) {
+    let text = String(engText || "").trim();
+    if (!text || /^no\s*guarantee$/i.test(text) || /^none$/i.test(text) || text === "-") {
+      return "कोई गारंटी नहीं";
+    }
+    let hi = text;
+    hi = hi.replace(/(\d+)\s*YEARS?\s*GUARANTEE/gi, "$1 वर्ष की गारंटी");
+    hi = hi.replace(/(\d+)\s*MONTHS?\s*GUARANTEE/gi, "$1 महीने की गारंटी");
+    hi = hi.replace(/GUARANTEE/gi, "गारंटी");
+    hi = hi.replace(/CHAIR\s*REPLACE(?:MENT)?\s*CHARGE\s*[:=\-]*\s*(\d+)\s*(?:RS\.?|INR|₹)?\s*PER\s*CHAIR/gi, "कुर्सी बदलने का शुल्क ₹$1 प्रति कुर्सी");
+    hi = hi.replace(/REPLACE(?:MENT)?\s*CHARGE\s*[:=\-]*\s*(\d+)\s*(?:RS\.?|INR|₹)?\s*PER\s*CHAIR/gi, "बदलने का शुल्क ₹$1 प्रति कुर्सी");
+    hi = hi.replace(/CHAIR\s*REPLACE(?:MENT)?\s*CHARGE\s*[:=\-]*\s*(\d+)\s*(?:RS\.?|INR|₹)?/gi, "कुर्सी बदलने का शुल्क ₹$1");
+    hi = hi.replace(/REPLACE(?:MENT)?\s*CHARGE\s*[:=\-]*\s*(\d+)\s*(?:RS\.?|INR|₹)?/gi, "बदलने का शुल्क ₹$1");
+    hi = hi.replace(/PER\s*CHAIR/gi, "प्रति कुर्सी");
+    hi = hi.replace(/PER\s*PIECE/gi, "प्रति पीस");
+    hi = hi.replace(/ONLY\s*BODY\s*BREAKAGE/gi, "केवल बॉडी टूटने पर");
+    hi = hi.replace(/NO\s*GUARANTEE/gi, "कोई गारंटी नहीं");
+    return hi;
+  }
+
+  function getUniqueGuarantees(items) {
+    const seen = new Set();
+    const list = [];
+    items.forEach(it => {
+      const g = String(it.guarantee || "No Guarantee").trim();
+      if (g && !seen.has(g.toLowerCase())) {
+        seen.add(g.toLowerCase());
+        list.push({ en: g, hi: translateGuaranteeToHindi(g) });
+      }
+    });
+    return list;
+  }
+
+  function buildGuaranteeNoteHtml(items, fontSize = "11px") {
+    const uniqueGuars = getUniqueGuarantees(items);
+    const lines = uniqueGuars.map((g, idx) => {
+      const bullet = uniqueGuars.length > 1 ? `${idx + 1}. ` : "• ";
+      return `<div style="margin-bottom:2px;">
+        <div><b>${bullet}English:</b> ${g.en}</div>
+        <div style="color:#1E3A8A; font-weight:700;"><b>${bullet}हिंदी:</b> ${g.hi}</div>
+      </div>`;
+    }).join("");
+
+    return `<div style="font-size:${fontSize}; color:#0F172A; line-height:1.35;">
+      <div style="font-weight:800; color:#1E3A8A; text-decoration:underline; margin-bottom:3px;">Note (Guarantee / गारंटी नोट):</div>
+      ${lines}
+    </div>`;
+  }
+
   function buildCustomerMessageText(r) {
     const s = getSettings();
-    const lines = r.items.map((it, idx) => `${idx + 1}. ${it.name} x${it.qty} = Rs.${(it.qty * it.rate).toFixed(2)} (${it.guarantee})`).join("\n");
-    return `*${s.shopName}*\n📍 ${s.address}\n📞 ${s.phone}\n--------------------\n*Invoice:* ${r.invNo} | *Date:* ${r.date}\n*Customer:* ${r.customer}\n--------------------\n${lines}\n--------------------\n*Total Paid:* Rs.${r.total.toFixed(2)} (${r.mode})\nThank you for shopping with us!`;
+    const addrLine = r.address ? `\n🏠 Address: ${r.address}` : "";
+    const lines = r.items.map((it, idx) => `${idx + 1}. ${it.name} x${it.qty} = Rs.${(it.qty * it.rate).toFixed(2)}`).join("\n");
+    const uniqueGuars = getUniqueGuarantees(r.items);
+    const guarNotes = uniqueGuars.map(g => `• English: ${g.en}\n• हिंदी: ${g.hi}`).join("\n");
+    return `*${s.shopName}*\n📍 ${s.address}\n📞 ${s.phone}\n--------------------\n*Invoice:* ${r.invNo} | *Date:* ${r.date}\n*Customer:* ${r.customer}${addrLine}\n--------------------\n${lines}\n--------------------\n*Total Paid:* Rs.${r.total.toFixed(2)} (${r.mode})\n*Note (Guarantee / गारंटी नोट):*\n${guarNotes}\nThank you for shopping with us!`;
   }
 
   function generateInvoice() {
@@ -1033,12 +1094,13 @@
     const data = getShopData();
     const cust = document.getElementById("custName").value.trim() || "Walk-in Customer";
     const phone = document.getElementById("custPhone").value.trim();
+    const address = document.getElementById("custAddress").value.trim();
     const mode = document.getElementById("payMode").value;
     const invNo = getNextHncInvoiceNo(data);
     const dateStr = new Date().toLocaleDateString("en-IN");
 
     lastInvoiceRecord = {
-      invNo, date: dateStr, customer: cust, phone, mode,
+      invNo, date: dateStr, customer: cust, phone, address, mode,
       items: JSON.parse(JSON.stringify(cart)),
       total: Number(document.getElementById("paidAmount").value || 0)
     };
@@ -1049,9 +1111,9 @@
         p.qty = Math.max(0, Number(p.qty) - item.qty);
         p.sold = Number(p.sold || 0) + item.qty;
       }
-      data.sales.unshift({
+      data.sales.push({
         invoice_no: invNo, date: dateStr, customer_name: cust, customer_phone: phone,
-        product_name: item.name, qty: item.qty, purchase_rate: item.buy,
+        customer_address: address, product_name: item.name, qty: item.qty, purchase_rate: item.buy,
         sell_rate: item.rate, total_amount: item.qty * item.rate,
         net_profit: (item.rate - item.buy) * item.qty,
         guarantee: item.guarantee, payment_mode: mode
@@ -1060,6 +1122,9 @@
 
     setShopData(data);
     clearCart();
+    document.getElementById("custName").value = "";
+    document.getElementById("custPhone").value = "";
+    document.getElementById("custAddress").value = "";
 
     showInvoicePreview(lastInvoiceRecord);
 
@@ -1079,10 +1144,10 @@
     const rows = bill.items.map((it, i) => `
       <tr>
         <td style="text-align:center;"><b>${i + 1}</b></td>
-        <td><b>${it.name}</b><br><span style="font-size:10px;color:#475569;">${it.guarantee}</span></td>
-        <td style="text-align:center;">${it.qty}</td>
+        <td><b>${it.name}</b></td>
+        <td style="text-align:center; font-weight:600;">${it.qty}</td>
         <td style="text-align:right;">₹${Number(it.rate).toFixed(2)}</td>
-        <td style="text-align:right;font-weight:700;">₹${(it.qty * it.rate).toFixed(2)}</td>
+        <td style="text-align:right; font-weight:700;">₹${(it.qty * it.rate).toFixed(2)}</td>
       </tr>`).join("");
 
     document.getElementById("invoicePreviewContent").innerHTML = `
@@ -1097,14 +1162,18 @@
         </div>
       </div>
 
-      <div style="background:#EFF6FF; border:1px solid #BFDBFE; padding:8px 10px; border-radius:8px; margin:10px 0; font-size:12px; display:flex; justify-content:space-between;">
-        <div><b>Customer:</b> ${bill.customer}${bill.phone ? "<br><b>Mobile:</b> " + bill.phone : ""}</div>
-        <div style="text-align:right;"><b>Mode:</b> ${bill.mode}<br><span style="color:#15803D;font-weight:700;">✔ PAID</span></div>
+      <div style="background:#EFF6FF; border:1px solid #BFDBFE; padding:8px 10px; border-radius:8px; margin:10px 0; font-size:12px; display:flex; justify-content:space-between; gap:8px;">
+        <div>
+          <b>Customer:</b> ${bill.customer}
+          ${bill.address ? "<br><b>Address:</b> " + bill.address : ""}
+          ${bill.phone ? "<br><b>Mobile:</b> " + bill.phone : ""}
+        </div>
+        <div style="text-align:right; white-space:nowrap;"><b>Mode:</b> ${bill.mode}<br><span style="color:#15803D;font-weight:700;">✔ PAID</span></div>
       </div>
 
       <table style="font-size:12px;">
         <thead>
-          <tr><th style="text-align:center;">Sl.</th><th>Item & Warranty</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Total</th></tr>
+          <tr><th style="text-align:center;">Sl.</th><th>Product Description</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Total</th></tr>
         </thead>
         <tbody>${rows}</tbody>
       </table>
@@ -1113,8 +1182,9 @@
         <span style="font-size:12px; font-weight:700;">GRAND TOTAL PAID</span>
         <span class="mono" style="font-size:18px; font-weight:800;">₹${Number(bill.total).toFixed(2)}</span>
       </div>
-      <div style="text-align:center; font-size:11px; color:#64748B; margin-top:8px;">
-        Thank you for shopping at <b>${s.shopName}</b>! Please keep this bill for warranty claims.
+
+      <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:8px 10px; margin-top:10px;">
+        ${buildGuaranteeNoteHtml(bill.items, "12px")}
       </div>
     `;
     document.getElementById("invoicePreviewModal").classList.remove("hidden");
@@ -1141,7 +1211,8 @@
     const first = matched[0];
     return {
       invNo: first.invoice_no, date: first.date, customer: first.customer_name,
-      phone: first.customer_phone || "", mode: first.payment_mode || "Cash",
+      phone: first.customer_phone || "", address: first.customer_address || "",
+      mode: first.payment_mode || "Cash",
       items: matched.map(m => ({ name: m.product_name, qty: Number(m.qty), rate: Number(m.sell_rate), guarantee: m.guarantee || "" })),
       total: matched.reduce((acc, m) => acc + Number(m.total_amount || 0), 0)
     };
@@ -1151,19 +1222,21 @@
   function reprintFromRegister(invNo) { const b = getBillByInvNo(invNo); if (b) printBill(b); }
   function whatsappFromRegister(invNo) { const b = getBillByInvNo(invNo); if (b) openWhatsAppForBill(b); }
 
-  // ==================== 1/2 A4 PORTRAIT HALF-PAGE PRINT (2 INVOICES PER A4) ====================
+  // ==================== 1/2 A4 PORTRAIT PRINT ====================
   function printBill(bill) {
     if (!bill) { alert("Generate an invoice first."); return; }
     const s = getSettings();
     const w = window.open("", "_blank", "width=820,height=650");
     const rows = bill.items.map((it, i) => `
       <tr>
-        <td style="text-align:center;">${i + 1}</td>
-        <td><b>${it.name}</b><br><span style="font-size:9px;color:#475569;">${it.guarantee}</span></td>
-        <td style="text-align:center;">${it.qty}</td>
+        <td style="text-align:center; font-weight:700;">${i + 1}</td>
+        <td style="font-weight:700; color:#0F172A;">${it.name}</td>
+        <td style="text-align:center; font-weight:700;">${it.qty}</td>
         <td style="text-align:right;">₹${Number(it.rate).toFixed(2)}</td>
-        <td style="text-align:right;font-weight:700;">₹${(it.qty * it.rate).toFixed(2)}</td>
+        <td style="text-align:right; font-weight:800;">₹${(it.qty * it.rate).toFixed(2)}</td>
       </tr>`).join("");
+
+    const noteHtml = buildGuaranteeNoteHtml(bill.items, "11px");
 
     w.document.write(`<!DOCTYPE html><html><head><title>${bill.invNo} - 1/2 A4 Portrait Invoice</title>
       <style>
@@ -1185,12 +1258,13 @@
         .shop-name { font-size: 18px; font-weight: 800; color: #1E3A8A; margin: 0; line-height: 1.15; }
         .shop-sub { font-size: 10.5px; color: #334155; margin: 2px 0 0; line-height: 1.3; }
         .tag { background: #0F172A; color: #FACC15; font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 3px; display: inline-block; }
-        .meta { background: #EFF6FF; border: 1px solid #BFDBFE; padding: 6px 10px; margin: 7px 0; border-radius: 4px; font-size: 11px; display: flex; justify-content: space-between; }
-        table { width: 100%; border-collapse: collapse; font-size: 11px; }
-        th { background: #0F172A; color: #FACC15; padding: 6px 7px; text-align: left; border: 1px solid #0F172A; }
-        td { padding: 5px 7px; border: 1px solid #CBD5E1; vertical-align: top; }
-        .total-row { text-align: right; font-size: 14px; font-weight: 800; margin-top: 8px; padding-top: 6px; border-top: 1.5px solid #1E3A8A; color: #0F172A; }
-        .ftr { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12px; font-size: 9.5px; color: #475569; }
+        .meta { background: #EFF6FF; border: 1px solid #BFDBFE; padding: 6px 10px; margin: 7px 0; border-radius: 4px; font-size: 11px; display: flex; justify-content: space-between; gap: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        th { background: #0F172A; color: #FACC15; padding: 6px 8px; text-align: left; border: 1px solid #0F172A; }
+        td { padding: 6px 8px; border: 1px solid #CBD5E1; vertical-align: middle; }
+        .total-row { text-align: right; font-size: 14.5px; font-weight: 800; margin-top: 8px; padding-top: 6px; border-top: 1.5px solid #1E3A8A; color: #0F172A; }
+        .ftr { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-top: 10px; padding-top: 6px; border-top: 1px dashed #94A3B8; }
+        .note-box { flex: 1; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 4px; padding: 6px 9px; }
       </style></head><body>
       <div class="half-a4-box">
         <div>
@@ -1201,23 +1275,26 @@
             </div>
             <div style="text-align:right;">
               <span class="tag">RETAIL CASH MEMO</span>
-              <div style="font-size:10.5px; margin-top:4px;"><b>Invoice No:</b> ${bill.invNo}<br><b>Date:</b> ${bill.date}</div>
+              <div style="font-size:11px; margin-top:4px;"><b>Invoice No:</b> ${bill.invNo}<br><b>Date:</b> ${bill.date}</div>
             </div>
           </div>
 
           <div class="meta">
-            <div><b>Billed To:</b> ${bill.customer}${bill.phone ? " &nbsp;|&nbsp; <b>Mobile:</b> " + bill.phone : ""}</div>
-            <div><b>Payment Mode:</b> ${bill.mode} (PAID)</div>
+            <div>
+              <b>Billed To:</b> ${bill.customer}${bill.phone ? " &nbsp;|&nbsp; <b>Mob:</b> " + bill.phone : ""}
+              ${bill.address ? "<br><b>Address:</b> " + bill.address : ""}
+            </div>
+            <div style="text-align:right; white-space:nowrap;"><b>Payment Mode:</b> ${bill.mode} (PAID)</div>
           </div>
 
           <table>
             <thead>
               <tr>
-                <th style="width:32px; text-align:center;">Sl.</th>
-                <th>Product Description & Warranty</th>
-                <th style="width:45px; text-align:center;">Qty</th>
-                <th style="width:75px; text-align:right;">Rate (₹)</th>
-                <th style="width:88px; text-align:right;">Amount (₹)</th>
+                <th style="width:36px; text-align:center;">Sl.</th>
+                <th>Product Description</th>
+                <th style="width:65px; text-align:center;">Quantity</th>
+                <th style="width:85px; text-align:right;">Rate (₹)</th>
+                <th style="width:95px; text-align:right;">Total (₹)</th>
               </tr>
             </thead>
             <tbody>${rows}</tbody>
@@ -1227,11 +1304,10 @@
         </div>
 
         <div class="ftr">
-          <div>
-            <b>Terms & Conditions:</b> Retain this invoice for guarantee/warranty claims.<br>
-            Thank you for shopping at <b>${s.shopName}</b>!
+          <div class="note-box">
+            ${noteHtml}
           </div>
-          <div style="text-align:right;">
+          <div style="text-align:right; font-size:10px; color:#334155; white-space:nowrap;">
             ___________________________<br>
             <b>Authorized Signatory (${s.shopName})</b>
           </div>
@@ -1279,7 +1355,7 @@
           <td><span class="${availClass}">${qty}</span></td>
           <td class="cell-buy">₹${buy.toFixed(2)}</td>
           <td class="cell-sell">₹${sell.toFixed(2)}</td>
-          <td>${p.guarantee || "-"}</td>
+          <td style="font-weight:600; color:var(--royal);">${p.guarantee || "-"}</td>
           <td><span class="cell-prof">₹${(sell - buy).toFixed(2)}</span></td>
         </tr>`;
       }
@@ -1293,7 +1369,7 @@
     document.getElementById("statCostVal").textContent = "₹" + costVal.toLocaleString("en-IN", { minimumFractionDigits: 2 });
     document.getElementById("statSaleVal").textContent = "₹" + saleVal.toLocaleString("en-IN", { minimumFractionDigits: 2 });
 
-    // Sales Register & Cash vs Online Summary
+    // Sales Register Sorted in Ascending Order (HNC-1, HNC-2, HNC-3...)
     const sFilter = (document.getElementById("salesSearch")?.value || "").toLowerCase();
     const salesBody = document.getElementById("salesBody");
     salesBody.innerHTML = "";
@@ -1303,7 +1379,15 @@
     const onlineInvSet = new Set();
     const allInvSet = new Set();
 
-    data.sales.forEach((s, idx) => {
+    const indexedSales = data.sales.map((item, origIdx) => ({ item, origIdx }));
+    indexedSales.sort((a, b) => {
+      const na = extractHncNum(a.item.invoice_no);
+      const nb = extractHncNum(b.item.invoice_no);
+      if (na !== null && nb !== null && na !== nb) return na - nb;
+      return String(a.item.invoice_no || "").localeCompare(String(b.item.invoice_no || ""));
+    });
+
+    indexedSales.forEach(({ item: s, origIdx }) => {
       const amt = Number(s.total_amount || 0);
       const pft = Number(s.net_profit || 0);
       const modeStr = (s.payment_mode || "Cash").toLowerCase();
@@ -1322,6 +1406,7 @@
       const match = !sFilter ||
         (s.invoice_no || "").toLowerCase().includes(sFilter) ||
         (s.customer_name || "").toLowerCase().includes(sFilter) ||
+        (s.customer_address || "").toLowerCase().includes(sFilter) ||
         (s.product_name || "").toLowerCase().includes(sFilter);
 
       if (match) {
@@ -1331,6 +1416,7 @@
           <td><b style="color:var(--royal);">${s.invoice_no}</b></td>
           <td>${s.date}</td>
           <td>${s.customer_name}</td>
+          <td>${s.customer_address || "-"}</td>
           <td>${s.customer_phone || "-"}</td>
           <td><b>${s.product_name}</b></td>
           <td>${s.qty}</td>
@@ -1343,7 +1429,7 @@
             <button class="btn btn-gold" style="padding:3px 7px; font-size:11px;" title="View Photo Bill" onclick="viewFromRegister('${s.invoice_no}')">👁️</button>
             <button class="btn btn-dark" style="padding:3px 7px; font-size:11px;" onclick="reprintFromRegister('${s.invoice_no}')">A4</button>
             <button class="btn btn-green" style="padding:3px 7px; font-size:11px;" onclick="whatsappFromRegister('${s.invoice_no}')">WA</button>
-            <button class="btn btn-red" style="padding:3px 7px; font-size:11px;" title="Delete & Restore Stock" onclick="deleteSaleEntry(${idx})">🗑️</button>
+            <button class="btn btn-red" style="padding:3px 7px; font-size:11px;" title="Delete & Restore Stock" onclick="deleteSaleEntry(${origIdx})">🗑️</button>
           </td>
         </tr>`;
       }
@@ -1372,9 +1458,15 @@
 
   function exportCSV() {
     const data = getShopData();
-    let csv = "Sl No,Invoice No,Date,Customer,Mobile,Product,Qty,Purchase Rate,Sell Rate,Paid Amount,Net Profit,Guarantee,Mode\n";
-    data.sales.forEach((s, i) => {
-      csv += `${i + 1},"${s.invoice_no}","${s.date}","${s.customer_name}","${s.customer_phone}","${s.product_name}",${s.qty},${s.purchase_rate},${s.sell_rate},${s.total_amount},${s.net_profit},"${s.guarantee}","${s.payment_mode}"\n`;
+    const sorted = [...data.sales].sort((a, b) => {
+      const na = extractHncNum(a.invoice_no);
+      const nb = extractHncNum(b.invoice_no);
+      if (na !== null && nb !== null && na !== nb) return na - nb;
+      return String(a.invoice_no || "").localeCompare(String(b.invoice_no || ""));
+    });
+    let csv = "Sl No,Invoice No,Date,Customer,Address,Mobile,Product,Qty,Purchase Rate,Sell Rate,Paid Amount,Net Profit,Guarantee,Mode\n";
+    sorted.forEach((s, i) => {
+      csv += `${i + 1},"${s.invoice_no}","${s.date}","${s.customer_name}","${s.customer_address || ""}","${s.customer_phone}","${s.product_name}",${s.qty},${s.purchase_rate},${s.sell_rate},${s.total_amount},${s.net_profit},"${s.guarantee}","${s.payment_mode}"\n`;
     });
     const blob = new Blob([csv], { type: "text/csv" });
     const a = document.createElement("a");
