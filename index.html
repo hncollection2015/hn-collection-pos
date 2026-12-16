@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HN COLLECTION — RETAIL MANAGEMENT SYSTEM</title>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* Theme 1: Royal Navy & Gold (Reference Image Present Default - Exact Match) */
     :root {
       --navy-dark: #090016;
       --navy: #0F172A;
@@ -13,17 +14,81 @@
       --royal-bright: #2563EB;
       --gold: #FACC15;
       --gold-dark: #D97706;
-      --bg: #EEF2FF;
+      --bg-top: #E0E7FF;
+      --bg-bottom: #F1F5F9;
       --card: #FFFFFF;
+      --card-border: #C7D2FE;
+      --soft-tint: #EFF6FF;
+      --soft-tint-2: #DBEAFE;
+      --soft-border: #93C5FD;
       --border: #CBD5E1;
       --text: #0F172A;
       --muted: #64748B;
       --green: #15803D;
       --red: #B91C1C;
+      --font-body: 'Outfit', system-ui, sans-serif;
+      --font-head: 'Outfit', system-ui, sans-serif;
     }
-    * { box-sizing: border-box; font-family: 'Outfit', system-ui, sans-serif; }
-    body { margin: 0; background: linear-gradient(180deg, #E0E7FF 0%, #F1F5F9 100%); min-height: 100vh; color: var(--text); }
-    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Theme 2: Emerald Jade & Gold */
+    body[data-theme="emerald"] {
+      --navy-dark: #022C22;
+      --navy: #064E3B;
+      --royal: #047857;
+      --royal-bright: #10B981;
+      --gold: #FDE047;
+      --bg-top: #D1FAE5;
+      --bg-bottom: #F0FDF4;
+      --card-border: #A7F3D0;
+      --soft-tint: #ECFDF5;
+      --soft-tint-2: #D1FAE5;
+      --soft-border: #6EE7B7;
+    }
+
+    /* Theme 3: Graphite Slate & Amber */
+    body[data-theme="slate"] {
+      --navy-dark: #09090B;
+      --navy: #18181B;
+      --royal: #334155;
+      --royal-bright: #475569;
+      --gold: #FBBF24;
+      --bg-top: #E2E8F0;
+      --bg-bottom: #F8FAFC;
+      --card-border: #CBD5E1;
+      --soft-tint: #F1F5F9;
+      --soft-tint-2: #E2E8F0;
+      --soft-border: #94A3B8;
+    }
+
+    /* Stylish Font Combinations */
+    body[data-font="outfit"] {
+      --font-body: 'Outfit', system-ui, sans-serif;
+      --font-head: 'Outfit', system-ui, sans-serif;
+    }
+    body[data-font="royal_serif"] {
+      --font-body: 'Poppins', system-ui, sans-serif;
+      --font-head: 'Cinzel', Georgia, serif;
+    }
+    body[data-font="classic_editorial"] {
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-head: 'Playfair Display', Georgia, serif;
+    }
+    body[data-font="bold_tech"] {
+      --font-body: 'Space Grotesk', system-ui, sans-serif;
+      --font-head: 'Rajdhani', sans-serif;
+    }
+
+    * { box-sizing: border-box; font-family: var(--font-body); }
+    h1, h2, h3, .top-banner h2, .auth-card h1 { font-family: var(--font-head); }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      color: var(--text);
+      transition: background 0.25s ease;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace !important; }
 
     /* Login Screen */
     .auth-wrap {
@@ -55,26 +120,31 @@
     .wrap { max-width: 1340px; margin: 14px auto; padding: 0 14px; }
     .top-banner {
       background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 48%, var(--royal) 100%);
-      border-radius: 14px; padding: 18px 22px; color: #fff;
+      border-radius: 14px; padding: 16px 20px; color: #fff;
       border-bottom: 3px solid var(--gold);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
       box-shadow: 0 8px 20px rgba(15,23,42,0.22);
     }
     .top-banner h2 { margin: 0; font-size: 20px; font-weight: 800; color: var(--gold); letter-spacing: 0.4px; }
     .top-banner small { display: block; font-size: 12px; color: #E2E8F0; margin-top: 4px; }
-    .status-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .status-pills { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .pill-warn {
       background: rgba(250,204,21,0.16); border: 1px solid var(--gold); color: var(--gold);
-      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
     }
     .pill-online {
       background: rgba(16,185,129,0.18); border: 1px solid #34D399; color: #6EE7B7;
-      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
     }
     .pill-admin {
-      background: rgba(255,255,255,0.12); border: 1px solid #93C5FD; color: #DBEAFE;
-      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;
+      background: rgba(255,255,255,0.12); border: 1px solid var(--soft-border); color: #F8FAFC;
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
+    .style-picker {
+      width: auto; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(255,255,255,0.15); color: #fff; border: 1px solid var(--gold); cursor: pointer;
+    }
+    .style-picker option { background: #0F172A; color: #fff; }
 
     /* 7-Button Colorful Navigation Row */
     .nav-row {
@@ -83,14 +153,14 @@
     @media (max-width: 980px) { .nav-row { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 560px) { .nav-row { grid-template-columns: repeat(2, 1fr); } }
     .nav-btn {
-      background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%); color: #F8FAFC;
-      border: 1px solid #334155; border-radius: 9px; padding: 10px 8px; font-size: 12px;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%); color: #F8FAFC;
+      border: 1px solid var(--royal); border-radius: 9px; padding: 10px 8px; font-size: 12px;
       font-weight: 600; cursor: pointer; text-align: center; transition: 0.15s;
       box-shadow: 0 2px 5px rgba(15,23,42,0.12);
     }
     .nav-btn:hover { background: var(--royal); border-color: var(--gold); }
     .nav-btn.active {
-      background: linear-gradient(135deg, var(--royal) 0%, #1D4ED8 100%);
+      background: linear-gradient(135deg, var(--royal) 0%, var(--royal-bright) 100%);
       color: var(--gold); border: 2px solid var(--gold); font-weight: 700;
     }
 
@@ -108,15 +178,15 @@
     .g-card strong { display: block; font-size: 24px; font-weight: 800; margin-top: 6px; }
     .g-purple { background: linear-gradient(135deg, #4338CA 0%, #6366F1 100%); }
     .g-teal   { background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%); }
-    .g-blue   { background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%); }
+    .g-blue   { background: linear-gradient(135deg, var(--navy) 0%, var(--royal-bright) 100%); }
     .g-amber  { background: linear-gradient(135deg, #B45309 0%, #F59E0B 100%); }
-    .g-slate  { background: linear-gradient(135deg, #1E293B 0%, #475569 100%); }
+    .g-slate  { background: linear-gradient(135deg, var(--navy-dark) 0%, var(--royal) 100%); }
     .g-forest { background: linear-gradient(135deg, #065F46 0%, #10B981 100%); }
 
     /* Content Cards & Colorful Tables */
     .card {
-      background: var(--card); border: 1px solid #C7D2FE; border-radius: 12px;
-      padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(30,58,138,0.06);
+      background: var(--card); border: 1px solid var(--card-border); border-radius: 12px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(15,23,42,0.06);
       border-top: 3px solid var(--royal);
     }
     .card h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: var(--royal); }
@@ -136,11 +206,11 @@
     .btn-red { background: #FEE2E2; color: #B91C1C; }
     .btn-red:hover { background: #FCA5A5; }
     .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--navy); }
-    .link-btn { background: none; border: none; color: var(--royal-bright); font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline; }
+    .link-btn { background: none; border: none; color: var(--royal); font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline; }
 
     details.bulk-box {
-      background: linear-gradient(90deg, #EFF6FF 0%, #DBEAFE 100%);
-      border: 1px solid #93C5FD; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;
+      background: linear-gradient(90deg, var(--soft-tint) 0%, var(--soft-tint-2) 100%);
+      border: 1px solid var(--soft-border); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;
     }
     details.bulk-box summary { font-size: 13px; font-weight: 700; cursor: pointer; color: var(--royal); }
 
@@ -151,7 +221,7 @@
     }
     td { padding: 9px 10px; border-bottom: 1px solid #E2E8F0; }
     tbody tr:nth-child(even) { background: #F8FAFC; }
-    tbody tr:hover { background: #EFF6FF; }
+    tbody tr:hover { background: var(--soft-tint); }
     .row-grand { background: #DCFCE7 !important; font-weight: 800; color: #14532D; }
     .table-scroll { overflow-x: auto; }
     .hidden { display: none !important; }
@@ -160,7 +230,7 @@
     .cell-avail { background: #DCFCE7; color: #15803D; font-weight: 800; border-radius: 5px; padding: 3px 8px; display: inline-block; }
     .cell-low   { background: #FEE2E2; color: #B91C1C; font-weight: 800; border-radius: 5px; padding: 3px 8px; display: inline-block; }
     .cell-buy   { color: #475569; font-weight: 600; }
-    .cell-sell  { color: #1D4ED8; font-weight: 700; }
+    .cell-sell  { color: var(--royal); font-weight: 700; }
     .cell-prof  { background: #ECFDF5; color: #047857; font-weight: 800; border-radius: 5px; padding: 3px 8px; display: inline-block; }
 
     /* Modals */
@@ -185,7 +255,7 @@
     }
   </style>
 </head>
-<body>
+<body data-theme="royal" data-font="outfit">
 
 <!-- ==================== LOGIN SCREEN ==================== -->
 <div id="authScreen" class="auth-wrap">
@@ -271,13 +341,24 @@
 
 <!-- ==================== MAIN APP ==================== -->
 <div id="posApp" class="wrap hidden">
-  <!-- TOP COLORFUL EXECUTIVE BANNER -->
+  <!-- TOP EXECUTIVE BANNER WITH PRESENT + 2 NEW THEMES + STYLISH FONT PICKER -->
   <div class="top-banner">
     <div>
       <h2 id="hdrShopName">HN COLLECTION — RETAIL MANAGEMENT SYSTEM</h2>
       <small id="hdrShopMeta">📍 Main Road, Sohanpur Bazar • Proprietor: Irfan Ahmad • 📅 <span id="hdrDate"></span></small>
     </div>
     <div class="status-pills">
+      <select id="themeSelector" class="style-picker" onchange="changeTheme(this.value)" title="Select Color Theme">
+        <option value="royal">🎨 Royal Navy & Gold (Default)</option>
+        <option value="emerald">🎨 Emerald Jade & Gold</option>
+        <option value="slate">🎨 Graphite Slate & Amber</option>
+      </select>
+      <select id="fontSelector" class="style-picker" onchange="changeFont(this.value)" title="Select Stylish Font">
+        <option value="outfit">✍️ Font: Outfit (Clean)</option>
+        <option value="royal_serif">✍️ Font: Cinzel Royal</option>
+        <option value="classic_editorial">✍️ Font: Playfair Classic</option>
+        <option value="bold_tech">✍️ Font: Rajdhani Bold</option>
+      </select>
       <span id="lowStockPill" class="pill-warn">⚠️ 0 Low Stock</span>
       <span id="sysStatusPill" class="pill-online">● SYSTEM ONLINE</span>
       <span id="adminModePill" class="pill-admin" onclick="toggleAdminLock()">🛡️ STAFF MODE (Unlock Admin)</span>
@@ -301,7 +382,7 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <h3 style="margin:0;">🧾 Create Paid Customer Invoice</h3>
-          <span id="nextInvBadge" class="mono" style="background:#EFF6FF; border:1px solid #93C5FD; color:var(--royal); padding:3px 9px; border-radius:6px; font-size:12px; font-weight:700;">Next: HNC-1</span>
+          <span id="nextInvBadge" class="mono" style="background:var(--soft-tint); border:1px solid var(--soft-border); color:var(--royal); padding:3px 9px; border-radius:6px; font-size:12px; font-weight:700;">Next: HNC-1</span>
         </div>
         <div class="grid-2">
           <div class="form-group">
@@ -321,9 +402,9 @@
           <label>Select Product</label>
           <select id="sellProductSelect" onchange="onSelectSellProduct()"></select>
         </div>
-        <div style="background:linear-gradient(90deg,#EFF6FF,#DBEAFE); border:1px solid #93C5FD; color:#1E3A8A; padding:10px 12px; border-radius:8px; font-size:13px; font-weight:700; margin-bottom:10px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px;">
+        <div style="background:linear-gradient(90deg,var(--soft-tint),var(--soft-tint-2)); border:1px solid var(--soft-border); color:var(--royal); padding:10px 12px; border-radius:8px; font-size:13px; font-weight:700; margin-bottom:10px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px;">
           <span id="sellStockInfo">Available Stock: 0</span>
-          <span id="sellGuarInfo" style="color:#0F172A;">Guarantee: -</span>
+          <span id="sellGuarInfo" style="color:var(--navy);">Guarantee: -</span>
         </div>
         <div class="grid-2">
           <div class="form-group">
@@ -364,7 +445,7 @@
         </div>
 
         <!-- PRINT, GUARANTEE LANGUAGE SELECTOR & WHATSAPP OPTIONS -->
-        <div class="grid-3" style="background:#EFF6FF; padding:9px 11px; border:1px solid #BFDBFE; border-radius:8px; margin-bottom:10px; align-items:center;">
+        <div class="grid-3" style="background:var(--soft-tint); padding:9px 11px; border:1px solid var(--soft-border); border-radius:8px; margin-bottom:10px; align-items:center;">
           <div>
             <label style="font-size:11px; font-weight:700; display:block; margin-bottom:3px; color:var(--royal);">🖨️ Auto-Print on Save</label>
             <select id="autoPrintMode" onchange="savePrintPref()" style="padding:6px 8px; font-size:12px; font-weight:600;">
@@ -374,7 +455,7 @@
           </div>
           <div>
             <label style="font-size:11px; font-weight:700; display:block; margin-bottom:3px; color:var(--royal);">🛡️ Guarantee Note Language</label>
-            <select id="guarLangMode" onchange="saveGuarLangPref()" style="padding:6px 8px; font-size:12px; font-weight:700; color:#1E3A8A;">
+            <select id="guarLangMode" onchange="saveGuarLangPref()" style="padding:6px 8px; font-size:12px; font-weight:700; color:var(--royal);">
               <option value="BOTH">🌐 Both (English + हिंदी)</option>
               <option value="EN">🇬🇧 English Only</option>
               <option value="HI">🇮🇳 हिंदी Only (केवल हिंदी)</option>
@@ -635,6 +716,19 @@
   const SETTINGS_KEY = "hn_shop_settings_v1";
   const SESSION_KEY = "hn_pos_logged_in_v1";
 
+  const THEME_PALETTES = {
+    royal:   { navy: "#0F172A", royal: "#1E3A8A", gold: "#FACC15", tint: "#EFF6FF", border: "#BFDBFE" },
+    emerald: { navy: "#064E3B", royal: "#047857", gold: "#FDE047", tint: "#ECFDF5", border: "#A7F3D0" },
+    slate:   { navy: "#18181B", royal: "#334155", gold: "#FBBF24", tint: "#F1F5F9", border: "#CBD5E1" }
+  };
+
+  const FONT_STACKS = {
+    outfit:            { body: "'Outfit', sans-serif",            head: "'Outfit', sans-serif" },
+    royal_serif:       { body: "'Poppins', sans-serif",           head: "'Cinzel', serif" },
+    classic_editorial: { body: "'Plus Jakarta Sans', sans-serif", head: "'Playfair Display', serif" },
+    bold_tech:         { body: "'Space Grotesk', sans-serif",     head: "'Rajdhani', sans-serif" }
+  };
+
   let isAdminUnlocked = false;
   let pendingTab = null;
   let cart = [];
@@ -651,6 +745,8 @@
       }
       if (!saved.defaultPrint) saved.defaultPrint = "OFF";
       if (!saved.guarLang) saved.guarLang = "BOTH";
+      if (!saved.theme || !THEME_PALETTES[saved.theme]) saved.theme = "royal";
+      if (!saved.font || !FONT_STACKS[saved.font]) saved.font = "outfit";
       if (typeof saved.autoWa === "undefined") saved.autoWa = true;
       return saved;
     }
@@ -665,6 +761,8 @@
       cloudUrl: legacyUrl,
       defaultPrint: "OFF",
       guarLang: "BOTH",
+      theme: "royal",
+      font: "outfit",
       autoWa: true
     };
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(def));
@@ -674,6 +772,26 @@
   function saveSettingsObj(obj) {
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(obj));
     if (obj.cloudUrl) localStorage.setItem(OLD_URL_KEY, obj.cloudUrl);
+  }
+
+  function changeTheme(themeName) {
+    const t = THEME_PALETTES[themeName] ? themeName : "royal";
+    document.body.setAttribute("data-theme", t);
+    const sel = document.getElementById("themeSelector");
+    if (sel) sel.value = t;
+    const s = getSettings();
+    s.theme = t;
+    saveSettingsObj(s);
+  }
+
+  function changeFont(fontName) {
+    const f = FONT_STACKS[fontName] ? fontName : "outfit";
+    document.body.setAttribute("data-font", f);
+    const sel = document.getElementById("fontSelector");
+    if (sel) sel.value = f;
+    const s = getSettings();
+    s.font = f;
+    saveSettingsObj(s);
   }
 
   function savePrintPref() {
@@ -790,16 +908,16 @@
 
     if (isAdminUnlocked) {
       pill.textContent = "👑 ADMIN UNLOCKED (Click to Lock)";
-      pill.style.borderColor = "#FACC15";
-      pill.style.color = "#FACC15";
+      pill.style.borderColor = "var(--gold)";
+      pill.style.color = "var(--gold)";
       lockedList.forEach(t => {
         const el = document.getElementById(t.id);
         el.textContent = `${t.icon} ${t.label}`;
       });
     } else {
       pill.textContent = "🛡️ STAFF MODE (Unlock Admin)";
-      pill.style.borderColor = "#93C5FD";
-      pill.style.color = "#DBEAFE";
+      pill.style.borderColor = "var(--soft-border)";
+      pill.style.color = "#F8FAFC";
       lockedList.forEach(t => {
         const el = document.getElementById(t.id);
         el.textContent = `🔒 ${t.label}`;
@@ -858,6 +976,8 @@
   // ==================== APP INIT & SETTINGS ====================
   function applyBranding() {
     const s = getSettings();
+    changeTheme(s.theme || "royal");
+    changeFont(s.font || "outfit");
     document.title = `${s.shopName} — RETAIL MANAGEMENT SYSTEM`;
     document.getElementById("loginTitle").textContent = "🪑 " + s.shopName;
     document.getElementById("loginSub").textContent = `${s.address} • Retail Management System`;
@@ -1108,7 +1228,7 @@
     return list;
   }
 
-  function buildGuaranteeNoteHtml(items, fontSize = "11px", langMode = null) {
+  function buildGuaranteeNoteHtml(items, fontSize = "11px", langMode = null, accentColor = "#1E3A8A") {
     const mode = langMode || document.getElementById("guarLangMode")?.value || getSettings().guarLang || "BOTH";
     const uniqueGuars = getUniqueGuarantees(items);
 
@@ -1121,17 +1241,17 @@
       if (mode === "EN") {
         return `<div style="margin-bottom:2px;"><b>${bullet}</b>${g.en}</div>`;
       } else if (mode === "HI") {
-        return `<div style="margin-bottom:2px; color:#1E3A8A; font-weight:700;"><b>${bullet}</b>${g.hi}</div>`;
+        return `<div style="margin-bottom:2px; color:${accentColor}; font-weight:700;"><b>${bullet}</b>${g.hi}</div>`;
       } else {
         return `<div style="margin-bottom:2px;">
           <div><b>${bullet}English:</b> ${g.en}</div>
-          <div style="color:#1E3A8A; font-weight:700;"><b>${bullet}हिंदी:</b> ${g.hi}</div>
+          <div style="color:${accentColor}; font-weight:700;"><b>${bullet}हिंदी:</b> ${g.hi}</div>
         </div>`;
       }
     }).join("");
 
     return `<div style="font-size:${fontSize}; color:#0F172A; line-height:1.35;">
-      <div style="font-weight:800; color:#1E3A8A; text-decoration:underline; margin-bottom:3px;">${title}</div>
+      <div style="font-weight:800; color:${accentColor}; text-decoration:underline; margin-bottom:3px;">${title}</div>
       ${lines}
     </div>`;
   }
@@ -1211,6 +1331,8 @@
     if (!bill) { alert("Generate an invoice first."); return; }
     previewInvoiceObj = bill;
     const s = getSettings();
+    const pal = THEME_PALETTES[s.theme || "royal"] || THEME_PALETTES.royal;
+    const fnt = FONT_STACKS[s.font || "outfit"] || FONT_STACKS.outfit;
     const activeLang = document.getElementById("guarLangMode")?.value || bill.guarLang || "BOTH";
     const rows = bill.items.map((it, i) => `
       <tr>
@@ -1224,16 +1346,16 @@
     document.getElementById("invoicePreviewContent").innerHTML = `
       <div class="inv-memo-head">
         <div>
-          <div style="font-size:18px; font-weight:800; color:#FACC15;">${s.shopName}</div>
+          <div style="font-size:18px; font-weight:800; color:${pal.gold}; font-family:${fnt.head};">${s.shopName}</div>
           <div style="font-size:11px; color:#E2E8F0; margin-top:2px;">📍 ${s.address}<br>📞 ${s.phone}</div>
         </div>
         <div style="text-align:right;">
-          <span style="background:#FACC15; color:#0F172A; font-size:10px; font-weight:800; padding:3px 8px; border-radius:4px;">PAID INVOICE</span>
+          <span style="background:${pal.gold}; color:${pal.navy}; font-size:10px; font-weight:800; padding:3px 8px; border-radius:4px;">PAID INVOICE</span>
           <div style="font-size:11px; margin-top:5px;"><b>${bill.invNo}</b><br>${bill.date}</div>
         </div>
       </div>
 
-      <div style="background:#EFF6FF; border:1px solid #BFDBFE; padding:8px 10px; border-radius:8px; margin:10px 0; font-size:12px; display:flex; justify-content:space-between; gap:8px;">
+      <div style="background:${pal.tint}; border:1px solid ${pal.border}; padding:8px 10px; border-radius:8px; margin:10px 0; font-size:12px; display:flex; justify-content:space-between; gap:8px;">
         <div>
           <b>Customer:</b> ${bill.customer}
           ${bill.address ? "<br><b>Address:</b> " + bill.address : ""}
@@ -1255,7 +1377,7 @@
       </div>
 
       <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:8px 10px; margin-top:10px;">
-        ${buildGuaranteeNoteHtml(bill.items, "12px", activeLang)}
+        ${buildGuaranteeNoteHtml(bill.items, "12px", activeLang, pal.royal)}
       </div>
     `;
     document.getElementById("invoicePreviewModal").classList.remove("hidden");
@@ -1295,10 +1417,12 @@
   function reprintFromRegister(invNo) { const b = getBillByInvNo(invNo); if (b) printBill(b); }
   function whatsappFromRegister(invNo) { const b = getBillByInvNo(invNo); if (b) openWhatsAppForBill(b); }
 
-  // ==================== 1/2 A4 PORTRAIT PRINT ====================
+  // ==================== 1/2 A4 PORTRAIT PRINT (THEMED + FONT STYLED) ====================
   function printBill(bill) {
     if (!bill) { alert("Generate an invoice first."); return; }
     const s = getSettings();
+    const pal = THEME_PALETTES[s.theme || "royal"] || THEME_PALETTES.royal;
+    const fnt = FONT_STACKS[s.font || "outfit"] || FONT_STACKS.outfit;
     const activeLang = document.getElementById("guarLangMode")?.value || bill.guarLang || "BOTH";
     const w = window.open("", "_blank", "width=820,height=650");
     const rows = bill.items.map((it, i) => `
@@ -1310,17 +1434,18 @@
         <td style="text-align:right; font-weight:800;">₹${(it.qty * it.rate).toFixed(2)}</td>
       </tr>`).join("");
 
-    const noteHtml = buildGuaranteeNoteHtml(bill.items, "11px", activeLang);
+    const noteHtml = buildGuaranteeNoteHtml(bill.items, "11px", activeLang, pal.royal);
 
     w.document.write(`<!DOCTYPE html><html><head><title>${bill.invNo} - 1/2 A4 Portrait Invoice</title>
+      <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Outfit:wght@400;600;700;800&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&family=Rajdhani:wght@700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
       <style>
         @page { size: A4 portrait; margin: 6mm; }
-        * { box-sizing: border-box; }
-        body { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #0F172A; }
+        * { box-sizing: border-box; font-family: ${fnt.body}; }
+        body { margin: 0; padding: 0; color: #0F172A; }
         .half-a4-box {
           width: 196mm;
           height: 136mm;
-          border: 2px solid #1E3A8A;
+          border: 2px solid ${pal.royal};
           border-radius: 6px;
           padding: 10px 14px;
           display: flex;
@@ -1328,15 +1453,15 @@
           justify-content: space-between;
           page-break-inside: avoid;
         }
-        .hdr { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1E3A8A; padding-bottom: 6px; }
-        .shop-name { font-size: 18px; font-weight: 800; color: #1E3A8A; margin: 0; line-height: 1.15; }
+        .hdr { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid ${pal.royal}; padding-bottom: 6px; }
+        .shop-name { font-size: 18px; font-weight: 800; color: ${pal.royal}; margin: 0; line-height: 1.15; font-family: ${fnt.head}; }
         .shop-sub { font-size: 10.5px; color: #334155; margin: 2px 0 0; line-height: 1.3; }
-        .tag { background: #0F172A; color: #FACC15; font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 3px; display: inline-block; }
-        .meta { background: #EFF6FF; border: 1px solid #BFDBFE; padding: 6px 10px; margin: 7px 0; border-radius: 4px; font-size: 11px; display: flex; justify-content: space-between; gap: 10px; }
+        .tag { background: ${pal.navy}; color: ${pal.gold}; font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 3px; display: inline-block; }
+        .meta { background: ${pal.tint}; border: 1px solid ${pal.border}; padding: 6px 10px; margin: 7px 0; border-radius: 4px; font-size: 11px; display: flex; justify-content: space-between; gap: 10px; }
         table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        th { background: #0F172A; color: #FACC15; padding: 6px 8px; text-align: left; border: 1px solid #0F172A; }
+        th { background: ${pal.navy}; color: ${pal.gold}; padding: 6px 8px; text-align: left; border: 1px solid ${pal.navy}; }
         td { padding: 6px 8px; border: 1px solid #CBD5E1; vertical-align: middle; }
-        .total-row { text-align: right; font-size: 14.5px; font-weight: 800; margin-top: 8px; padding-top: 6px; border-top: 1.5px solid #1E3A8A; color: #0F172A; }
+        .total-row { text-align: right; font-size: 14.5px; font-weight: 800; margin-top: 8px; padding-top: 6px; border-top: 1.5px solid ${pal.royal}; color: #0F172A; }
         .ftr { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-top: 10px; padding-top: 6px; border-top: 1px dashed #94A3B8; }
         .note-box { flex: 1; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 4px; padding: 6px 9px; }
       </style></head><body>
