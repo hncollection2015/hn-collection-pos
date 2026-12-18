@@ -6,6 +6,7 @@
   <title>HN COLLECTION — RETAIL MANAGEMENT SYSTEM</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
       --navy-dark: #090016;
@@ -476,6 +477,40 @@
         <input type="file" id="bulkCsvFile" accept=".csv" style="max-width:300px;" />
         <button class="btn btn-dark" onclick="importBulkCSV()">⬆️ Import CSV</button>
         <small style="color:var(--muted);">Columns: Product Name, Qty, Purchase Rate, Sell Rate, Guarantee</small>
+      </div>
+    </details>
+
+    <details class="bulk-box" open style="background:linear-gradient(90deg,#FEFCE8 0%,#FEF3C7 100%); border-color:#F59E0B;">
+      <summary style="color:#92400E;">📸 Wholesaler Bill Scanner (फ़ोटो खींचें और स्टॉक अपने आप जोड़ें)</summary>
+      <div style="margin-top:10px;">
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <input type="file" id="billScanFile" accept="image/*" capture="environment" style="max-width:300px; background:#fff;" />
+          <button type="button" class="btn btn-dark" onclick="scanWholesalerBill()">📸 Scan Bill Photo</button>
+          <button type="button" class="btn btn-outline" onclick="clearScannedRows()">🗑️ Clear Scan</button>
+          <small style="color:#78350F;">टिप: साफ़ रोशनी में सीधी फ़ोटो लें ताकि नाम, Qty और खरीद रेट सही पढ़े जाएं।</small>
+        </div>
+        <div id="scanStatus" style="margin-top:8px; font-size:12.5px; font-weight:700; color:#1E3A8A; display:none;"></div>
+        <div id="scanPreviewWrap" class="hidden" style="margin-top:10px;">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product Name</th>
+                  <th style="width:90px;">Qty</th>
+                  <th style="width:120px;">Buy Rate (₹)</th>
+                  <th style="width:120px;">Sell Rate (₹)</th>
+                  <th>Guarantee</th>
+                  <th style="width:50px;"></th>
+                </tr>
+              </thead>
+              <tbody id="scanResultsBody"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn btn-outline" onclick="addBlankScanRow()">+ Add Row</button>
+            <button type="button" class="btn btn-green" onclick="saveScannedItemsToInventory()">✅ Add All Scanned Items to Inventory</button>
+          </div>
+        </div>
       </div>
     </details>
 
@@ -1705,6 +1740,144 @@
     a.href = URL.createObjectURL(blob);
     a.download = "HN_COLLECTION_Sales_Register.csv";
     a.click();
+  }
+
+
+  // ==================== WHOLESALER BILL PHOTO SCANNER (OCR) ====================
+  function clearScannedRows() {
+    document.getElementById("scanResultsBody").innerHTML = "";
+    document.getElementById("scanPreviewWrap").classList.add("hidden");
+    const st = document.getElementById("scanStatus");
+    st.style.display = "none";
+    st.textContent = "";
+    const fi = document.getElementById("billScanFile");
+    if (fi) fi.value = "";
+  }
+
+  function addBlankScanRow(name = "", qty = 1, buy = 0, sell = 0, guar = "1 year guarantee (chair replacement charge 100 rs per chair)") {
+    const tbody = document.getElementById("scanResultsBody");
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><input type="text" class="sc-name" value="${String(name).replace(/"/g, '&quot;')}" placeholder="Product Name" /></td>
+      <td><input type="number" class="sc-qty" value="${qty}" min="1" /></td>
+      <td><input type="number" class="sc-buy" value="${buy}" step="0.01" min="0" /></td>
+      <td><input type="number" class="sc-sell" value="${sell}" step="0.01" min="0" /></td>
+      <td><input type="text" class="sc-guar" value="${String(guar).replace(/"/g, '&quot;')}" /></td>
+      <td><button type="button" class="btn btn-red" style="padding:4px 8px;" onclick="this.closest('tr').remove()">X</button></td>
+    `;
+    tbody.appendChild(tr);
+    document.getElementById("scanPreviewWrap").classList.remove("hidden");
+  }
+
+  async function scanWholesalerBill() {
+    const fileInput = document.getElementById("billScanFile");
+    const file = fileInput && fileInput.files[0];
+    if (!file) {
+      alert("कृपया पहले होलसेलर बिल की फ़ोटो चुनें या कैमरे से खींचें।");
+      return;
+    }
+    const status = document.getElementById("scanStatus");
+    status.style.display = "block";
+    status.textContent = "⏳ Scanner शुरू हो रहा है... (कृपया 5-10 सेकंड रुकें)";
+    document.getElementById("scanResultsBody").innerHTML = "";
+    document.getElementById("scanPreviewWrap").classList.add("hidden");
+
+    try {
+      const result = await Tesseract.recognize(file, "eng", {
+        logger: m => {
+          if (m.status === "recognizing text") {
+            status.textContent = `🔍 बिल पढ़ा जा रहा है... ${Math.round((m.progress || 0) * 100)}%`;
+          }
+        }
+      });
+
+      const rawText = (result && result.data && result.data.text) ? result.data.text : "";
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 3);
+      let foundCount = 0;
+
+      lines.forEach(line => {
+        // Ignore common header/footer noise lines
+        if (/(total|gst|cgst|sgst|igst|invoice|bill\s*no|date|phone|mob|address|signature|terms|thank|amount\s*in\s*words|sub\s*total|balance)/i.test(line)) {
+          return;
+        }
+        // Match: Product Name followed by numbers (Qty, Rate, optional Amount)
+        const nums = line.match(/\d+(?:\.\d{1,2})?/g);
+        if (!nums || nums.length < 2) return;
+
+        // Extract product name part before the first standalone number sequence
+        let namePart = line.replace(/^\d+[\.\)\-\s]+/, ""); // strip leading Sl. No.
+        namePart = namePart.replace(/\s+\d+(?:\.\d{1,2})?.*$/, "").trim();
+        if (namePart.length < 2) return;
+
+        let qty = 1;
+        let buy = 0;
+        if (nums.length >= 3) {
+          // Often: [sl_no or qty, rate, amount] -> pick reasonable qty & rate
+          const n1 = Number(nums[nums.length - 3]);
+          const n2 = Number(nums[nums.length - 2]);
+          qty = (n1 > 0 && n1 <= 500 && Number.isInteger(n1)) ? n1 : 1;
+          buy = n2 > 0 ? n2 : 0;
+        } else {
+          qty = Number(nums[0]) > 0 && Number(nums[0]) <= 500 ? Math.round(Number(nums[0])) : 1;
+          buy = Number(nums[1]) || 0;
+        }
+
+        if (buy > 0) {
+          const suggestedSell = Math.round(buy * 1.25); // default 25% markup suggestion (editable)
+          addBlankScanRow(namePart.toUpperCase(), qty, buy, suggestedSell);
+          foundCount++;
+        }
+      });
+
+      if (foundCount > 0) {
+        status.textContent = `✅ ${foundCount} आइटम पढ़े गए! नीचे नाम, Qty, Buy Rate और Sell Rate जाँच कर "Add All Scanned Items to Inventory" दबाएं।`;
+      } else {
+        addBlankScanRow("", 1, 0, 0);
+        status.textContent = "⚠️ फ़ोटो से साफ़ आइटम नहीं मिल पाए (शायद लिखावट धुंधली है)। आप नीचे मैन्युअली भरकर Save कर सकते हैं या दोबारा साफ़ फ़ोटो लें।";
+      }
+    } catch (err) {
+      status.textContent = "❌ Scan error: " + err.message;
+    }
+  }
+
+  function saveScannedItemsToInventory() {
+    const rows = document.querySelectorAll("#scanResultsBody tr");
+    if (!rows.length) { alert("कोई स्कैन किया हुआ आइटम नहीं है।"); return; }
+
+    const data = getShopData();
+    let added = 0;
+
+    rows.forEach(tr => {
+      const name = tr.querySelector(".sc-name").value.trim();
+      const qty = Number(tr.querySelector(".sc-qty").value || 0);
+      const buy = Number(tr.querySelector(".sc-buy").value || 0);
+      const sell = Number(tr.querySelector(".sc-sell").value || 0);
+      const guar = tr.querySelector(".sc-guar").value.trim() || "No Guarantee";
+      if (!name || qty <= 0) return;
+
+      const existing = data.products.find(p => p.name.trim().toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.qty = Number(existing.qty || 0) + qty;
+        existing.total_purchased = Number(existing.total_purchased || existing.qty) + qty;
+        if (buy > 0) existing.purchase_rate = buy;
+        if (sell > 0) existing.sell_rate = sell;
+        if (guar) existing.guarantee = guar;
+      } else {
+        data.products.push({
+          name, qty, total_purchased: qty, sold: 0,
+          purchase_rate: buy, sell_rate: sell, guarantee: guar
+        });
+      }
+      added++;
+    });
+
+    if (added > 0) {
+      setShopData(data, true);
+      clearScannedRows();
+      alert(`✅ ${added} आइटम Inventory में जुड़ गए और Cloud Sync भेज दिया गया है!`);
+    } else {
+      alert("कृपया कम से कम एक सही Product Name और Qty भरें।");
+    }
   }
 
   // ==================== CLOUD SYNC ====================
