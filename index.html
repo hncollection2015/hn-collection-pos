@@ -429,14 +429,29 @@
           </div>
         </div>
 
-        <!-- GUARANTEE LANGUAGE SELECTOR -->
-        <div style="background:#EFF6FF; padding:9px 11px; border:1px solid #BFDBFE; border-radius:8px; margin-bottom:10px;">
-          <label style="font-size:11px; font-weight:700; display:block; margin-bottom:3px; color:var(--royal);">🛡️ Guarantee Note Language</label>
-          <select id="guarLangMode" onchange="saveGuarLangPref()" style="padding:6px 8px; font-size:12px; font-weight:700; color:#1E3A8A;">
-            <option value="BOTH">🌐 Both (English + हिंदी)</option>
-            <option value="EN">🇬🇧 English Only</option>
-            <option value="HI">🇮🇳 हिंदी Only (केवल हिंदी)</option>
-          </select>
+        <!-- PRINT, GUARANTEE LANGUAGE SELECTOR & WHATSAPP OPTIONS -->
+        <div class="grid-3" style="background:#EFF6FF; padding:9px 11px; border:1px solid #BFDBFE; border-radius:8px; margin-bottom:10px; align-items:center;">
+          <div>
+            <label style="font-size:11px; font-weight:700; display:block; margin-bottom:3px; color:var(--royal);">🖨️ Auto-Print on Save</label>
+            <select id="autoPrintMode" onchange="savePrintPref()" style="padding:6px 8px; font-size:12px; font-weight:600;">
+              <option value="OFF">👁️ Screen View Only</option>
+              <option value="A4">🖨️ Print 1/2 A4</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; font-weight:700; display:block; margin-bottom:3px; color:var(--royal);">🛡️ Guarantee Note Language</label>
+            <select id="guarLangMode" onchange="saveGuarLangPref()" style="padding:6px 8px; font-size:12px; font-weight:700; color:#1E3A8A;">
+              <option value="BOTH">🌐 Both (English + हिंदी)</option>
+              <option value="EN">🇬🇧 English Only</option>
+              <option value="HI">🇮🇳 हिंदी Only (केवल हिंदी)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--green); cursor:pointer; padding-top:15px;">
+              <input type="checkbox" id="autoWaCheck" onchange="saveWaPref()" checked style="width:auto;" />
+              📲 Auto WhatsApp
+            </label>
+          </div>
         </div>
 
         <div style="display:flex; gap:8px; margin-bottom:10px;">
@@ -982,7 +997,9 @@
     document.getElementById("hdrShopMeta").innerHTML = `📍 ${s.address} • Proprietor: ${s.owner} • 📞 ${s.phone} • 📅 <span>${todayStr}</span>`;
     document.getElementById("cloudUrlInput").value = s.cloudUrl || "";
 
+    document.getElementById("autoPrintMode").value = s.defaultPrint || "OFF";
     document.getElementById("guarLangMode").value = s.guarLang || "BOTH";
+    document.getElementById("autoWaCheck").checked = s.autoWa !== false;
 
     document.getElementById("setShopName").value = s.shopName;
     document.getElementById("setAddress").value = s.address;
@@ -1293,7 +1310,7 @@
       guarNotes = uniqueGuars.map(g => `• English: ${g.en}\n• हिंदी: ${g.hi}`).join("\n");
     }
 
-    return `*${s.shopName}*\n📍 ${s.address}\n📞 ${s.phone}\n--------------------\n*Invoice:* ${r.invNo} | *Date:* ${r.date}\n*Customer:* ${r.customer}${addrLine}\n--------------------\n${lines}\n--------------------\n*Total Paid:* Rs.${r.total.toFixed(2)} (${r.mode})\n${guarHeader}\n${guarNotes}\nThank you for shopping with us!`;
+    return `Namaste *${r.customer}* Ji,\nGreetings from *${s.shopName}*! Thank you for shopping with us.\n\n*${s.shopName}*\n📍 ${s.address}\n📞 ${s.phone}\n--------------------\n*Invoice:* ${r.invNo} | *Date:* ${r.date}\n*Customer:* ${r.customer}${addrLine}\n--------------------\n${lines}\n--------------------\n*Total Paid:* Rs.${r.total.toFixed(2)} (${r.mode})\n${guarHeader}\n${guarNotes}\n\nWe look forward to serving you again!\n*Regards,*\n*${s.shopName}*`;
   }
 
   function generateInvoice() {
@@ -1338,7 +1355,12 @@
 
     showInvoicePreview(lastInvoiceRecord);
 
-
+    if (document.getElementById("autoPrintMode").value === "A4") {
+      printBill(lastInvoiceRecord);
+    }
+    if (document.getElementById("autoWaCheck").checked) {
+      shareLastWhatsApp();
+    }
   }
 
   // ==================== ON-SCREEN INVOICE PHOTO PREVIEW & PNG DOWNLOAD ====================
@@ -1420,15 +1442,64 @@
     document.getElementById("invoicePreviewModal").classList.add("hidden");
   }
 
-  function openWhatsAppForBill(billObj) {
+  async function openWhatsAppForBill(billObj) {
     if (!billObj) { alert("Generate an invoice first."); return; }
     const activeLang = document.getElementById("guarLangMode")?.value || billObj.guarLang || "BOTH";
     const copyBill = { ...billObj, guarLang: activeLang };
     const msg = buildCustomerMessageText(copyBill);
+
     let cleanPhone = (billObj.phone || "").replace(/\D/g, "");
     if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
-    const url = cleanPhone ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-    window.open(url, "_blank");
+    const waUrl = cleanPhone
+      ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`
+      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+
+    const modal = document.getElementById("invoicePreviewModal");
+    const wasHidden = modal.classList.contains("hidden");
+    showInvoicePreview(copyBill);
+
+    await new Promise(r => setTimeout(r, 150));
+
+    try {
+      const target = document.getElementById("invoicePreviewContent");
+      const canvas = await html2canvas(target, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+      const file = new File([blob], `${copyBill.invNo}_HN_COLLECTION.png`, { type: "image/png" });
+
+      if (wasHidden) closeInvoicePreview();
+
+      // Mobile: share image + text together directly to WhatsApp
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: `Invoice ${copyBill.invNo}`,
+          text: msg
+        });
+        return;
+      }
+
+      // Desktop/Laptop: copy PNG to clipboard + open WhatsApp Web with pre-filled text
+      if (navigator.clipboard && window.ClipboardItem) {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          window.open(waUrl, "_blank");
+          alert("✅ Bill image copied!\nWhatsApp Web mein chat khulne par bas Ctrl + V dabakar Send kar dein.");
+          return;
+        } catch (clipErr) {
+          // Fallback to download below
+        }
+      }
+
+      // Fallback: download PNG + open WhatsApp Web
+      const a = document.createElement("a");
+      a.download = `${copyBill.invNo}_HN_COLLECTION.png`;
+      a.href = URL.createObjectURL(blob);
+      a.click();
+      window.open(waUrl, "_blank");
+    } catch (err) {
+      if (wasHidden) closeInvoicePreview();
+      window.open(waUrl, "_blank");
+    }
   }
 
   function shareLastWhatsApp() { openWhatsAppForBill(lastInvoiceRecord); }
