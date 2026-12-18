@@ -1310,7 +1310,7 @@
       guarNotes = uniqueGuars.map(g => `• English: ${g.en}\n• हिंदी: ${g.hi}`).join("\n");
     }
 
-    return `Namaste *${r.customer}* Ji,\nGreetings from *${s.shopName}*! Thank you for shopping with us.\n\n*${s.shopName}*\n📍 ${s.address}\n📞 ${s.phone}\n--------------------\n*Invoice:* ${r.invNo} | *Date:* ${r.date}\n*Customer:* ${r.customer}${addrLine}\n--------------------\n${lines}\n--------------------\n*Total Paid:* Rs.${r.total.toFixed(2)} (${r.mode})\n${guarHeader}\n${guarNotes}\n\nWe look forward to serving you again!\n*Regards,*\n*${s.shopName}*`;
+    return `Namaste *${r.customer}* Ji,\nGreetings from *${s.shopName}*! Thank you for shopping with us.\n\n*${s.shopName}*\n📍 ${s.address}\n📞 ${s.phone}\n--------------------\n*Invoice:* ${r.invNo} | *Date:* ${r.date}\n*Customer:* ${r.customer}${addrLine}\n--------------------\n${lines}\n--------------------\n*Total Paid:* Rs.${r.total.toFixed(2)} (${r.mode})\n${guarHeader}\n${guarNotes}\n\n*Regards,*\n*${s.shopName}*`;
   }
 
   function generateInvoice() {
