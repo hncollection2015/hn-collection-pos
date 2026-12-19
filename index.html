@@ -731,6 +731,7 @@
 
 <script>
   const DATA_KEY = "hn_pos_data_v1";
+  const DEFAULT_CLOUD_URL = "https://script.google.com/macros/s/AKfycbzIzDm-PEvQYqJEXshGMFJm5tT3D-7SWBDU4SIxSQP79w1spX4HwPtlyaYl4zROJpZf/exec";
   const OLD_URL_KEY = "hn_pos_cloud_url_v1";
   const SETTINGS_KEY = "hn_shop_settings_v1";
   const SESSION_KEY = "hn_pos_logged_in_v1";
@@ -745,8 +746,8 @@
     const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
     const legacyUrl = localStorage.getItem(OLD_URL_KEY) || "";
     if (saved) {
-      if (!saved.cloudUrl && legacyUrl) {
-        saved.cloudUrl = legacyUrl;
+      if (!saved.cloudUrl && (legacyUrl || DEFAULT_CLOUD_URL)) {
+        saved.cloudUrl = legacyUrl || DEFAULT_CLOUD_URL;
         localStorage.setItem(SETTINGS_KEY, JSON.stringify(saved));
       }
       if (!saved.defaultPrint) saved.defaultPrint = "OFF";
@@ -757,12 +758,12 @@
     const def = {
       shopName: "HN COLLECTION",
       address: "Main Road, Sohanpur Bazar",
-      owner: "Irfan Ahmad",
+      owner: "H. NESHA",
       phone: "8004642205 / 7571860565",
       userId: "HN COLLECTION",
       password: "HN@2015",
       pin: "2015",
-      cloudUrl: legacyUrl,
+      cloudUrl: legacyUrl || DEFAULT_CLOUD_URL,
       defaultPrint: "OFF",
       guarLang: "BOTH",
       autoWa: true
@@ -1033,7 +1034,7 @@
     if (np) s.password = np;
     saveSettingsObj(s);
     applyBranding();
-    alert("✅ Shop Details & PIN Saved!");
+    pushToCloud(true);
   }
 
   function resetSystemData() {
@@ -1968,7 +1969,7 @@
     }
   }
 
-  // ==================== CLOUD SYNC ====================
+  // ==================== CLOUD SYNC (DATA + SETTINGS) ====================
   function updateSyncPill(ok) {
     const p = document.getElementById("sysStatusPill");
     p.textContent = ok ? "● CLOUD SYNCED" : "● SYSTEM ONLINE";
@@ -1976,7 +1977,7 @@
 
   function saveCloudUrl() {
     const s = getSettings();
-    s.cloudUrl = document.getElementById("cloudUrlInput").value.trim();
+    s.cloudUrl = document.getElementById("cloudUrlInput").value.trim() || DEFAULT_CLOUD_URL;
     saveSettingsObj(s);
     updateSyncPill(!!s.cloudUrl);
     if (s.cloudUrl) pullFromCloud(true);
@@ -1984,32 +1985,191 @@
 
   async function pushToCloud(notify) {
     const s = getSettings();
-    if (!s.cloudUrl) { if (notify) alert("Save Google Apps Script Web App URL first."); return; }
+    const url = s.cloudUrl || DEFAULT_CLOUD_URL;
+    if (!url) { if (notify) alert("Save Google Apps Script Web App URL first."); return; }
     try {
-      await fetch(s.cloudUrl, { method: "POST", mode: "no-cors", body: JSON.stringify(getShopData()) });
+      const payload = {
+        products: getShopData().products,
+        sales: getShopData().sales,
+        settings: {
+          shopName: s.shopName,
+          address: s.address,
+          owner: s.owner,
+          phone: s.phone,
+          userId: s.userId,
+          password: s.password,
+          pin: s.pin
+        }
+      };
+      await fetch(url, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
       updateSyncPill(true);
-      if (notify) alert("✅ Synced to Google Sheet!");
+      if (notify) alert("✅ Data & Settings synced to Google Sheet!");
     } catch (err) { if (notify) alert("❌ Sync error: " + err.message); }
   }
 
   async function pullFromCloud(notify) {
     const s = getSettings();
-    if (!s.cloudUrl) { if (notify) alert("No Cloud URL saved yet."); return; }
+    const url = s.cloudUrl || DEFAULT_CLOUD_URL;
+    if (!url) { if (notify) alert("No Cloud URL saved yet."); return; }
     try {
-      const res = await fetch(s.cloudUrl);
+      const res = await fetch(url);
       const cloudData = await res.json();
-      if (cloudData && (cloudData.products || cloudData.sales)) {
-        setShopData({ products: cloudData.products || [], sales: cloudData.sales || [] }, false);
+      if (cloudData) {
+        if (cloudData.settings && Object.keys(cloudData.settings).length > 0) {
+          const updated = { ...s, ...cloudData.settings, cloudUrl: url };
+          saveSettingsObj(updated);
+          applyBranding();
+        }
+        if (cloudData.products || cloudData.sales) {
+          setShopData({ products: cloudData.products || [], sales: cloudData.sales || [] }, false);
+        }
         updateSyncPill(true);
-        if (notify) alert("✅ Latest data loaded from Cloud!");
+        if (notify) alert("✅ Latest Data & Settings loaded from Cloud!");
       }
     } catch (err) { if (notify) alert("❌ Could not pull from cloud: " + err.message); }
   }
 
   applyBranding();
-  if (sessionStorage.getItem(SESSION_KEY) === "1") {
-    openApp();
+    const s = getSettings();
+    document.getElementById("authScreen").classList.add("hidden");
+    document.getElementById("posApp").classList.remove("hidden");
+    updateAdminUI();
+    updateSyncPill(!!s.cloudUrl);
+    renderAll();
+    if (s.cloudUrl) pullFromCloud(false);
   }
-</script>
-</body>
-</html>
+
+  function saveSettings() {
+    const s = getSettings();
+    s.shopName = document.getElementById("setShopName").value.trim() || s.shopName;
+    s.address = document.getElementById("setAddress").value.trim() || s.address;
+    s.owner = document.getElementById("setOwner").value.trim() || s.owner;
+    s.phone = document.getElementById("setPhone").value.trim() || s.phone;
+    s.userId = document.getElementById("setUserId").value.trim().toUpperCase() || s.userId;
+    s.pin = document.getElementById("setPin").value.trim() || s.pin;
+    const np = document.getElementById("setNewPass").value;
+    if (np) s.password = np;
+    saveSettingsObj(s);
+    applyBranding();
+    pushToCloud(true);
+  }
+
+  function resetSystemData() {
+    const s = getSettings();
+    if (prompt("Enter Admin Security PIN to confirm FULL DATA RESET:") !== s.pin) {
+      alert("❌ Wrong PIN! Reset cancelled.");
+      return;
+    }
+    exportCSV();
+    setShopData({ products: [], sales: [] }, true);
+    alert("✅ System reset complete. Next invoice will start from HNC-1.");
+  }
+
+  // ==================== INVENTORY & BULK UPLOAD ====================
+  function saveProduct() {
+    const name = document.getElementById("prodName").value.trim();
+    const qty = Number(document.getElementById("prodQty").value || 0);
+    const buy = Number(document.getElementById("prodBuy").value || 0);
+    const sell = Number(document.getElementById("prodSell").value || 0);
+    const guar = document.getElementById("prodGuar").value.trim() || "No Guarantee";
+    if (!name || qty <= 0) { alert("Enter product name & quantity."); return; }
+
+    const data = getShopData();
+    const existing = data.products.find(p => p.name.trim().toLowerCase() === name.toLowerCase());
+    if (existing) {
+      existing.qty = Number(existing.qty || 0) + qty;
+      existing.total_purchased = Number(existing.total_purchased || existing.qty) + qty;
+      if (buy > 0) existing.purchase_rate = buy;
+      if (sell > 0) existing.sell_rate = sell;
+      if (guar) existing.guarantee = guar;
+    } else {
+      data.products.push({
+        name, qty, total_purchased: qty, sold: 0,
+        purchase_rate: buy, sell_rate: sell, guarantee: guar
+      });
+    }
+    setShopData(data);
+    document.getElementById("prodName").value = "";
+    document.getElementById("prodQty").value = "";
+  }
+
+  function loadEditProduct() {
+    const idx = document.getElementById("editProdSelect").value;
+    const p = getShopData().products[idx];
+    if (!p) return;
+    document.getElementById("editProdQty").value = p.qty;
+    document.getElementById("editProdGuar").value = p.guarantee || "";
+    document.getElementById("editProdBuy").value = p.purchase_rate;
+    document.getElementById("editProdSell").value = p.sell_rate;
+  }
+
+  function updateEditedProduct() {
+    const idx = document.getElementById("editProdSelect").value;
+    const data = getShopData();
+    const p = data.products[idx];
+    if (!p) return;
+    p.qty = Number(document.getElementById("editProdQty").value || 0);
+    p.guarantee = document.getElementById("editProdGuar").value.trim();
+    p.purchase_rate = Number(document.getElementById("editProdBuy").value || 0);
+    p.sell_rate = Number(document.getElementById("editProdSell").value || 0);
+    setShopData(data);
+    alert("✅ Item updated!");
+  }
+
+  function deleteEditedProduct() {
+    const idx = document.getElementById("editProdSelect").value;
+    const data = getShopData();
+    if (!data.products[idx]) return;
+    if (!confirm(`Delete "${data.products[idx].name}"?`)) return;
+    data.products.splice(idx, 1);
+    setShopData(data);
+  }
+
+  function importBulkCSV() {
+    const file = document.getElementById("bulkCsvFile").files[0];
+    if (!file) { alert("Please choose a CSV file first."); return; }
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const lines = ev.target.result.split(/\r?\n/).slice(1);
+      const data = getShopData();
+      lines.forEach(line => {
+        const cols = line.split(",");
+        if (cols.length >= 4 && cols[0].trim()) {
+          const name = cols[0].trim();
+          const qty = Number(cols[1] || 0);
+          const buy = Number(cols[2] || 0);
+          const sell = Number(cols[3] || 0);
+          const guar = (cols[4] || "No Guarantee").trim();
+          const ex = data.products.find(p => p.name.toLowerCase() === name.toLowerCase());
+          if (ex) { ex.qty += qty; ex.total_purchased += qty; }
+          else { data.products.push({ name, qty, total_purchased: qty, sold: 0, purchase_rate: buy, sell_rate: sell, guarantee: guar }); }
+        }
+      });
+      setShopData(data);
+      alert("✅ Bulk CSV Imported!");
+    };
+    reader.readAsText(file);
+  }
+
+  // ==================== DELETE INVOICE ENTRY & RESTORE STOCK ====================
+  function deleteSaleEntry(saleIndex) {
+    const s = getSettings();
+    const data = getShopData();
+    const entry = data.sales[saleIndex];
+    if (!entry) return;
+
+    const pinCheck = prompt(`Enter Admin Security PIN to delete "${entry.invoice_no}" (${entry.product_name}):`);
+    if (pinCheck !== s.pin) {
+      alert("❌ Wrong Admin PIN! Entry was NOT deleted.");
+      return;
+    }
+
+    const prod = data.products.find(p => p.name.trim().toLowerCase() === (entry.product_name || "").trim().toLowerCase());
+    if (prod) {
+      prod.qty = Number(prod.qty || 0) + Number(entry.qty || 0);
+      prod.sold = Math.max(0, Number(prod.sold || 0) - Number(entry.qty || 0));
+    }
+
+    data.sales.splice(saleIndex, 1);
+    setShopData(data, true);
+  …
