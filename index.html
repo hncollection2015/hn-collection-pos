@@ -678,6 +678,31 @@
         </table>
       </div>
     </div>
+    <!-- ==================== DELETED BILLS HISTORY (RECYCLE BIN) ==================== -->
+    <div class="card" style="border-top: 3px solid #B91C1C; margin-top: 16px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <h3 style="margin:0; color:#B91C1C;">🗑️ Deleted Bills History (Recycle Bin)</h3>
+        <small style="color:var(--muted);">यहाँ से Restore करें या Permanent Delete करें (Admin PIN से सुरक्षित)</small>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr style="background: linear-gradient(90deg, #7F1D1D 0%, #B91C1C 100%);">
+              <th>Sl.</th>
+              <th>Invoice No</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Amount (₹)</th>
+              <th>Deleted On</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="deletedHistoryBody"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== TAB 4: SYSTEM RESET, SHOP DETAILS & CLOUD SYNC ==================== -->
@@ -804,7 +829,9 @@
 
   function getShopData() {
     const raw = localStorage.getItem(DATA_KEY);
-    return raw ? JSON.parse(raw) : { products: [], sales: [] };
+    const parsed = raw ? JSON.parse(raw) : { products: [], sales: [], deletedSales: [] };
+    if (!Array.isArray(parsed.deletedSales)) parsed.deletedSales = [];
+    return parsed;
   }
 
   function setShopData(data, autoPush = true) {
@@ -1153,9 +1180,61 @@
       prod.sold = Math.max(0, Number(prod.sold || 0) - Number(entry.qty || 0));
     }
 
+    // Move to Deleted Bills History (Recycle Bin)
+    const deletedCopy = {
+      ...entry,
+      address: entry.customer_address || entry.address || "",
+      mobile: entry.customer_phone || entry.mobile || "",
+      product: entry.product_name || entry.product || "",
+      deleted_at: new Date().toLocaleString("en-IN")
+    };
+    data.deletedSales.unshift(deletedCopy);
     data.sales.splice(saleIndex, 1);
+
     setShopData(data, true);
-    alert(`✅ Deleted ${entry.invoice_no} and restored ${entry.qty} unit(s) back to stock!`);
+    alert(`✅ ${entry.invoice_no} को Recycle Bin (History) में भेज दिया गया और ${entry.qty} यूनिट स्टॉक में वापस जुड़ गया!`);
+  }
+
+  function restoreDeletedSale(delIndex) {
+    const s = getSettings();
+    const data = getShopData();
+    const entry = data.deletedSales[delIndex];
+    if (!entry) return;
+
+    if (prompt(`Enter Admin PIN to RESTORE "${entry.invoice_no}" back to Sales Register:`) !== s.pin) {
+      alert("❌ Wrong Admin PIN!");
+      return;
+    }
+
+    const prod = data.products.find(p => p.name.trim().toLowerCase() === (entry.product_name || entry.product || "").trim().toLowerCase());
+    if (prod) {
+      prod.qty = Math.max(0, Number(prod.qty || 0) - Number(entry.qty || 0));
+      prod.sold = Number(prod.sold || 0) + Number(entry.qty || 0);
+    }
+
+    const restored = { ...entry };
+    delete restored.deleted_at;
+    data.sales.push(restored);
+    data.deletedSales.splice(delIndex, 1);
+
+    setShopData(data, true);
+    alert(`↩️ ${entry.invoice_no} वापस Sales Register में Restore हो गया!`);
+  }
+
+  function permanentDeleteSale(delIndex) {
+    const s = getSettings();
+    const data = getShopData();
+    const entry = data.deletedSales[delIndex];
+    if (!entry) return;
+
+    if (prompt(`चेतावनी: "${entry.invoice_no}" हमेशा के लिए डिलीट हो जाएगा! Admin PIN डालें:`) !== s.pin) {
+      alert("❌ Wrong Admin PIN!");
+      return;
+    }
+
+    data.deletedSales.splice(delIndex, 1);
+    setShopData(data, true);
+    alert(`❌ ${entry.invoice_no} हमेशा के लिए (Permanent) डिलीट हो गया!`);
   }
 
   // ==================== BILLING, DISCOUNT, PNG & WHATSAPP ====================
@@ -1770,6 +1849,32 @@
     document.getElementById("sumGrandInv").textContent = allInvSet.size;
     document.getElementById("sumGrandAmt").textContent = "₹" + totalRev.toFixed(2);
     document.getElementById("sumGrandProf").textContent = "₹" + totalProf.toFixed(2);
+
+    // Render Deleted Bills History (Recycle Bin)
+    const delBody = document.getElementById("deletedHistoryBody");
+    if (delBody) {
+      const delList = data.deletedSales || [];
+      if (!delList.length) {
+        delBody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:12px; color:#64748B;">कोई डिलीट किया हुआ बिल नहीं है</td></tr>`;
+      } else {
+        delBody.innerHTML = delList.map((d, i) => `
+          <tr>
+            <td><b>${i + 1}</b></td>
+            <td><b style="color:#B91C1C;">${d.invoice_no || "-"}</b></td>
+            <td>${d.date || "-"}</td>
+            <td>${d.customer_name || "-"}</td>
+            <td><b>${d.product_name || d.product || "-"}</b></td>
+            <td>${d.qty || 0}</td>
+            <td><b>₹${Number(d.total_amount || 0).toFixed(2)}</b></td>
+            <td style="font-size:11.5px; color:#475569;">${d.deleted_at || "-"}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-green" style="padding:3px 7px; font-size:11px;" onclick="restoreDeletedSale(${i})">↩️ Restore</button>
+              <button class="btn btn-red" style="padding:3px 7px; font-size:11px;" onclick="permanentDeleteSale(${i})">❌ Permanent Delete</button>
+            </td>
+          </tr>
+        `).join("");
+      }
+    }
   }
 
   function exportCSV() {
@@ -1991,6 +2096,7 @@
       const payload = {
         products: getShopData().products,
         sales: getShopData().sales,
+        deletedSales: getShopData().deletedSales || [],
         settings: {
           shopName: s.shopName,
           address: s.address,
@@ -2021,7 +2127,11 @@
           applyBranding();
         }
         if (cloudData.products || cloudData.sales) {
-          setShopData({ products: cloudData.products || [], sales: cloudData.sales || [] }, false);
+          setShopData({
+            products: cloudData.products || [],
+            sales: cloudData.sales || [],
+            deletedSales: cloudData.deletedSales || []
+          }, false);
         }
         updateSyncPill(true);
         if (notify) alert("✅ Latest Data & Settings loaded from Cloud!");
