@@ -444,7 +444,7 @@
             <select id="guarLangMode" onchange="saveGuarLangPref()" style="padding:6px 8px; font-size:12px; font-weight:700; color:#1E3A8A;">
               <option value="BOTH">🌐 Both (English + हिंदी)</option>
               <option value="EN">🇬🇧 English Only</option>
-              <option value="HI">🇮🇳 हिंदी Only (केवल हिंदी)</option>
+              <option value="HI">🇮🇳 हिंदी Only</option>
             </select>
           </div>
           <div>
@@ -473,7 +473,7 @@
   <!-- ==================== TAB 2: INVENTORY & PRODUCTS ==================== -->
   <div id="tab-inventory" class="tab-panel hidden">
     <details class="bulk-box">
-      <summary>📤 Excel से एक साथ सारे आइटम Import करें (Bulk Upload)</summary>
+      <summary>📤 Bulk Upload Items from Excel (CSV)</summary>
       <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
         <input type="file" id="bulkCsvFile" accept=".csv" style="max-width:300px;" />
         <button class="btn btn-dark" onclick="importBulkCSV()">⬆️ Import CSV</button>
@@ -549,7 +549,7 @@
                 <option value="1 year guarantee (chair replacement charge 100 rs per chair)">1 year guarantee (chair replacement charge 100 rs per chair)</option>
                 <option value="3 year guarantee (chair replacement charge 150 rs per chair)">3 year guarantee (chair replacement charge 150 rs per chair)</option>
                 <option value="No Guarantee">No Guarantee</option>
-                <option value="CUSTOM">✍️ Custom Guarantee (खुद लिखें)</option>
+                <option value="CUSTOM">✍️ Custom Guarantee</option>
               </select>
               <input type="text" id="prodGuar" value="1 year guarantee (chair replacement charge 100 rs per chair)" placeholder="Enter guarantee text" />
             </div>
@@ -687,7 +687,7 @@
     <div class="card" style="border-top: 3px solid #B91C1C; margin-top: 16px;">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
         <h3 style="margin:0; color:#B91C1C;">🗑️ Deleted Bills History (Recycle Bin)</h3>
-        <small style="color:var(--muted);">यहाँ से Restore करें या Permanent Delete करें (Admin PIN से सुरक्षित)</small>
+        <small style="color:var(--muted);">Restore or Permanently Delete bills here (Protected by Admin PIN)</small>
       </div>
       <div class="table-scroll">
         <table>
@@ -832,9 +832,250 @@
     else inp.value = val;
   }
 
+  const DEFAULT_PRODUCTS = [
+    {
+        "name": "COMFORT BENZ CHAIR",
+        "qty": 16,
+        "total_purchased": 20,
+        "sold": 0,
+        "purchase_rate": 405.0,
+        "sell_rate": 750.0,
+        "guarantee": "3 year guarantee (chair replacement charge 150 rs per chair)"
+    },
+    {
+        "name": "COMFORT 1401",
+        "qty": 4,
+        "total_purchased": 4,
+        "sold": 0,
+        "purchase_rate": 445.0,
+        "sell_rate": 780.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "AVRO ARMLESS",
+        "qty": 24,
+        "total_purchased": 8,
+        "sold": 0,
+        "purchase_rate": 250.0,
+        "sell_rate": 450.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "COMFORT ROZA",
+        "qty": 32,
+        "total_purchased": 32,
+        "sold": 0,
+        "purchase_rate": 360.0,
+        "sell_rate": 650.0,
+        "guarantee": "3 year guarantee (chair replacement charge 150 rs per chair)"
+    },
+    {
+        "name": "COMFORT MAHARAJA",
+        "qty": 39,
+        "total_purchased": 20,
+        "sold": 0,
+        "purchase_rate": 260.0,
+        "sell_rate": 450.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "NK 2123",
+        "qty": 28,
+        "total_purchased": 8,
+        "sold": 0,
+        "purchase_rate": 650.0,
+        "sell_rate": 900.0,
+        "guarantee": "No Guarantee"
+    },
+    {
+        "name": "AVRO DESIRE",
+        "qty": 25,
+        "total_purchased": 9,
+        "sold": 0,
+        "purchase_rate": 375.0,
+        "sell_rate": 720.0,
+        "guarantee": "3 year guarantee (chair replacement charge 150 rs per chair)"
+    },
+    {
+        "name": "NATURE PRE BABY CHAIR",
+        "qty": 12,
+        "total_purchased": 10,
+        "sold": 0,
+        "purchase_rate": 175.0,
+        "sell_rate": 250.0,
+        "guarantee": "No Guarantee"
+    },
+    {
+        "name": "NATURE 1301 STOOL",
+        "qty": 6,
+        "total_purchased": 10,
+        "sold": 0,
+        "purchase_rate": 250.0,
+        "sell_rate": 350.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "AVRO AMAZE TABLE",
+        "qty": 6,
+        "total_purchased": 6,
+        "sold": 0,
+        "purchase_rate": 425.0,
+        "sell_rate": 750.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "AVRO CRETA TABLE",
+        "qty": 10,
+        "total_purchased": 6,
+        "sold": 0,
+        "purchase_rate": 350.0,
+        "sell_rate": 630.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "NK 2197",
+        "qty": 7,
+        "total_purchased": 7,
+        "sold": 0,
+        "purchase_rate": 664.0,
+        "sell_rate": 1000.0,
+        "guarantee": "No Guarantee"
+    },
+    {
+        "name": "KATCH BOOM",
+        "qty": 13,
+        "total_purchased": 20,
+        "sold": 0,
+        "purchase_rate": 360.0,
+        "sell_rate": 700.0,
+        "guarantee": "3 year guarantee (chair replacement charge 150 rs per chair)"
+    },
+    {
+        "name": "AVRO SPINEX",
+        "qty": 14,
+        "total_purchased": 20,
+        "sold": 0,
+        "purchase_rate": 405.0,
+        "sell_rate": 750.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "KATCH GOLD ARMLESS",
+        "qty": 22,
+        "total_purchased": 20,
+        "sold": 0,
+        "purchase_rate": 345.0,
+        "sell_rate": 500.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "COMFORT 9031 CHAIR",
+        "qty": 17,
+        "total_purchased": 20,
+        "sold": 0,
+        "purchase_rate": 405.0,
+        "sell_rate": 750.0,
+        "guarantee": "3 year guarantee (chair replacement charge 150 rs per chair)"
+    },
+    {
+        "name": "COMFORT HEAVY",
+        "qty": 4,
+        "total_purchased": 4,
+        "sold": 0,
+        "purchase_rate": 325.0,
+        "sell_rate": 520.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "AVRO TIP TOP STOOL",
+        "qty": 0,
+        "total_purchased": 10,
+        "sold": 0,
+        "purchase_rate": 230.0,
+        "sell_rate": 350.0,
+        "guarantee": "No Guarantee"
+    },
+    {
+        "name": "AVRO JOY BABY CHAIR",
+        "qty": 1,
+        "total_purchased": 10,
+        "sold": 0,
+        "purchase_rate": 185.0,
+        "sell_rate": 280.0,
+        "guarantee": "No Guarantee"
+    },
+    {
+        "name": "CENTURY 5031",
+        "qty": 15,
+        "total_purchased": 15,
+        "sold": 0,
+        "purchase_rate": 0.0,
+        "sell_rate": 0.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "KATCH ADMIRE",
+        "qty": 16,
+        "total_purchased": 16,
+        "sold": 0,
+        "purchase_rate": 0.0,
+        "sell_rate": 0.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "CENTURY DINNING",
+        "qty": 3,
+        "total_purchased": 3,
+        "sold": 0,
+        "purchase_rate": 0.0,
+        "sell_rate": 0.0,
+        "guarantee": "No Guarantee"
+    },
+    {
+        "name": "AVRO SUPER",
+        "qty": 24,
+        "total_purchased": 24,
+        "sold": 0,
+        "purchase_rate": 0.0,
+        "sell_rate": 0.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "COMFORT 2201",
+        "qty": 24,
+        "total_purchased": 24,
+        "sold": 0,
+        "purchase_rate": 0.0,
+        "sell_rate": 0.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "CENTURY STOOL 1601",
+        "qty": 6,
+        "total_purchased": 6,
+        "sold": 0,
+        "purchase_rate": 0.0,
+        "sell_rate": 0.0,
+        "guarantee": "No Guarantee"
+    },
+    {
+        "name": "AVRO 9024",
+        "qty": 16,
+        "total_purchased": 16,
+        "sold": 0,
+        "purchase_rate": 0.0,
+        "sell_rate": 0.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    }
+];
+
   function getShopData() {
     const raw = localStorage.getItem(DATA_KEY);
     const parsed = raw ? JSON.parse(raw) : { products: [], sales: [], deletedSales: [] };
+    if (!Array.isArray(parsed.products) || parsed.products.length === 0) {
+      parsed.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    }
+    if (!Array.isArray(parsed.sales)) parsed.sales = [];
     if (!Array.isArray(parsed.deletedSales)) parsed.deletedSales = [];
     return parsed;
   }
@@ -1198,7 +1439,7 @@
     data.sales.splice(saleIndex, 1);
 
     setShopData(data, true);
-    alert(`✅ ${entry.invoice_no} को Recycle Bin (History) में भेज दिया गया और ${entry.qty} यूनिट स्टॉक में वापस जुड़ गया!`);
+    alert(`✅ ${entry.invoice_no} moved to Recycle Bin (History) and ${entry.qty} unit(s) restored to stock!`);
   }
 
   function restoreDeletedSale(delIndex) {
@@ -1224,7 +1465,7 @@
     data.deletedSales.splice(delIndex, 1);
 
     setShopData(data, true);
-    alert(`↩️ ${entry.invoice_no} वापस Sales Register में Restore हो गया!`);
+    alert(`↩️ ${entry.invoice_no} restored back to Sales Register!`);
   }
 
   function permanentDeleteSale(delIndex) {
@@ -1233,14 +1474,14 @@
     const entry = data.deletedSales[delIndex];
     if (!entry) return;
 
-    if (prompt(`चेतावनी: "${entry.invoice_no}" हमेशा के लिए डिलीट हो जाएगा! Admin PIN डालें:`) !== s.pin) {
+    if (prompt(`Warning: "${entry.invoice_no}" will be permanently deleted! Enter Admin PIN:`) !== s.pin) {
       alert("❌ Wrong Admin PIN!");
       return;
     }
 
     data.deletedSales.splice(delIndex, 1);
     setShopData(data, true);
-    alert(`❌ ${entry.invoice_no} हमेशा के लिए (Permanent) डिलीट हो गया!`);
+    alert(`❌ ${entry.invoice_no} has been permanently deleted!`);
   }
 
   // ==================== BILLING, DISCOUNT, PNG & WHATSAPP ====================
@@ -1597,7 +1838,7 @@
     return {
       invNo: first.invoice_no, date: first.date, customer: first.customer_name,
       phone: first.customer_phone || "", address: first.customer_address || "",
-      mode: first.payment_mode || "Cash", guarLang: first.guar_lang || "BOTH",
+      mode: first.payment_mode || "Cash", guarLang: "BOTH",
       items: matched.map(m => ({ name: m.product_name, qty: Number(m.qty), rate: Number(m.sell_rate), discount: Number(m.discount || 0), guarantee: m.guarantee || "" })),
       total: matched.reduce((acc, m) => acc + Number(m.total_amount || 0), 0)
     };
@@ -1861,7 +2102,7 @@
     if (delBody) {
       const delList = data.deletedSales || [];
       if (!delList.length) {
-        delBody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:12px; color:#64748B;">कोई डिलीट किया हुआ बिल नहीं है</td></tr>`;
+        delBody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:12px; color:#64748B;">No deleted bills found</td></tr>`;
       } else {
         delBody.innerHTML = delList.map((d, i) => `
           <tr>
@@ -1995,160 +2236,4 @@
           .replace(/^\d+[\.\)\-\s]+/, "")
           .replace(/\b(pcs|pc|nos|no|box|pkt|set|unit|units|dz|doz|hsn|sac)\b/gi, " ")
           .replace(/\b\d+(?:\.\d{1,2})?\b.*$/, "")
-          .replace(/[^a-zA-Z0-9\s\-\(\)]/g, " ")
-          .replace(/\s+/g, " ")
-          .trim();
-
-        if (namePart.length < 2) return;
-
-        let qty = 1;
-        let buy = 0;
-        const parsedNums = nums.map(Number).filter(n => n > 0 && n < 1000000);
-        if (parsedNums.length >= 2) {
-          if (parsedNums.length >= 3) {
-            const cQty = parsedNums[parsedNums.length - 3];
-            const cRate = parsedNums[parsedNums.length - 2];
-            const cAmt = parsedNums[parsedNums.length - 1];
-            if (cQty > 0 && cQty <= 500 && Math.abs(cQty * cRate - cAmt) <= Math.max(5, cAmt * 0.05)) {
-              qty = Math.round(cQty);
-              buy = cRate;
-            } else {
-              qty = (parsedNums[0] > 0 && parsedNums[0] <= 500 && Number.isInteger(parsedNums[0])) ? parsedNums[0] : 1;
-              buy = parsedNums[1];
-            }
-          } else {
-            qty = (parsedNums[0] > 0 && parsedNums[0] <= 500 && Number.isInteger(parsedNums[0])) ? parsedNums[0] : 1;
-            buy = parsedNums[1];
-          }
-        }
-
-        if (buy > 0) {
-          addBlankScanRow(namePart.toUpperCase(), qty, buy, "");
-          foundCount++;
-        }
-      });
-
-      if (foundCount > 0) {
-        status.textContent = `✅ ${foundCount} item(s) detected. Review Product Name, Qty & Buy Rate, enter Sell Rate, and click Add All.`;
-      } else {
-        addBlankScanRow("", 1, 0, "");
-        status.textContent = "⚠️ Could not clearly detect items. Please fill in manually or retake a clearer photo.";
-      }
-    } catch (err) {
-      status.textContent = "❌ Scan error: " + err.message;
-    }
-  }
-
-  function saveScannedItemsToInventory() {
-    const rows = document.querySelectorAll("#scanResultsBody tr");
-    if (!rows.length) { alert("No scanned items to add."); return; }
-
-    const data = getShopData();
-    let added = 0;
-
-    rows.forEach(tr => {
-      const name = tr.querySelector(".sc-name").value.trim();
-      const qty = Number(tr.querySelector(".sc-qty").value || 0);
-      const buy = Number(tr.querySelector(".sc-buy").value || 0);
-      const sellRaw = tr.querySelector(".sc-sell").value.trim();
-      const sell = sellRaw !== "" ? Number(sellRaw) : 0;
-      const guar = tr.querySelector(".sc-guar").value.trim() || "No Guarantee";
-      if (!name || qty <= 0) return;
-
-      const existing = data.products.find(p => p.name.trim().toLowerCase() === name.toLowerCase());
-      if (existing) {
-        existing.qty = Number(existing.qty || 0) + qty;
-        existing.total_purchased = Number(existing.total_purchased || existing.qty) + qty;
-        if (buy > 0) existing.purchase_rate = buy;
-        if (sell > 0) existing.sell_rate = sell;
-        if (guar) existing.guarantee = guar;
-      } else {
-        data.products.push({
-          name, qty, total_purchased: qty, sold: 0,
-          purchase_rate: buy, sell_rate: sell, guarantee: guar
-        });
-      }
-      added++;
-    });
-
-    if (added > 0) {
-      setShopData(data, true);
-      clearScannedRows();
-      alert(`✅ ${added} item(s) added to Inventory and synced to Cloud!`);
-    } else {
-      alert("Please enter at least one valid Product Name and Qty.");
-    }
-  }
-
-  // ==================== CLOUD SYNC (DATA + SETTINGS) ====================
-  function updateSyncPill(ok) {
-    const p = document.getElementById("sysStatusPill");
-    p.textContent = ok ? "● CLOUD SYNCED" : "● SYSTEM ONLINE";
-  }
-
-  function saveCloudUrl() {
-    const s = getSettings();
-    s.cloudUrl = document.getElementById("cloudUrlInput").value.trim() || DEFAULT_CLOUD_URL;
-    saveSettingsObj(s);
-    updateSyncPill(!!s.cloudUrl);
-    if (s.cloudUrl) pullFromCloud(true);
-  }
-
-  async function pushToCloud(notify) {
-    const s = getSettings();
-    const url = s.cloudUrl || DEFAULT_CLOUD_URL;
-    if (!url) { if (notify) alert("Save Google Apps Script Web App URL first."); return; }
-    try {
-      const payload = {
-        products: getShopData().products,
-        sales: getShopData().sales,
-        deletedSales: getShopData().deletedSales || [],
-        settings: {
-          shopName: s.shopName,
-          address: s.address,
-          owner: s.owner,
-          phone: s.phone,
-          userId: s.userId,
-          password: s.password,
-          pin: s.pin
-        }
-      };
-      await fetch(url, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
-      updateSyncPill(true);
-      if (notify) alert("✅ Data & Settings synced to Google Sheet!");
-    } catch (err) { if (notify) alert("❌ Sync error: " + err.message); }
-  }
-
-  async function pullFromCloud(notify) {
-    const s = getSettings();
-    const url = s.cloudUrl || DEFAULT_CLOUD_URL;
-    if (!url) { if (notify) alert("No Cloud URL saved yet."); return; }
-    try {
-      const res = await fetch(url);
-      const cloudData = await res.json();
-      if (cloudData) {
-        if (cloudData.settings && Object.keys(cloudData.settings).length > 0) {
-          const updated = { ...s, ...cloudData.settings, cloudUrl: url };
-          saveSettingsObj(updated);
-          applyBranding();
-        }
-        if (cloudData.products || cloudData.sales) {
-          setShopData({
-            products: cloudData.products || [],
-            sales: cloudData.sales || [],
-            deletedSales: cloudData.deletedSales || []
-          }, false);
-        }
-        updateSyncPill(true);
-        if (notify) alert("✅ Latest Data & Settings loaded from Cloud!");
-      }
-    } catch (err) { if (notify) alert("❌ Could not pull from cloud: " + err.message); }
-  }
-
-  applyBranding();
-  if (sessionStorage.getItem(SESSION_KEY) === "1") {
-    openApp();
-  }
-</script>
-</body>
-</html>
+          .replace(/[^a-zA-Z0-9\s\-\(\)…
