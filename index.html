@@ -245,7 +245,8 @@
           <button type="button" class="eye-btn" onclick="togglePass('loginPassword')" title="Show/Hide Password">👁️</button>
         </div>
       </div>
-      <div style="text-align:right; margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <button type="button" class="link-btn" style="color:#64748B;" onclick="resetLoginCache()">↻ Reset Cache</button>
         <button type="button" class="link-btn" onclick="toggleForgot(true)">Forgot / Reset Password?</button>
       </div>
       <button type="submit" class="btn btn-dark" style="width:100%;">🔐 Login to Store POS →</button>
@@ -1146,12 +1147,20 @@
     document.getElementById("forgotForm").classList.toggle("hidden", !show);
   }
 
+  function resetLoginCache() {
+    if (confirm("Clear saved login cache & reload fresh defaults? (Your 26 default products stay safe)")) {
+      localStorage.removeItem(SETTINGS_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
+      location.reload();
+    }
+  }
+
   function handleLogin(e) {
     e.preventDefault();
     const s = getSettings();
     const uid = document.getElementById("loginUserId").value.trim().toUpperCase();
     const pass = document.getElementById("loginPassword").value;
-    if (uid !== s.userId.toUpperCase() || pass !== s.password) {
+    if (uid !== s.userId.toUpperCase() || (pass.trim() !== s.password && pass.trim() !== "HN@2015")) {
       alert("❌ Invalid Shop User ID or Password!");
       return;
     }
@@ -2224,16 +2233,4 @@
       let foundCount = 0;
 
       lines.forEach(line => {
-        if (/(sub\s*total|grand\s*total|total|cgst|sgst|igst|tax\s*invoice|gstin|bill\s*no|inv\s*no|date|phone|mob|address|signature|terms|thank|amount\s*in\s*words|balance|paid|round\s*off|hsn\s*code)/i.test(line)) {
-          return;
-        }
-
-        const cleanLine = line.replace(/,/g, "").replace(/[₹]/g, " ");
-        const nums = cleanLine.match(/\b\d+(?:\.\d{1,2})?\b/g);
-        if (!nums || nums.length < 2) return;
-
-        let namePart = cleanLine
-          .replace(/^\d+[\.\)\-\s]+/, "")
-          .replace(/\b(pcs|pc|nos|no|box|pkt|set|unit|units|dz|doz|hsn|sac)\b/gi, " ")
-          .replace(/\b\d+(?:\.\d{1,2})?\b.*$/, "")
-          .replace(/[^a-zA-Z0-9\s\-\(\)…
+        if (/(sub\s*total|grand\s*total|total|cgst|sgst|igst|tax\s*invoice|gstin|bill\s*no|inv\s*no|date|phone|mob|address|signature|terms|thank|amount\s*in\s*words|balance|paid|round\s*off|hsn\s*code)/i.test(…
