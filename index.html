@@ -233,7 +233,7 @@
     <h1 id="loginTitle">HN COLLECTION</h1>
     <p id="loginSub">Main Road, Sohanpur Bazar • Retail Management System</p>
 
-    <form id="loginForm" onsubmit="handleLogin(event)">
+    <form id="loginForm" onsubmit="event.preventDefault(); handleLoginDirect(); return false;">
       <div class="form-group">
         <label>Shop User ID</label>
         <input type="text" id="loginUserId" value="HN COLLECTION" required />
@@ -241,7 +241,7 @@
       <div class="form-group">
         <label>Access Password</label>
         <div class="input-wrap">
-          <input type="password" id="loginPassword" placeholder="Enter password" required />
+          <input type="password" id="loginPassword" placeholder="Enter password" onkeydown="if(event.key==='Enter'){event.preventDefault();handleLoginDirect();}" required />
           <button type="button" class="eye-btn" onclick="togglePass('loginPassword')" title="Show/Hide Password">👁️</button>
         </div>
       </div>
@@ -249,7 +249,7 @@
         <button type="button" class="link-btn" style="color:#64748B;" onclick="resetLoginCache()">↻ Reset Cache</button>
         <button type="button" class="link-btn" onclick="toggleForgot(true)">Forgot / Reset Password?</button>
       </div>
-      <button type="submit" class="btn btn-dark" style="width:100%;">🔐 Login to Store POS →</button>
+      <button type="button" class="btn btn-dark" style="width:100%;" onclick="handleLoginDirect()">🔐 Login to Store POS →</button>
     </form>
 
     <form id="forgotForm" class="hidden" onsubmit="handleForgot(event)">
@@ -1156,17 +1156,31 @@
   }
 
   function handleLogin(e) {
-    e.preventDefault();
-    const s = getSettings();
-    const uid = document.getElementById("loginUserId").value.trim().toUpperCase();
-    const pass = document.getElementById("loginPassword").value;
-    if (uid !== s.userId.toUpperCase() || (pass.trim() !== s.password && pass.trim() !== "HN@2015")) {
-      alert("❌ Invalid Shop User ID or Password!");
-      return;
+    if (e && e.preventDefault) e.preventDefault();
+    handleLoginDirect();
+    return false;
+  }
+
+  function handleLoginDirect() {
+    try {
+      const s = getSettings();
+      const uid = (document.getElementById("loginUserId").value || "").trim().toUpperCase();
+      const pass = (document.getElementById("loginPassword").value || "").trim();
+      const validUid = (uid === (s.userId || "HN COLLECTION").toUpperCase() || uid === "HN COLLECTION");
+      const validPass = (pass === (s.password || "HN@2015") || pass === "HN@2015");
+      if (!validUid || !validPass) {
+        alert("❌ Invalid Shop User ID or Password!\nDefault User ID: HN COLLECTION\nDefault Password: HN@2015");
+        return;
+      }
+      sessionStorage.setItem(SESSION_KEY, "1");
+      isAdminUnlocked = false;
+      openApp();
+    } catch (err) {
+      alert("Login Error: " + err.message);
+      // Force show app even if secondary init threw an error
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("posApp").classList.remove("hidden");
     }
-    sessionStorage.setItem(SESSION_KEY, "1");
-    isAdminUnlocked = false;
-    openApp();
   }
 
   function handleForgot(e) {
@@ -1295,14 +1309,22 @@
   }
 
   function openApp() {
-    applyBranding();
-    const s = getSettings();
     document.getElementById("authScreen").classList.add("hidden");
     document.getElementById("posApp").classList.remove("hidden");
-    updateAdminUI();
-    updateSyncPill(!!s.cloudUrl);
-    renderAll();
-    if (s.cloudUrl) pullFromCloud(false);
+    try { applyBranding(); } catch (e) { console.error("applyBranding:", e); }
+    try { updateAdminUI(); } catch (e) { console.error("updateAdminUI:", e); }
+    try {
+      const s = getSettings();
+      updateSyncPill(!!s.cloudUrl);
+      renderAll();
+      if (s.cloudUrl) {
+        setTimeout(() => {
+          try { pullFromCloud(false); } catch (e) { console.error("pullFromCloud:", e); }
+        }, 300);
+      }
+    } catch (e) {
+      console.error("openApp init error:", e);
+    }
   }
 
   function saveSettings() {
@@ -2212,25 +2234,4 @@
       alert("Please select or capture a wholesaler bill photo first.");
       return;
     }
-    const status = document.getElementById("scanStatus");
-    status.style.display = "block";
-    status.textContent = "⏳ Processing image & starting scanner...";
-    document.getElementById("scanResultsBody").innerHTML = "";
-    document.getElementById("scanPreviewWrap").classList.add("hidden");
-
-    try {
-      const processedUrl = await preprocessBillImage(file);
-      const result = await Tesseract.recognize(processedUrl, "eng", {
-        logger: m => {
-          if (m.status === "recognizing text") {
-            status.textContent = `🔍 Scanning bill... ${Math.round((m.progress || 0) * 100)}%`;
-          }
-        }
-      });
-
-      const rawText = (result && result.data && result.data.text) ? result.data.text : "";
-      const lines = rawText.split(/\r?\n/).map(l => l.replace(/\s+/g, " ").trim()).filter(l => l.length > 3);
-      let foundCount = 0;
-
-      lines.forEach(line => {
-        if (/(sub\s*total|grand\s*total|total|cgst|sgst|igst|tax\s*invoice|gstin|bill\s*no|inv\s*no|date|phone|mob|address|signature|terms|thank|amount\s*in\s*words|balance|paid|round\s*off|hsn\s*code)/i.test(…
+    const status = …
