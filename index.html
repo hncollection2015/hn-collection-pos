@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HN COLLECTION — RETAIL MANAGEMENT SYSTEM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <style>
+    :root {
+      --navy-dark: #090016;
+      --navy: #0F172A;
+      --royal: #1E3A8A;
+      --royal-bright: #2563EB;
+      --gold: #FACC15;
+      --gold-dark: #D97706;
+      --bg: #EEF2FF;
+      --card: #FFFFFF;
+      --border: #CBD5E1;
+      --text: #0F172A;
+      --muted: #64748B;
+      --green: #15803D;
+      --red: #B91C1C;
+    }
+    * { box-sizing: border-box; font-family: 'Outfit', system-ui, sans-serif; }
+    body { margin: 0; background: linear-gradient(180deg, #E0E7FF 0%, #F1F5F9 100%); min-height: 100vh; color: var(--text); }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* HC Monogram Logo Badge */
+    .hc-monogram {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: radial-gradient(circle, #1E3A8A 0%, #090016 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: 'Cinzel', serif; font-weight: 800; font-size: 16px;
+      color: var(--gold); letter-spacing: 0.5px; flex-shrink: 0;
+    }
+    .hc-monogram-lg {
+      width: 58px; height: 58px; margin: 0 auto 10px; border-radius: 50%;
+      background: radial-gradient(circle, #1E3A8A 0%, #090016 100%);
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cinzel', serif; font-weight: 800; font-size: 21px;
+      color: var(--gold); letter-spacing: 1px;
+    }
+
+    /* Login Screen */
+    .auth-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 45%, var(--royal) 100%);
+      padding: 16px;
+    }
+    .auth-card {
+      background: #fff; width: 100%; max-width: 410px; border-radius: 16px;
+      padding: 28px; box-shadow: 0 24px 48px rgba(0,0,0,0.45); border-top: 5px solid var(--gold);
+    }
+    .auth-card h1 { margin: 0; font-size: 23px; font-weight: 800; color: var(--navy); text-align: center; }
+    .auth-card p { margin: 4px 0 18px; font-size: 12px; color: var(--muted); text-align: center; }
+
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    .input-wrap { position: relative; display: flex; align-items: center; }
+    input, select {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 13px; outline: none; background: #fff; color: var(--text);
+    }
+    input:focus, select:focus { border-color: var(--royal-bright); box-shadow: 0 0 0 3px rgba(37,99,235,0.14); }
+    .eye-btn {
+      position: absolute; right: 10px; background: none; border: none; cursor: pointer;
+      font-size: 15px; color: var(--muted); padding: 4px;
+    }
+
+    /* Main Container & Colorful Executive Banner */
+    .wrap { max-width: 1340px; margin: 14px auto; padding: 0 14px; }
+    .top-banner {
+      background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 48%, var(--royal) 100%);
+      border-radius: 14px; padding: 16px 22px; color: #fff;
+      border-bottom: 3px solid var(--gold);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      box-shadow: 0 8px 20px rgba(15,23,42,0.22);
+    }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .top-banner h2 { margin: 0; font-size: 20px; font-weight: 800; color: var(--gold); letter-spacing: 0.4px; }
+    .top-banner small { display: block; font-size: 12px; color: #E2E8F0; margin-top: 4px; }
+    .status-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill-warn {
+      background: rgba(250,204,21,0.16); border: 1px solid var(--gold); color: var(--gold);
+      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .pill-online {
+      background: rgba(16,185,129,0.18); border: 1px solid #34D399; color: #6EE7B7;
+      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .pill-admin {
+      background: rgba(255,255,255,0.12); border: 1px solid #93C5FD; color: #DBEAFE;
+      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Today's Counter Summary Strip */
+    .today-strip {
+      background: #ffffff; border: 1px solid #C7D2FE; border-radius: 10px;
+      padding: 8px 14px; margin-top: 10px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: 0 2px 8px rgba(30,58,138,0.06);
+    }
+    .today-title { font-size: 11.5px; font-weight: 800; color: var(--navy); letter-spacing: 0.5px; }
+    .today-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .t-chip { padding: 4px 11px; border-radius: 7px; font-size: 12px; font-weight: 700; border: 1px solid transparent; }
+    .t-inv  { background: #EFF6FF; border-color: #93C5FD; color: #1E3A8A; }
+    .t-sale { background: #FEFCE8; border-color: #FDE047; color: #854D0E; }
+    .t-cash { background: #F0FDF4; border-color: #86EFAC; color: #166534; }
+    .t-upi  { background: #EEF2FF; border-color: #A5B4FC; color: #3730A3; }
+
+    /* 7-Button Colorful Navigation Row */
+    .nav-row {
+      display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin: 12px 0 16px;
+    }
+    @media (max-width: 980px) { .nav-row { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .nav-row { grid-template-columns: repeat(2, 1fr); } }
+    .nav-btn {
+      background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%); color: #F8FAFC;
+      border: 1px solid #334155; border-radius: 9px; padding: 10px 8px; font-size: 12px;
+      font-weight: 600; cursor: pointer; text-align: center; transition: 0.15s;
+      box-shadow: 0 2px 5px rgba(15,23,42,0.12);
+    }
+    .nav-btn:hover { background: var(--royal); border-color: var(--gold); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--royal) 0%, #1D4ED8 100%);
+      color: var(--gold); border: 2px solid var(--gold); font-weight: 700;
+    }
+
+    /* 4 Colored Gradient Stat Cards */
+    .stat-grid-4 {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0 18px;
+    }
+    @media (max-width: 860px) { .stat-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .stat-grid-4 { grid-template-columns: 1fr; } }
+    .g-card {
+      border-radius: 12px; padding: 16px 18px; color: #fff;
+      box-shadow: 0 6px 16px rgba(15,23,42,0.14);
+    }
+    .g-card span { font-size: 11px; font-weight: 700; text-transform: uppercase; opacity: 0.9; letter-spacing: 0.4px; }
+    .g-card strong { display: block; font-size: 24px; font-weight: 800; margin-top: 6px; }
+    .g-purple { background: linear-gradient(135deg, #4338CA 0%, #6366F1 100%); }
+    .g-teal   { background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%); }
+    .g-blue   { background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%); }
+    .g-amber  { background: linear-gradient(135deg, #B45309 0%, #F59E0B 100%); }
+    .g-slate  { background: linear-gradient(135deg, #1E293B 0%, #475569 100%); }
+    .g-forest { background: linear-gradient(135deg, #065F46 0%, #10B981 100%); }
+
+    /* Content Cards & Colorful Tables */
+    .card {
+      background: var(--card); border: 1px solid #C7D2FE; border-radius: 12px;
+      padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(30,58,138,0.06);
+      border-top: 3px solid var(--royal);
+    }
+    .card h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: var(--royal); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .btn {
+      padding: 9px 14px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: 0.15s;
+    }
+    .btn-dark { background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%); color: #fff; }
+    .btn-dark:hover { opacity: 0.92; }
+    .btn-gold { background: var(--gold); color: var(--navy); font-weight: 700; }
+    .btn-teal { background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%); color: #fff; font-weight: 700; }
+    .btn-green { background: linear-gradient(135deg, #15803D 0%, #16A34A 100%); color: #fff; }
+    .btn-red { background: #FEE2E2; color: #B91C1C; }
+    .btn-red:hover { background: #FCA5A5; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--navy); }
+    .link-btn { background: none; border: none; color: var(--royal-bright); font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline; }
+
+    details.bulk-box {
+      background: linear-gradient(90deg, #EFF6FF 0%, #DBEAFE 100%);
+      border: 1px solid #93C5FD; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;
+    }
+    details.bulk-box summary { font-size: 13px; font-weight: 700; cursor: pointer; color: var(--royal); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      background: linear-gradient(90deg, var(--navy) 0%, var(--royal) 100%);
+      color: var(--gold); text-align: left; padding: 10px 10px; font-weight: 700; white-space: nowrap;
+    }
+    td { padding: 9px 10px; border-bottom: 1px solid #E2E8F0; }
+    tbody tr:nth-child(even) { background: #F8FAFC; }
+    tbody tr:hover { background: #EFF6FF; }
+    .row-grand { background: #DCFCE7 !important; font-weight: 800; color: #14532D; }
+    .table-scroll { overflow-x: auto; }
+    .hidden { display: none !important; }
+
+    /* Colorful Cell Badges */
+    .cell-avail { background: #DCFCE7; color: #15803D; font-weight: 800; border-radius: 5px; padding: 3px 8px; display: inline-block; }
+    .cell-low   { background: #FEE2E2; color: #B91C1C; font-weight: 800; border-radius: 5px; padding: 3px 8px; display: inline-block; }
+    .cell-buy   { color: #475569; font-weight: 600; }
+    .cell-sell  { color: #1D4ED8; font-weight: 700; }
+    .cell-prof  { background: #ECFDF5; color: #047857; font-weight: 800; border-radius: 5px; padding: 3px 8px; display: inline-block; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(9, 0, 22, 0.78);
+      display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 14px;
+    }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 360px; border-radius: 14px;
+      padding: 22px; border-top: 5px solid var(--gold); text-align: center;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.45);
+    }
+    .inv-preview-card {
+      background: #fff; width: 100%; max-width: 480px; border-radius: 14px;
+      padding: 20px; border: 3px solid var(--royal); box-shadow: 0 24px 50px rgba(0,0,0,0.5);
+      max-height: 92vh; overflow-y: auto;
+    }
+    .inv-memo-head {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
+      color: #fff; padding: 14px; border-radius: 10px; border-bottom: 3px solid var(--gold);
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== LOGIN SCREEN ==================== -->
+<div id="authScreen" class="auth-wrap">
+  <div class="auth-card">
+    <div class="hc-monogram-lg">HC</div>
+    <h1 id="loginTitle">HN COLLECTION</h1>
+    <p id="loginSub">Main Road, Sohanpur Bazar • Retail Management System</p>
+    <div id="loginSyncStatus" style="text-align:center; font-size:11px; color:#64748B; margin:-10px 0 12px;">● Checking Cloud Sync...</div>
+
+    <form id="loginForm" onsubmit="event.preventDefault(); handleLoginDirect(); return false;">
+      <div class="form-group">
+        <label>Shop User ID</label>
+        <input type="text" id="loginUserId" value="HN COLLECTION" required />
+      </div>
+      <div class="form-group">
+        <label>Access Password</label>
+        <div class="input-wrap">
+          <input type="password" id="loginPassword" placeholder="Enter password" onkeydown="if(event.key==='Enter'){event.preventDefault();handleLoginDirect();}" required />
+          <button type="button" class="eye-btn" onclick="togglePass('loginPassword')" title="Show/Hide Password">👁️</button>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <button type="button" class="link-btn" style="color:#64748B;" onclick="resetLoginCache()">↻ Reset Cache</button>
+        <button type="button" class="link-btn" onclick="toggleForgot(true)">Forgot / Reset Password?</button>
+      </div>
+      <button type="button" class="btn btn-dark" style="width:100%;" onclick="handleLoginDirect()">🔐 Login to Store POS →</button>
+    </form>
+
+    <form id="forgotForm" class="hidden" onsubmit="handleForgot(event)">
+      <div style="background:#FEF3C7; color:#92400E; padding:9px; border-radius:7px; font-size:12px; margin-bottom:10px;">
+        Enter <b>Admin Security PIN</b> (Default: <code class="mono">2015</code>) to set a new password.
+      </div>
+      <div class="form-group">
+        <label>Admin Security PIN</label>
+        <input type="text" id="fpPin" placeholder="Enter PIN" required />
+      </div>
+      <div class="form-group">
+        <label>New Password</label>
+        <div class="input-wrap">
+          <input type="password" id="fpNewPass" placeholder="New password" required />
+          <button type="button" class="eye-btn" onclick="togglePass('fpNewPass')">👁️</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-dark" style="width:100%;">Update Password</button>
+      <div style="text-align:center; margin-top:10px;">
+        <button type="button" class="link-btn" onclick="toggleForgot(false)">← Back to Login</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== ADMIN PIN UNLOCK MODAL ==================== -->
+<div id="pinModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div style="font-size:28px; margin-bottom:6px;">🔐</div>
+    <h3 style="margin:0 0 6px; color:var(--navy);">Admin Security PIN</h3>
+    <p style="margin:0 0 12px; font-size:12px; color:var(--muted);">
+      Enter Admin PIN to unlock Inventory, Profit, Cloud Sync &amp; Shop Settings.
+    </p>
+    <form onsubmit="verifyAdminPin(event)">
+      <div class="form-group">
+        <div class="input-wrap">
+          <input type="password" id="adminPinInput" class="mono" placeholder="PIN" style="text-align:center; font-size:18px; letter-spacing:4px;" required />
+          <button type="button" class="eye-btn" onclick="togglePass('adminPinInput')">👁️</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-outline" style="flex:1;" onclick="closePinModal()">Cancel</button>
+        <button type="submit" class="btn btn-dark" style="flex:1;">Unlock</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== ON-SCREEN INVOICE PHOTO PREVIEW MODAL ==================== -->
+<div id="invoicePreviewModal" class="modal-backdrop hidden">
+  <div class="inv-preview-card">
+    <div id="invoicePreviewContent" style="background:#fff; padding:4px;"></div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+      <button class="btn btn-teal" style="flex:1;" onclick="downloadBillPNG(previewInvoiceObj)">📥 PNG</button>
+      <button class="btn btn-dark" style="flex:1;" onclick="printBill(previewInvoiceObj)">🖨️ Print</button>
+      <button class="btn btn-green" style="flex:1;" onclick="openWhatsAppForBill(previewInvoiceObj)">📲 WA</button>
+      <button class="btn btn-outline" style="flex:1;" onclick="closeInvoicePreview()">✖ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP ==================== -->
+<div id="posApp" class="wrap hidden">
+  <!-- TOP COLORFUL EXECUTIVE BANNER -->
+  <div class="top-banner">
+    <div class="brand-left">
+      <div class="hc-monogram">HC</div>
+      <div>
+        <h2 id="hdrShopName">HN COLLECTION — RETAIL MANAGEMENT SYSTEM</h2>
+        <small id="hdrShopMeta">📍 Main Road, Sohanpur Bazar • Proprietor: Irfan Ahmad • 📅 <span id="hdrDate"></span></small>
+      </div>
+    </div>
+    <div class="status-pills">
+      <span id="lowStockPill" class="pill-warn">⚠️ 0 Low Stock</span>
+      <span id="sysStatusPill" class="pill-online">● SYSTEM ONLINE</span>
+      <span id="adminModePill" class="pill-admin" onclick="toggleAdminLock()">🛡️ STAFF MODE (Unlock Admin)</span>
+    </div>
+  </div>
+
+  <!-- TODAY'S COUNTER SUMMARY STRIP -->
+  <div class="today-strip">
+    <span class="today-title">TODAY'S COUNTER SUMMARY</span>
+    <div class="today-badges">
+      <span class="t-chip t-inv">🧾 Today's Invoices: <span id="todayInvCount" class="mono">0</span></span>
+      <span class="t-chip t-sale">💰 Today's Total Sales: ₹<span id="todaySalesTotal" class="mono">0.00</span></span>
+      <span class="t-chip t-cash">💵 Cash: ₹<span id="todayCashTotal" class="mono">0.00</span></span>
+      <span class="t-chip t-upi">📱 UPI / Online: ₹<span id="todayOnlineTotal" class="mono">0.00</span></span>
+    </div>
+  </div>
+
+  <!-- 7-BUTTON NAVIGATION ROW -->
+  <div class="nav-row">
+    <button id="nav-sell" class="nav-btn active" onclick="requestTab('sell', this)">🧾 Sell Invoice</button>
+    <button id="nav-inventory" class="nav-btn" onclick="requestTab('inventory', this)">🔒 Inventory &amp; Products</button>
+    <button id="nav-sales" class="nav-btn" onclick="requestTab('sales', this)">🔒 Sales Register &amp; Profit</button>
+    <button id="nav-recycle" class="nav-btn" onclick="requestTab('recycle', this)">🔒 Deleted Bills</button>
+    <button id="nav-reset" class="nav-btn" onclick="requestTab('reset', this)">🔒 System Reset</button>
+    <button class="nav-btn" onclick="pullFromCloud(true)">🔄 Refresh</button>
+    <button class="nav-btn" onclick="lockToStaff()">🔒 Lock</button>
+    <button class="nav-btn" onclick="logoutShop()">🛑 Close App</button>
+  </div>
+
+  <!-- ==================== TAB 1: SELL INVOICE ==================== -->
+  <div id="tab-sell" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0;">🧾 Create Paid Customer Invoice</h3>
+          <span id="nextInvBadge" class="mono" style="background:#EFF6FF; border:1px solid #93C5FD; color:var(--royal); padding:3px 9px; border-radius:6px; font-size:12px; font-weight:700;">Next: HNC-1</span>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Customer Name</label>
+            <input type="text" id="custName" list="custNameList" placeholder="Walk-in Customer" oninput="autoFillByName()" />
+            <datalist id="custNameList"></datalist>
+          </div>
+          <div class="form-group">
+            <label>Customer WhatsApp Number (10-digit)</label>
+            <input type="tel" id="custPhone" list="custPhoneList" placeholder="e.g. 9835012345" oninput="autoFillByPhone()" />
+            <datalist id="custPhoneList"></datalist>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Customer Address</label>
+          <input type="text" id="custAddress" placeholder="e.g. Sohanpur Bazar, Deoria" />
+        </div>
+        <div class="form-group">
+          <label>Select Product</label>
+          <select id="sellProductSelect" onchange="onSelectSellProduct()"></select>
+        </div>
+        <div id="sellInfoBar" style="background:linear-gradient(90deg,#EFF6FF,#DBEAFE); border:1px solid #93C5FD; color:#1E3A8A; padding:10px 12px; border-radius:8px; font-size:13px; font-weight:700; margin-bottom:10px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px;">
+          <span id="sellStockInfo">Available Stock: 0</span>
+          <span id="sellGuarInfo" style="color:#0F172A;">Guarantee: -</span>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" id="sellQty" value="1" min="1" />
+          </div>
+          <div class="form-group">
+            <label>Selling Rate (₹)</label>
+            <input type="number" id="sellRate" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Discount (₹)</label>
+            <input type="number" id="sellDiscount" value="0" min="0" step="0.01" />
+          </div>
+        </div>
+        <button class="btn btn-dark" style="width:100%;" onclick="addToCart()">+ Add Item to Invoice</button>
+      </div>
+
+      <div class="card">
+        <h3>📋 Live Invoice Summary</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Sl.</th><th>Item</th><th>Qty</th><th>Rate</th><th>Guarantee</th><th>Amount</th><th></th></tr>
+            </thead>
+            <tbody id="cartBody"></tbody>
+          </table>
+        </div>
+        <div style="text-align:right; margin-top:10px;">
+          <div style="font-size:12px; color:var(--muted);">
+            Subtotal: ₹<span id="cartSubTotal" class="mono">0.00</span> &nbsp;|&nbsp; Discount: -₹<span id="cartDiscTotal" class="mono">0.00</span>
+          </div>
+          <h3 style="margin:3px 0 10px; color:var(--navy);">Total Bill: ₹<span id="cartTotal" class="mono">0.00</span></h3>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Customer Paid Total (₹)</label>
+            <input type="number" id="paidAmount" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Payment Mode</label>
+            <select id="payMode">
+              <option value="Cash">💵 Cash</option>
+              <option value="Online (UPI / Bank)">📱 Online (UPI / Bank)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- PRINT, GUARANTEE LANGUAGE SELECTOR & WHATSAPP OPTIONS -->
+        <div class="grid-3" style="background:#EFF6FF; padding:9px 11px; border:1px solid #BFDBFE; border-radius:8px; margin-bottom:10px; align-items:center;">
+          <div>
+            <label style="font-size:11px; font-weight:700; display:block; margin-bottom:3px; color:var(--royal);">🖨️ Auto-Print on Save</label>
+            <select id="autoPrintMode" onchange="savePrintPref()" style="padding:6px 8px; font-size:12px; font-weight:600;">
+              <option value="OFF">👁️ Screen View Only</option>
+              <option value="A4">🖨️ Print 1/2 A4</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; font-weight:700; display:block; margin-bottom:3px; color:var(--royal);">🛡️ Guarantee Note Language</label>
+            <select id="guarLangMode" onchange="saveGuarLangPref()" style="padding:6px 8px; font-size:12px; font-weight:700; color:#1E3A8A;">
+              <option value="BOTH">🌐 Both (English + हिंदी)</option>
+              <option value="EN">🇬🇧 English Only</option>
+              <option value="HI">🇮🇳 हिंदी Only</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--green); cursor:pointer; padding-top:15px;">
+              <input type="checkbox" id="autoWaCheck" onchange="saveWaPref()" checked style="width:auto;" />
+              📲 Auto WhatsApp
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <button class="btn btn-outline" style="flex:1;" onclick="clearCart()">🗑️ Clear Cart</button>
+          <button class="btn btn-green" style="flex:2;" onclick="generateInvoice()">✅ Generate Paid Invoice</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; padding-top:10px; border-top:1px dashed var(--border);">
+          <button class="btn btn-gold" onclick="showInvoicePreview(lastInvoiceRecord)">👁️ View Bill</button>
+          <button class="btn btn-teal" onclick="downloadBillPNG(lastInvoiceRecord)">📥 Download PNG</button>
+          <button class="btn btn-dark" onclick="printBill(lastInvoiceRecord)">🖨️ Print 1/2 A4</button>
+          <button class="btn btn-green" onclick="shareLastWhatsApp()">📲 WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: INVENTORY & PRODUCTS ==================== -->
+  <div id="tab-inventory" class="tab-panel hidden">
+    <details class="bulk-box">
+      <summary>📤 Bulk Upload Items from Excel (CSV)</summary>
+      <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <input type="file" id="bulkCsvFile" accept=".csv" style="max-width:300px;" />
+        <button class="btn btn-dark" onclick="importBulkCSV()">⬆️ Import CSV</button>
+        <small style="color:var(--muted);">Columns: Product Name, Qty, Purchase Rate, Sell Rate, Guarantee</small>
+      </div>
+    </details>
+
+    <details class="bulk-box" open style="background:linear-gradient(90deg,#FEFCE8 0%,#FEF3C7 100%); border-color:#F59E0B;">
+      <summary style="color:#92400E;">📸 Wholesaler Bill Scanner</summary>
+      <div style="margin-top:10px;">
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <input type="file" id="billScanFile" accept="image/*" capture="environment" style="max-width:300px; background:#fff;" />
+          <button type="button" class="btn btn-dark" onclick="scanWholesalerBill()">📸 Scan Bill Photo</button>
+          <button type="button" class="btn btn-outline" onclick="clearScannedRows()">🗑️ Clear Scan</button>
+        </div>
+        <div id="scanStatus" style="margin-top:8px; font-size:12.5px; font-weight:700; color:#1E3A8A; display:none;"></div>
+        <div id="scanPreviewWrap" class="hidden" style="margin-top:10px;">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product Name</th>
+                  <th style="width:90px;">Qty</th>
+                  <th style="width:120px;">Buy Rate (₹)</th>
+                  <th style="width:120px;">Sell Rate (₹)</th>
+                  <th>Guarantee</th>
+                  <th style="width:50px;"></th>
+                </tr>
+              </thead>
+              <tbody id="scanResultsBody"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn btn-outline" onclick="addBlankScanRow()">+ Add Row</button>
+            <button type="button" class="btn btn-green" onclick="saveScannedItemsToInventory()">✅ Add All Scanned Items to Inventory</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div class="stat-grid-4">
+      <div class="g-card g-purple"><span>📦 TOTAL ITEMS (SKUS)</span><strong id="statSkus" class="mono">0</strong></div>
+      <div class="g-card g-teal"><span>📊 TOTAL AVAILABLE UNITS</span><strong id="statUnits" class="mono">0</strong></div>
+      <div class="g-card g-blue"><span>💰 TOTAL STOCK COST VALUE</span><strong id="statCostVal" class="mono">₹0.00</strong></div>
+      <div class="g-card g-amber"><span>🏷️ POTENTIAL SALE VALUE</span><strong id="statSaleVal" class="mono">₹0.00</strong></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>➕ Add New Stock Product</h3>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Product Name *</label>
+            <input type="text" id="prodName" list="existingProdList" placeholder="e.g. AVRO SUPER" />
+            <datalist id="existingProdList"></datalist>
+          </div>
+          <div class="form-group">
+            <label>Quantity to Add *</label>
+            <input type="number" id="prodQty" placeholder="e.g. 10" />
+          </div>
+          <div class="form-group">
+            <label>Purchase Rate (₹) *</label>
+            <input type="number" id="prodBuy" step="0.01" placeholder="0.00" />
+          </div>
+          <div class="form-group">
+            <label>Selling Rate (₹) *</label>
+            <input type="number" id="prodSell" step="0.01" placeholder="0.00" />
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label>Select Guarantee Option (Dropdown + Custom)</label>
+            <div class="grid-2">
+              <select id="prodGuarPreset" onchange="applyGuarPreset('prodGuarPreset', 'prodGuar')">
+                <option value="1 year guarantee (chair replacement charge 100 rs per chair)">1 year guarantee (chair replacement charge 100 rs per chair)</option>
+                <option value="3 year guarantee (chair replacement charge 150 rs per chair)">3 year guarantee (chair replacement charge 150 rs per chair)</option>
+                <option value="No Guarantee">No Guarantee</option>
+                <option value="CUSTOM">✍️ Custom Guarantee</option>
+              </select>
+              <input type="text" id="prodGuar" value="1 year guarantee (chair replacement charge 100 rs per chair)" placeholder="Enter guarantee text" />
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-dark" style="width:100%;" onclick="saveProduct()">💾 Save Product</button>
+      </div>
+
+      <div class="card">
+        <h3>✏️ Edit or Remove Item</h3>
+        <div class="form-group">
+          <label>Select Product</label>
+          <select id="editProdSelect" onchange="loadEditProduct()"></select>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label>Available Stock</label><input type="number" id="editProdQty" /></div>
+          <div class="form-group">
+            <label>Quick Select Guarantee</label>
+            <select id="editGuarPreset" onchange="applyGuarPreset('editGuarPreset', 'editProdGuar')">
+              <option value="CUSTOM">-- Keep / Custom --</option>
+              <option value="1 year guarantee (chair replacement charge 100 rs per chair)">1 year guarantee (₹100/chair)</option>
+              <option value="3 year guarantee (chair replacement charge 150 rs per chair)">3 year guarantee (₹150/chair)</option>
+              <option value="No Guarantee">No Guarantee</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column: span 2;"><label>Guarantee Text</label><input type="text" id="editProdGuar" /></div>
+          <div class="form-group"><label>Purchase Rate (₹)</label><input type="number" id="editProdBuy" step="0.01" /></div>
+          <div class="form-group"><label>Sell Rate (₹)</label><input type="number" id="editProdSell" step="0.01" /></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-dark" style="flex:2;" onclick="updateEditedProduct()">💾 Update Item</button>
+          <button class="btn btn-red" style="flex:1;" onclick="deleteEditedProduct()">🗑️ Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📋 Current Inventory Ledger</h3>
+      <div class="form-group">
+        <input type="text" id="invSearch" placeholder="🔍 Search product name..." oninput="renderAll()" />
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Sl. No.</th><th>Product Name</th><th>Purchased</th><th>Sold (-)</th><th>Available</th><th>Purchase Rate</th><th>Sell Rate</th><th>Guarantee</th><th>Unit Profit</th></tr>
+          </thead>
+          <tbody id="invBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: SALES REGISTER & PROFIT (ASCENDING ORDER) ==================== -->
+  <div id="tab-sales" class="tab-panel hidden">
+    <div class="stat-grid-4">
+      <div class="g-card g-slate"><span>💰 TOTAL CUSTOMER PAID</span><strong id="statRevenue" class="mono">₹0.00</strong></div>
+      <div class="g-card g-amber"><span>💵 CASH COLLECTION</span><strong id="statCash" class="mono">₹0.00</strong></div>
+      <div class="g-card g-blue"><span>📱 ONLINE COLLECTION</span><strong id="statOnline" class="mono">₹0.00</strong></div>
+      <div class="g-card g-forest"><span>📈 NET PROFIT EARNED</span><strong id="statProfit" class="mono">₹0.00</strong></div>
+    </div>
+
+    <div class="card">
+      <h3>💳 Cash vs Online Payment Summary</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Payment Mode</th>
+              <th>Total Invoices</th>
+              <th>Total Amount Received (₹)</th>
+              <th>Net Profit (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>💵 Cash</td>
+              <td id="sumCashInv">0</td>
+              <td id="sumCashAmt" class="mono">₹0.00</td>
+              <td id="sumCashProf" class="mono">₹0.00</td>
+            </tr>
+            <tr>
+              <td>📱 Online (UPI / Bank)</td>
+              <td id="sumOnlineInv">0</td>
+              <td id="sumOnlineAmt" class="mono">₹0.00</td>
+              <td id="sumOnlineProf" class="mono">₹0.00</td>
+            </tr>
+            <tr class="row-grand">
+              <td>✅ GRAND TOTAL (ALL PAID)</td>
+              <td id="sumGrandInv">0</td>
+              <td id="sumGrandAmt" class="mono">₹0.00</td>
+              <td id="sumGrandProf" class="mono">₹0.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <h3 style="margin:0;">📊 Complete Sales Register &amp; Profit Ledger (Ascending Order)</h3>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="salesSearch" placeholder="🔍 Search HNC / Customer / Address / Item..." oninput="renderAll()" style="width:250px;" />
+          <button class="btn btn-outline" onclick="exportCSV()">📥 Export CSV</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Sl. No.</th>
+              <th>Invoice No</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Address</th>
+              <th>Mobile</th>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Buy Rate</th>
+              <th>Sell Rate</th>
+              <th>Paid</th>
+              <th>Profit</th>
+              <th>Mode</th>
+              <th>View / Print / WA / Delete</th>
+            </tr>
+          </thead>
+          <tbody id="salesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB: DELETED BILLS HISTORY (RECYCLE BIN) ==================== -->
+  <div id="tab-recycle" class="tab-panel hidden">
+    <!-- ==================== DELETED BILLS HISTORY (RECYCLE BIN) ==================== -->
+    <div class="card" style="border-top: 3px solid #B91C1C; margin-top: 16px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <h3 style="margin:0; color:#B91C1C;">🗑️ Deleted Bills History (Recycle Bin)</h3>
+        <small style="color:var(--muted);">Restore or Permanently Delete bills here (Protected by Admin PIN)</small>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr style="background: linear-gradient(90deg, #7F1D1D 0%, #B91C1C 100%);">
+              <th>Sl.</th>
+              <th>Invoice No</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Amount (₹)</th>
+              <th>Deleted On</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="deletedHistoryBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: SYSTEM RESET, SHOP DETAILS & CLOUD SYNC ==================== -->
+  <div id="tab-reset" class="tab-panel hidden">
+    <div class="grid-2">
+      <div class="card">
+        <h3>🏪 Shop Details, Admin PIN &amp; Password</h3>
+        <div class="grid-2">
+          <div class="form-group"><label>Shop Name</label><input type="text" id="setShopName" /></div>
+          <div class="form-group"><label>Shop Address</label><input type="text" id="setAddress" /></div>
+          <div class="form-group"><label>Proprietor Name</label><input type="text" id="setOwner" /></div>
+          <div class="form-group"><label>Mobile Number(s)</label><input type="text" id="setPhone" /></div>
+          <div class="form-group"><label>Login User ID</label><input type="text" id="setUserId" /></div>
+          <div class="form-group">
+            <label>Admin Security PIN</label>
+            <div class="input-wrap">
+              <input type="password" id="setPin" />
+              <button type="button" class="eye-btn" onclick="togglePass('setPin')">👁️</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>New Login Password (Optional)</label>
+            <div class="input-wrap">
+              <input type="password" id="setNewPass" placeholder="Leave blank to keep same" />
+              <button type="button" class="eye-btn" onclick="togglePass('setNewPass')">👁️</button>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-dark" onclick="saveSettings()">💾 Save Shop Settings</button>
+      </div>
+
+      <div class="card">
+        <h3>☁️ Google Sheet Cloud Sync &amp; System Reset</h3>
+        <div class="form-group">
+          <label>Google Apps Script Web App URL</label>
+          <input type="url" id="cloudUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
+          <button class="btn btn-dark" onclick="saveCloudUrl()">🔗 Save &amp; Sync</button>
+          <button class="btn btn-green" onclick="pushToCloud(true)">⬆️ Push to Cloud</button>
+          <button class="btn btn-outline" onclick="pullFromCloud(true)">⬇️ Pull from Cloud</button>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+        <h3 style="color:#B91C1C;">⚠️ Annual System Reset (PIN Protected)</h3>
+        <p style="font-size:12px; color:var(--muted);">Downloads CSV backup before clearing all shop records.</p>
+        <button class="btn btn-red" onclick="resetSystemData()">🗑️ Reset All Shop Data</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DATA_KEY = "hn_pos_data_v1";
+  const DEFAULT_CLOUD_URL = "https://script.google.com/macros/s/AKfycbzIzDm-PEvQYqJEXshGMFJm5tT3D-7SWBDU4SIxSQP79w1spX4HwPtlyaYl4zROJpZf/exec";
+  const OLD_URL_KEY = "hn_pos_cloud_url_v1";
+  const SETTINGS_KEY = "hn_shop_settings_v1";
+  const SESSION_KEY = "hn_pos_logged_in_v1";
+
+  let isAdminUnlocked = false;
+  let pendingTab = null;
+  let cart = [];
+  let lastInvoiceRecord = null;
+  let previewInvoiceObj = null;
+
+  function getSettings() {
+    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
+    const legacyUrl = localStorage.getItem(OLD_URL_KEY) || "";
+    if (saved) {
+      if (!saved.cloudUrl && (legacyUrl || DEFAULT_CLOUD_URL)) {
+        saved.cloudUrl = legacyUrl || DEFAULT_CLOUD_URL;
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(saved));
+      }
+      if (!saved.defaultPrint) saved.defaultPrint = "OFF";
+      if (!saved.guarLang) saved.guarLang = "BOTH";
+      if (typeof saved.autoWa === "undefined") saved.autoWa = true;
+      return saved;
+    }
+    const def = {
+      shopName: "HN COLLECTION",
+      address: "Main Road, Sohanpur Bazar",
+      owner: "Irfan Ahmad",
+      phone: "8004642205 / 7571860565",
+      userId: "HN COLLECTION",
+      password: "HN@2015",
+      pin: "2015",
+      cloudUrl: legacyUrl || DEFAULT_CLOUD_URL,
+      defaultPrint: "OFF",
+      guarLang: "BOTH",
+      autoWa: true
+    };
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(def));
+    return def;
+  }
+
+  function saveSettingsObj(obj) {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(obj));
+    if (obj.cloudUrl) localStorage.setItem(OLD_URL_KEY, obj.cloudUrl);
+  }
+
+  function savePrintPref() {
+    const s = getSettings();
+    s.defaultPrint = document.getElementById("autoPrintMode").value;
+    saveSettingsObj(s);
+  }
+
+  function saveGuarLangPref() {
+    const s = getSettings();
+    s.guarLang = document.getElementById("guarLangMode").value;
+    saveSettingsObj(s);
+  }
+
+  function saveWaPref() {
+    const s = getSettings();
+    s.autoWa = document.getElementById("autoWaCheck").checked;
+    saveSettingsObj(s);
+  }
+
+  function applyGuarPreset(selectId, inputId) {
+    const val = document.getElementById(selectId).value;
+    const inp = document.getElementById(inputId);
+    if (val === "CUSTOM") inp.focus();
+    else inp.value = val;
+  }
+
+  const DEFAULT_PRODUCTS = [
+    {
+        "name": "COMFORT BENZ CHAIR",
+        "qty": 16,
+        "total_purchased": 20,
+        "sold": 0,
+        "purchase_rate": 405.0,
+        "sell_rate": 750.0,
+        "guarantee": "3 year guarantee (chair replacement charge 150 rs per chair)"
+    },
+    {
+        "name": "COMFORT 1401",
+        "qty": 4,
+        "total_purchased": 4,
+        "sold": 0,
+        "purchase_rate": 445.0,
+        "sell_rate": 780.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "AVRO ARMLESS",
+        "qty": 24,
+        "total_purchased": 8,
+        "sold": 0,
+        "purchase_rate": 250.0,
+        "sell_rate": 450.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "COMFORT ROZA",
+        "qty": 32,
+        "total_purchased": 32,
+        "sold": 0,
+        "purchase_rate": 360.0,
+        "sell_rate": 650.0,
+        "guarantee": "3 year guarantee (chair replacement charge 150 rs per chair)"
+    },
+    {
+        "name": "COMFORT MAHARAJA",
+        "qty": 39,
+        "total_purchased": 20,
+        "sold": 0,
+        "purchase_rate": 260.0,
+        "sell_rate": 450.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "NK 2123",
+        "qty": 28,
+        "total_purchased": 8,
+        "sold": 0,
+        "purchase_rate": 650.0,
+        "sell_rate": 900.0,
+        "guarantee": "No Guarantee"
+    },
+    {
+        "name": "AVRO DESIRE",
+        "qty": 25,
+        "total_purchased": 9,
+        "sold": 0,
+        "purchase_rate": 375.0,
+        "sell_rate": 720.0,
+        "guarantee": "3 year guarantee (chair replacement charge 150 rs per chair)"
+    },
+    {
+        "name": "NATURE PRE BABY CHAIR",
+        "qty": 12,
+        "total_purchased": 10,
+        "sold": 0,
+        "purchase_rate": 175.0,
+        "sell_rate": 250.0,
+        "guarantee": "No Guarantee"
+    },
+    {
+        "name": "NATURE 1301 STOOL",
+        "qty": 6,
+        "total_purchased": 10,
+        "sold": 0,
+        "purchase_rate": 250.0,
+        "sell_rate": 350.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "AVRO AMAZE TABLE",
+        "qty": 6,
+        "total_purchased": 6,
+        "sold": 0,
+        "purchase_rate": 425.0,
+        "sell_rate": 750.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "AVRO CRETA TABLE",
+        "qty": 10,
+        "total_purchased": 6,
+        "sold": 0,
+        "purchase_rate": 350.0,
+        "sell_rate": 630.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "NK 2197",
+        "qty": 7,
+        "total_purchased": 7,
+        "sold": 0,
+        "purchase_rate": 664.0,
+        "sell_rate": 1000.0,
+        "guarantee": "No Guarantee"
+    },
+    {
+        "name": "KATCH BOOM",
+        "qty": 13,
+        "total_purchased": 20,
+        "sold": 0,
+        "purchase_rate": 360.0,
+        "sell_rate": 700.0,
+        "guarantee": "3 year guarantee (chair replacement charge 150 rs per chair)"
+    },
+    {
+        "name": "AVRO SPINEX",
+        "qty": 14,
+        "total_purchased": 20,
+        "sold": 0,
+        "purchase_rate": 405.0,
+        "sell_rate": 750.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "KATCH GOLD ARMLESS",
+        "qty": 22,
+        "total_purchased": 20,
+        "sold": 0,
+        "purchase_rate": 345.0,
+        "sell_rate": 500.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "COMFORT 9031 CHAIR",
+        "qty": 17,
+        "total_purchased": 20,
+        "sold": 0,
+        "purchase_rate": 405.0,
+        "sell_rate": 750.0,
+        "guarantee": "3 year guarantee (chair replacement charge 150 rs per chair)"
+    },
+    {
+        "name": "COMFORT HEAVY",
+        "qty": 4,
+        "total_purchased": 4,
+        "sold": 0,
+        "purchase_rate": 325.0,
+        "sell_rate": 520.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "AVRO TIP TOP STOOL",
+        "qty": 0,
+        "total_purchased": 10,
+        "sold": 0,
+        "purchase_rate": 230.0,
+        "sell_rate": 350.0,
+        "guarantee": "No Guarantee"
+    },
+    {
+        "name": "AVRO JOY BABY CHAIR",
+        "qty": 1,
+        "total_purchased": 10,
+        "sold": 0,
+        "purchase_rate": 185.0,
+        "sell_rate": 280.0,
+        "guarantee": "No Guarantee"
+    },
+    {
+        "name": "CENTURY 5031",
+        "qty": 15,
+        "total_purchased": 15,
+        "sold": 0,
+        "purchase_rate": 0.0,
+        "sell_rate": 0.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "KATCH ADMIRE",
+        "qty": 16,
+        "total_purchased": 16,
+        "sold": 0,
+        "purchase_rate": 0.0,
+        "sell_rate": 0.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "CENTURY DINNING",
+        "qty": 3,
+        "total_purchased": 3,
+        "sold": 0,
+        "purchase_rate": 0.0,
+        "sell_rate": 0.0,
+        "guarantee": "No Guarantee"
+    },
+    {
+        "name": "AVRO SUPER",
+        "qty": 24,
+        "total_purchased": 24,
+        "sold": 0,
+        "purchase_rate": 0.0,
+        "sell_rate": 0.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "COMFORT 2201",
+        "qty": 24,
+        "total_purchased": 24,
+        "sold": 0,
+        "purchase_rate": 0.0,
+        "sell_rate": 0.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    },
+    {
+        "name": "CENTURY STOOL 1601",
+        "qty": 6,
+        "total_purchased": 6,
+        "sold": 0,
+        "purchase_rate": 0.0,
+        "sell_rate": 0.0,
+        "guarantee": "No Guarantee"
+    },
+    {
+        "name": "AVRO 9024",
+        "qty": 16,
+        "total_purchased": 16,
+        "sold": 0,
+        "purchase_rate": 0.0,
+        "sell_rate": 0.0,
+        "guarantee": "1 year guarantee (chair replacement charge 100 rs per chair)"
+    }
+];
+
+  function getShopData() {
+    const raw = localStorage.getItem(DATA_KEY);
+    const parsed = raw ? JSON.parse(raw) : { products: [], sales: [], deletedSales: [] };
+    if (!Array.isArray(parsed.products) || parsed.products.length === 0) {
+      parsed.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    }
+    if (!Array.isArray(parsed.sales)) parsed.sales = [];
+    if (!Array.isArray(parsed.deletedSales)) parsed.deletedSales = [];
+    return parsed;
+  }
+
+  function setShopData(data, autoPush = true) {
+    localStorage.setItem(DATA_KEY, JSON.stringify(data));
+    renderAll();
+    if (autoPush) pushToCloud(false);
+  }
+
+  // ==================== REPEAT CUSTOMER AUTO-FILL ====================
+  function populateCustomerLists(data) {
+    const names = new Set();
+    const phones = new Set();
+    (data.sales || []).forEach(s => {
+      if (s.customer_name && s.customer_name !== "Walk-in Customer") names.add(s.customer_name);
+      if (s.customer_phone) phones.add(s.customer_phone);
+    });
+    document.getElementById("custNameList").innerHTML = [...names].map(n => `<option value="${n}">`).join("");
+    document.getElementById("custPhoneList").innerHTML = [...phones].map(p => `<option value="${p}">`).join("");
+  }
+
+  function autoFillByPhone() {
+    const ph = document.getElementById("custPhone").value.trim();
+    if (ph.length < 10) return;
+    const sales = getShopData().sales || [];
+    const found = [...sales].reverse().find(s => (s.customer_phone || "").trim() === ph);
+    if (found) {
+      if (!document.getElementById("custName").value.trim()) document.getElementById("custName").value = found.customer_name || "";
+      if (found.customer_address) document.getElementById("custAddress").value = found.customer_address;
+    }
+  }
+
+  function autoFillByName() {
+    const nm = document.getElementById("custName").value.trim().toLowerCase();
+    if (!nm || nm === "walk-in customer") return;
+    const sales = getShopData().sales || [];
+    const found = [...sales].reverse().find(s => (s.customer_name || "").trim().toLowerCase() === nm);
+    if (found) {
+      if (found.customer_phone && !document.getElementById("custPhone").value.trim()) document.getElementById("custPhone").value = found.customer_phone;
+      if (found.customer_address && !document.getElementById("custAddress").value.trim()) document.getElementById("custAddress").value = found.customer_address;
+    }
+  }
+
+  // ==================== SEQUENTIAL HNC-1, HNC-2... INVOICE GENERATOR ====================
+  function extractHncNum(invStr) {
+    const m = String(invStr || "").trim().match(/^HNC-(\d+)$/i);
+    return m ? parseInt(m[1], 10) : null;
+  }
+
+  function getNextHncInvoiceNo(data) {
+    let maxNum = 0;
+    (data.sales || []).forEach(s => {
+      const n = extractHncNum(s.invoice_no);
+      if (n !== null && n > maxNum) maxNum = n;
+    });
+    return "HNC-" + (maxNum + 1);
+  }
+
+  // ==================== AUTH & ADMIN PIN LOCK ====================
+  function togglePass(id) {
+    const el = document.getElementById(id);
+    el.type = el.type === "password" ? "text" : "password";
+  }
+
+  function toggleForgot(show) {
+    document.getElementById("loginForm").classList.toggle("hidden", show);
+    document.getElementById("forgotForm").classList.toggle("hidden", !show);
+  }
+
+  function resetLoginCache() {
+    if (confirm("Clear saved login cache & reload fresh defaults? (Your 26 default products stay safe)")) {
+      localStorage.removeItem(SETTINGS_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
+      location.reload();
+    }
+  }
+
+  function handleLogin(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    handleLoginDirect();
+    return false;
+  }
+
+  async function handleLoginDirect() {
+    try {
+      const lss = document.getElementById("loginSyncStatus");
+      if (lss) { lss.textContent = "↻ Syncing latest password from Cloud..."; lss.style.color = "#1E3A8A"; }
+      try { await pullFromCloud(false, true); } catch (_) {}
+      const s = getSettings();
+      const uid = (document.getElementById("loginUserId").value || "").trim().toUpperCase();
+      const pass = (document.getElementById("loginPassword").value || "").trim();
+      const validUid = (uid === (s.userId || "HN COLLECTION").toUpperCase() || uid === "HN COLLECTION");
+      const validPass = (pass === (s.password || "HN@2015") || pass === "HN@2015");
+      if (!validUid || !validPass) {
+        alert("❌ Invalid Shop User ID or Password!\nDefault User ID: HN COLLECTION\nDefault Password: HN@2015");
+        return;
+      }
+      sessionStorage.setItem(SESSION_KEY, "1");
+      isAdminUnlocked = false;
+      openApp();
+    } catch (err) {
+      alert("Login Error: " + err.message);
+      // Force show app even if secondary init threw an error
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("posApp").classList.remove("hidden");
+    }
+  }
+
+  function handleForgot(e) {
+    e.preventDefault();
+    const s = getSettings();
+    if (document.getElementById("fpPin").value.trim() !== s.pin) {
+      alert("❌ Wrong Admin Security PIN!");
+      return;
+    }
+    s.password = document.getElementById("fpNewPass").value;
+    saveSettingsObj(s);
+    alert("✅ Password updated! Please login now.");
+    toggleForgot(false);
+  }
+
+  function logoutShop() {
+    sessionStorage.removeItem(SESSION_KEY);
+    isAdminUnlocked = false;
+    document.getElementById("posApp").classList.add("hidden");
+    document.getElementById("authScreen").classList.remove("hidden");
+  }
+
+  function lockToStaff() {
+    isAdminUnlocked = false;
+    updateAdminUI();
+  }
+
+  function updateAdminUI() {
+    const pill = document.getElementById("adminModePill");
+    const lockedList = [
+      { id: "nav-inventory", icon: "📦", label: "Inventory & Products" },
+      { id: "nav-sales", icon: "📊", label: "Sales Register & Profit" },
+      { id: "nav-recycle", icon: "🗑️", label: "Deleted Bills" },
+      { id: "nav-reset", icon: "⚙️", label: "System Reset" }
+    ];
+
+    if (isAdminUnlocked) {
+      pill.textContent = "👑 ADMIN UNLOCKED (Click to Lock)";
+      pill.style.borderColor = "#FACC15";
+      pill.style.color = "#FACC15";
+      lockedList.forEach(t => {
+        document.getElementById(t.id).textContent = `${t.icon} ${t.label}`;
+      });
+    } else {
+      pill.textContent = "🛡️ STAFF MODE (Unlock Admin)";
+      pill.style.borderColor = "#93C5FD";
+      pill.style.color = "#DBEAFE";
+      lockedList.forEach(t => {
+        document.getElementById(t.id).textContent = `🔒 ${t.label}`;
+      });
+      activateTab("sell", document.getElementById("nav-sell"));
+    }
+  }
+
+  function requestTab(name, btn) {
+    if (name === "sell" || isAdminUnlocked) {
+      activateTab(name, btn);
+      return;
+    }
+    pendingTab = { name, btn };
+    openPinModal();
+  }
+
+  function activateTab(name, btn) {
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-" + name).classList.remove("hidden");
+    btn.classList.add("active");
+  }
+
+  function openPinModal() {
+    document.getElementById("adminPinInput").value = "";
+    document.getElementById("pinModal").classList.remove("hidden");
+    setTimeout(() => document.getElementById("adminPinInput").focus(), 50);
+  }
+
+  function closePinModal() {
+    document.getElementById("pinModal").classList.add("hidden");
+    pendingTab = null;
+  }
+
+  function verifyAdminPin(e) {
+    e.preventDefault();
+    const s = getSettings();
+    if (document.getElementById("adminPinInput").value.trim() !== s.pin) {
+      alert("❌ Incorrect Admin Security PIN!");
+      document.getElementById("adminPinInput").value = "";
+      return;
+    }
+    isAdminUnlocked = true;
+    const target = pendingTab;
+    closePinModal();
+    updateAdminUI();
+    if (target) activateTab(target.name, target.btn);
+  }
+
+  function toggleAdminLock() {
+    if (isAdminUnlocked) lockToStaff();
+    else { pendingTab = null; openPinModal(); }
+  }
+
+  // ==================== APP INIT & SETTINGS ====================
+  function applyBranding() {
+    const s = getSettings();
+    document.title = `${s.shopName} — RETAIL MANAGEMENT SYSTEM`;
+    document.getElementById("loginTitle").textContent = s.shopName;
+    document.getElementById("loginSub").textContent = `${s.address} • Retail Management System`;
+    document.getElementById("loginUserId").value = s.userId;
+
+    const todayStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    document.getElementById("hdrShopName").textContent = `${s.shopName} — RETAIL MANAGEMENT SYSTEM`;
+    document.getElementById("hdrShopMeta").innerHTML = `📍 ${s.address} • Proprietor: ${s.owner} • 📞 ${s.phone} • 📅 <span>${todayStr}</span>`;
+    document.getElementById("cloudUrlInput").value = s.cloudUrl || "";
+
+    document.getElementById("autoPrintMode").value = s.defaultPrint || "OFF";
+    document.getElementById("guarLangMode").value = s.guarLang || "BOTH";
+    document.getElementById("autoWaCheck").checked = s.autoWa !== false;
+
+    document.getElementById("setShopName").value = s.shopName;
+    document.getElementById("setAddress").value = s.address;
+    document.getElementById("setOwner").value = s.owner;
+    document.getElementById("setPhone").value = s.phone;
+    document.getElementById("setUserId").value = s.userId;
+    document.getElementById("setPin").value = s.pin;
+    document.getElementById("setNewPass").value = "";
+  }
+
+  function openApp() {
+    document.getElementById("authScreen").classList.add("hidden");
+    document.getElementById("posApp").classList.remove("hidden");
+    try { applyBranding(); } catch (e) { console.error("applyBranding:", e); }
+    try { updateAdminUI(); } catch (e) { console.error("updateAdminUI:", e); }
+    try {
+      const s = getSettings();
+      updateSyncPill(!!s.cloudUrl);
+      renderAll();
+      if (s.cloudUrl) {
+        setTimeout(() => {
+          try { pullFromCloud(false, true); } catch (e) { console.error("pullFromCloud:", e); }
+        }, 300);
+        startAutoSync();
+      }
+    } catch (e) {
+      console.error("openApp init error:", e);
+    }
+  }
+
+  function saveSettings() {
+    const s = getSettings();
+    s.shopName = document.getElementById("setShopName").value.trim() || s.shopName;
+    s.address = document.getElementById("setAddress").value.trim() || s.address;
+    s.owner = document.getElementById("setOwner").value.trim() || s.owner;
+    s.phone = document.getElementById("setPhone").value.trim() || s.phone;
+    s.userId = document.getElementById("setUserId").value.trim().toUpperCase() || s.userId;
+    s.pin = document.getElementById("setPin").value.trim() || s.pin;
+    const np = document.getElementById("setNewPass").value;
+    if (np) s.password = np;
+    saveSettingsObj(s);
+    applyBranding();
+    pushToCloud(true);
+  }
+
+  function resetSystemData() {
+    const s = getSettings();
+    if (prompt("Enter Admin Security PIN to confirm FULL DATA RESET:") !== s.pin) {
+      alert("❌ Wrong PIN! Reset cancelled.");
+      return;
+    }
+    exportCSV();
+    setShopData({ products: [], sales: [] }, true);
+    alert("✅ System reset complete. Next invoice will start from HNC-1.");
+  }
+
+  // ==================== INVENTORY & BULK UPLOAD ====================
+  function saveProduct() {
+    const name = document.getElementById("prodName").value.trim();
+    const qty = Number(document.getElementById("prodQty").value || 0);
+    const buy = Number(document.getElementById("prodBuy").value || 0);
+    const sell = Number(document.getElementById("prodSell").value || 0);
+    const guar = document.getElementById("prodGuar").value.trim() || "No Guarantee";
+    if (!name || qty <= 0) { alert("Enter product name & quantity."); return; }
+
+    const data = getShopData();
+    const existing = data.products.find(p => p.name.trim().toLowerCase() === name.toLowerCase());
+    if (existing) {
+      existing.qty = Number(existing.qty || 0) + qty;
+      existing.total_purchased = Number(existing.total_purchased || existing.qty) + qty;
+      if (buy > 0) existing.purchase_rate = buy;
+      if (sell > 0) existing.sell_rate = sell;
+      if (guar) existing.guarantee = guar;
+    } else {
+      data.products.push({
+        name, qty, total_purchased: qty, sold: 0,
+        purchase_rate: buy, sell_rate: sell, guarantee: guar
+      });
+    }
+    setShopData(data);
+    document.getElementById("prodName").value = "";
+    document.getElementById("prodQty").value = "";
+  }
+
+  function loadEditProduct() {
+    const idx = document.getElementById("editProdSelect").value;
+    const p = getShopData().products[idx];
+    if (!p) return;
+    document.getElementById("editProdQty").value = p.qty;
+    document.getElementById("editProdGuar").value = p.guarantee || "";
+    document.getElementById("editProdBuy").value = p.purchase_rate;
+    document.getElementById("editProdSell").value = p.sell_rate;
+  }
+
+  function updateEditedProduct() {
+    const idx = document.getElementById("editProdSelect").value;
+    const data = getShopData();
+    const p = data.products[idx];
+    if (!p) return;
+    p.qty = Number(document.getElementById("editProdQty").value || 0);
+    p.guarantee = document.getElementById("editProdGuar").value.trim();
+    p.purchase_rate = Number(document.getElementById("editProdBuy").value || 0);
+    p.sell_rate = Number(document.getElementById("editProdSell").value || 0);
+    setShopData(data);
+    alert("✅ Item updated!");
+  }
+
+  function deleteEditedProduct() {
+    const idx = document.getElementById("editProdSelect").value;
+    const data = getShopData();
+    if (!data.products[idx]) return;
+    if (!confirm(`Delete "${data.products[idx].name}"?`)) return;
+    data.products.splice(idx, 1);
+    setShopData(data);
+  }
+
+  function importBulkCSV() {
+    const file = document.getElementById("bulkCsvFile").files[0];
+    if (!file) { alert("Please choose a CSV file first."); return; }
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const lines = ev.target.result.split(/\r?\n/).slice(1);
+      const data = getShopData();
+      lines.forEach(line => {
+        const cols = line.split(",");
+        if (cols.length >= 4 && cols[0].trim()) {
+          const name = cols[0].trim();
+          const qty = Number(cols[1] || 0);
+          const buy = Number(cols[2] || 0);
+          const sell = Number(cols[3] || 0);
+          const guar = (cols[4] || "No Guarantee").trim();
+          const ex = data.products.find(p => p.name.toLowerCase() === name.toLowerCase());
+          if (ex) { ex.qty += qty; ex.total_purchased += qty; }
+          else { data.products.push({ name, qty, total_purchased: qty, sold: 0, purchase_rate: buy, sell_rate: sell, guarantee: guar }); }
+        }
+      });
+      setShopData(data);
+      alert("✅ Bulk CSV Imported!");
+    };
+    reader.readAsText(file);
+  }
+
+  // ==================== DELETE INVOICE ENTRY & RESTORE STOCK ====================
+  function deleteSaleEntry(saleIndex) {
+    const s = getSettings();
+    const data = getShopData();
+    const entry = data.sales[saleIndex];
+    if (!entry) return;
+
+    const pinCheck = prompt(`Enter Admin Security PIN to delete "${entry.invoice_no}" (${entry.product_name}):`);
+    if (pinCheck !== s.pin) {
+      alert("❌ Wrong Admin PIN! Entry was NOT deleted.");
+      return;
+    }
+
+    const prod = data.products.find(p => p.name.trim().toLowerCase() === (entry.product_name || "").trim().toLowerCase());
+    if (prod) {
+      prod.qty = Number(prod.qty || 0) + Number(entry.qty || 0);
+      prod.sold = Math.max(0, Number(prod.sold || 0) - Number(entry.qty || 0));
+    }
+
+    // Move to Deleted Bills History (Recycle Bin)
+    const deletedCopy = {
+      ...entry,
+      address: entry.customer_address || entry.address || "",
+      mobile: entry.customer_phone || entry.mobile || "",
+      product: entry.product_name || entry.product || "",
+      deleted_at: new Date().toLocaleString("en-IN")
+    };
+    data.deletedSales.unshift(deletedCopy);
+    data.sales.splice(saleIndex, 1);
+
+    setShopData(data, true);
+    alert(`✅ ${entry.invoice_no} moved to Recycle Bin (History) and ${entry.qty} unit(s) restored to stock!`);
+  }
+
+  function restoreDeletedSale(delIndex) {
+    const s = getSettings();
+    const data = getShopData();
+    const entry = data.deletedSales[delIndex];
+    if (!entry) return;
+
+    if (prompt(`Enter Admin PIN to RESTORE "${entry.invoice_no}" back to Sales Register:`) !== s.pin) {
+      alert("❌ Wrong Admin PIN!");
+      return;
+    }
+
+    const prod = data.products.find(p => p.name.trim().toLowerCase() === (entry.product_name || entry.product || "").trim().toLowerCase());
+    if (prod) {
+      prod.qty = Math.max(0, Number(prod.qty || 0) - Number(entry.qty || 0));
+      prod.sold = Number(prod.sold || 0) + Number(entry.qty || 0);
+    }
+
+    const restored = { ...entry };
+    delete restored.deleted_at;
+    data.sales.push(restored);
+    data.deletedSales.splice(delIndex, 1);
+
+    setShopData(data, true);
+    alert(`↩️ ${entry.invoice_no} restored back to Sales Register!`);
+  }
+
+  function permanentDeleteSale(delIndex) {
+    const s = getSettings();
+    const data = getShopData();
+    const entry = data.deletedSales[delIndex];
+    if (!entry) return;
+
+    if (prompt(`Warning: "${entry.invoice_no}" will be permanently deleted! Enter Admin PIN:`) !== s.pin) {
+      alert("❌ Wrong Admin PIN!");
+      return;
+    }
+
+    data.deletedSales.splice(delIndex, 1);
+    setShopData(data, true);
+    alert(`❌ ${entry.invoice_no} has been permanently deleted!`);
+  }
+
+  // ==================== BILLING, DISCOUNT, PNG & WHATSAPP ====================
+  function onSelectSellProduct() {
+    const idx = document.getElementById("sellProductSelect").value;
+    const p = getShopData().products[idx];
+    const bar = document.getElementById("sellInfoBar");
+    if (p) {
+      document.getElementById("sellRate").value = p.sell_rate;
+      document.getElementById("sellStockInfo").textContent = `Available Stock: ${p.qty}`;
+      document.getElementById("sellGuarInfo").textContent = `Guarantee: ${p.guarantee || "None"}`;
+      if (Number(p.qty) <= 0) {
+        bar.style.background = "linear-gradient(90deg,#FEE2E2,#FECACA)";
+        bar.style.borderColor = "#F87171";
+        bar.style.color = "#B91C1C";
+      } else {
+        bar.style.background = "linear-gradient(90deg,#EFF6FF,#DBEAFE)";
+        bar.style.borderColor = "#93C5FD";
+        bar.style.color = "#1E3A8A";
+      }
+    }
+  }
+
+  function addToCart() {
+    const idx = document.getElementById("sellProductSelect").value;
+    const prod = getShopData().products[idx];
+    const qty = Number(document.getElementById("sellQty").value || 1);
+    const rate = Number(document.getElementById("sellRate").value || 0);
+    const discount = Math.max(0, Number(document.getElementById("sellDiscount").value || 0));
+    if (!prod || qty <= 0) return;
+    if (qty > prod.qty) { alert(`⚠️ Only ${prod.qty} units in stock!`); return; }
+
+    const ex = cart.find(c => c.name === prod.name && c.rate === rate);
+    if (ex) {
+      ex.qty += qty;
+      ex.discount += discount;
+    } else {
+      cart.push({ name: prod.name, qty, rate, discount, buy: prod.purchase_rate, guarantee: prod.guarantee });
+    }
+    document.getElementById("sellQty").value = 1;
+    document.getElementById("sellDiscount").value = 0;
+    renderCart();
+  }
+
+  function clearCart() { cart = []; renderCart(); }
+
+  function renderCart() {
+    const tbody = document.getElementById("cartBody");
+    tbody.innerHTML = "";
+    let subTotal = 0, discTotal = 0, total = 0;
+    cart.forEach((c, i) => {
+      const lineSub = c.qty * c.rate;
+      const lineDisc = Number(c.discount || 0);
+      const amt = Math.max(0, lineSub - lineDisc);
+      subTotal += lineSub;
+      discTotal += lineDisc;
+      total += amt;
+      tbody.innerHTML += `<tr>
+        <td><b>${i + 1}</b></td>
+        <td><b>${c.name}</b></td><td>${c.qty}</td><td>₹${c.rate.toFixed(2)}</td>
+        <td style="font-size:12px; font-weight:600; color:var(--royal);">${c.guarantee}</td>
+        <td><b>₹${amt.toFixed(2)}</b>${lineDisc > 0 ? `<br><small style="color:#B91C1C;">(-₹${lineDisc.toFixed(0)})</small>` : ""}</td>
+        <td><button class="btn btn-red" style="padding:2px 6px;" onclick="cart.splice(${i},1);renderCart()">X</button></td>
+      </tr>`;
+    });
+    document.getElementById("cartSubTotal").textContent = subTotal.toFixed(2);
+    document.getElementById("cartDiscTotal").textContent = discTotal.toFixed(2);
+    document.getElementById("cartTotal").textContent = total.toFixed(2);
+    document.getElementById("paidAmount").value = total.toFixed(2);
+  }
+
+  // ==================== BILINGUAL / ENGLISH / HINDI GUARANTEE NOTE ====================
+  function translateGuaranteeToHindi(engText) {
+    let text = String(engText || "").trim();
+    if (!text || /^no\s*guarantee$/i.test(text) || /^none$/i.test(text) || text === "-") {
+      return "कोई गारंटी नहीं";
+    }
+    let hi = text;
+    hi = hi.replace(/(\d+)\s*YEARS?\s*GUARANTEE/gi, "$1 वर्ष की गारंटी");
+    hi = hi.replace(/(\d+)\s*MONTHS?\s*GUARANTEE/gi, "$1 महीने की गारंटी");
+    hi = hi.replace(/GUARANTEE/gi, "गारंटी");
+    hi = hi.replace(/CHAIR\s*REPLACE(?:MENT)?\s*CHARGE\s*[:=\-]*\s*(\d+)\s*(?:RS\.?|INR|₹)?\s*PER\s*CHAIR/gi, "कुर्सी बदलने का शुल्क ₹$1 प्रति कुर्सी");
+    hi = hi.replace(/REPLACE(?:MENT)?\s*CHARGE\s*[:=\-]*\s*(\d+)\s*(?:RS\.?|INR|₹)?\s*PER\s*CHAIR/gi, "बदलने का शुल्क ₹$1 प्रति कुर्सी");
+    hi = hi.replace(/CHAIR\s*REPLACE(?:MENT)?\s*CHARGE\s*[:=\-]*\s*(\d+)\s*(?:RS\.?|INR|₹)?/gi, "कुर्सी बदलने का शुल्क ₹$1");
+    hi = hi.replace(/REPLACE(?:MENT)?\s*CHARGE\s*[:=\-]*\s*(\d+)\s*(?:RS\.?|INR|₹)?/gi, "बदलने का शुल्क ₹$1");
+    hi = hi.replace(/PER\s*CHAIR/gi, "प्रति कुर्सी");
+    hi = hi.replace(/PER\s*PIECE/gi, "प्रति पीस");
+    hi = hi.replace(/ONLY\s*BODY\s*BREAKAGE/gi, "केवल बॉडी टूटने पर");
+    hi = hi.replace(/NO\s*GUARANTEE/gi, "कोई गारंटी नहीं");
+    return hi;
+  }
+
+  function getUniqueGuarantees(items) {
+    const seen = new Set();
+    const list = [];
+    items.forEach(it => {
+      const g = String(it.guarantee || "No Guarantee").trim();
+      if (g && !seen.has(g.toLowerCase())) {
+        seen.add(g.toLowerCase());
+        list.push({ en: g, hi: translateGuaranteeToHindi(g) });
+      }
+    });
+    return list;
+  }
+
+  function buildGuaranteeNoteHtml(items, fontSize = "11px", langMode = null) {
+    const mode = langMode || document.getElementById("guarLangMode")?.value || getSettings().guarLang || "BOTH";
+    const uniqueGuars = getUniqueGuarantees(items);
+
+    let title = "Note (Guarantee / गारंटी नोट):";
+    if (mode === "EN") title = "Note (Guarantee):";
+    else if (mode === "HI") title = "नोट (गारंटी):";
+
+    const lines = uniqueGuars.map((g, idx) => {
+      const bullet = uniqueGuars.length > 1 ? `${idx + 1}. ` : "• ";
+      if (mode === "EN") {
+        return `<div style="margin-bottom:2px;"><b>${bullet}</b>${g.en}</div>`;
+      } else if (mode === "HI") {
+        return `<div style="margin-bottom:2px; color:#1E3A8A; font-weight:700;"><b>${bullet}</b>${g.hi}</div>`;
+      } else {
+        return `<div style="margin-bottom:2px;">
+          <div><b>${bullet}English:</b> ${g.en}</div>
+          <div style="color:#1E3A8A; font-weight:700;"><b>${bullet}हिंदी:</b> ${g.hi}</div>
+        </div>`;
+      }
+    }).join("");
+
+    return `<div style="font-size:${fontSize}; color:#0F172A; line-height:1.35;">
+      <div style="font-weight:800; color:#1E3A8A; text-decoration:underline; margin-bottom:3px;">${title}</div>
+      ${lines}
+    </div>`;
+  }
+
+  function buildCustomerMessageText(r) {
+    const s = getSettings();
+    const mode = r.guarLang || document.getElementById("guarLangMode")?.value || s.guarLang || "BOTH";
+    const addrLine = r.address ? `\n🏠 Address: ${r.address}` : "";
+    const lines = r.items.map((it, idx) => {
+      const rate = Number(it.rate || 0);
+      const qty = Number(it.qty || 0);
+      const disc = Number(it.discount || 0);
+      const lineSub = qty * rate;
+      const net = Math.max(0, lineSub - disc);
+      const discText = disc > 0 ? `\n   Discount: -Rs.${disc.toFixed(2)}` : "";
+      return `${idx + 1}. *${it.name}*\n   Qty: ${qty}\n   Rate: Rs.${rate.toFixed(2)}${discText}\n   *Amount: Rs.${net.toFixed(2)}*`;
+    }).join("\n\n");
+    const uniqueGuars = getUniqueGuarantees(r.items);
+
+    let guarHeader = "*Note (Guarantee / गारंटी नोट):*";
+    let guarNotes = "";
+    if (mode === "EN") {
+      guarHeader = "*Note (Guarantee):*";
+      guarNotes = uniqueGuars.map(g => `• ${g.en}`).join("\n");
+    } else if (mode === "HI") {
+      guarHeader = "*नोट (गारंटी):*";
+      guarNotes = uniqueGuars.map(g => `• ${g.hi}`).join("\n");
+    } else {
+      guarNotes = uniqueGuars.map(g => `• English: ${g.en}\n• हिंदी: ${g.hi}`).join("\n");
+    }
+
+    return `Namaste *${r.customer}* Ji,\nGreetings from *${s.shopName}*! Thank you for shopping with us.\n\n*${s.shopName}*\n📍 ${s.address}\n📞 ${s.phone}\n--------------------\n*Invoice:* ${r.invNo} | *Date:* ${r.date}\n*Customer:* ${r.customer}${addrLine}\n--------------------\n${lines}\n--------------------\n*Total Paid:* Rs.${r.total.toFixed(2)} (${r.mode})\n${guarHeader}\n${guarNotes}\n\n*Regards,*\n*${s.shopName}*`;
+  }
+
+  function generateInvoice() {
+    if (!cart.length) { alert("Cart is empty!"); return; }
+    const data = getShopData();
+    const cust = document.getElementById("custName").value.trim() || "Walk-in Customer";
+    const phone = document.getElementById("custPhone").value.trim();
+    const address = document.getElementById("custAddress").value.trim();
+    const mode = document.getElementById("payMode").value;
+    const guarLang = document.getElementById("guarLangMode").value;
+    const invNo = getNextHncInvoiceNo(data);
+    const dateStr = new Date().toLocaleDateString("en-IN");
+
+    lastInvoiceRecord = {
+      invNo, date: dateStr, customer: cust, phone, address, mode, guarLang,
+      items: JSON.parse(JSON.stringify(cart)),
+      total: Number(document.getElementById("paidAmount").value || 0)
+    };
+
+    cart.forEach(item => {
+      const p = data.products.find(x => x.name === item.name);
+      if (p) {
+        p.qty = Math.max(0, Number(p.qty) - item.qty);
+        p.sold = Number(p.sold || 0) + item.qty;
+      }
+      const lineDisc = Number(item.discount || 0);
+      const netTotalAmt = Math.max(0, (item.qty * item.rate) - lineDisc);
+      data.sales.push({
+        invoice_no: invNo, date: dateStr, customer_name: cust, customer_phone: phone,
+        customer_address: address, product_name: item.name, qty: item.qty, purchase_rate: item.buy,
+        sell_rate: item.rate, discount: lineDisc, total_amount: netTotalAmt,
+        net_profit: netTotalAmt - (item.buy * item.qty),
+        guarantee: item.guarantee, payment_mode: mode, guar_lang: guarLang
+      });
+    });
+
+    setShopData(data);
+    clearCart();
+    document.getElementById("custName").value = "";
+    document.getElementById("custPhone").value = "";
+    document.getElementById("custAddress").value = "";
+
+    showInvoicePreview(lastInvoiceRecord);
+
+    if (document.getElementById("autoPrintMode").value === "A4") {
+      printBill(lastInvoiceRecord);
+    }
+    if (document.getElementById("autoWaCheck").checked) {
+      shareLastWhatsApp();
+    }
+  }
+
+  // ==================== ON-SCREEN INVOICE PHOTO PREVIEW & PNG DOWNLOAD ====================
+  function showInvoicePreview(bill) {
+    if (!bill) { alert("Generate an invoice first."); return; }
+    previewInvoiceObj = bill;
+    const s = getSettings();
+    const activeLang = document.getElementById("guarLangMode")?.value || bill.guarLang || "BOTH";
+    const rows = bill.items.map((it, i) => {
+      const netAmt = Math.max(0, (it.qty * it.rate) - Number(it.discount || 0));
+      return `
+      <tr>
+        <td style="text-align:center;"><b>${i + 1}</b></td>
+        <td><b>${it.name}</b></td>
+        <td style="text-align:center; font-weight:600;">${it.qty}</td>
+        <td style="text-align:right;">₹${Number(it.rate).toFixed(2)}</td>
+        <td style="text-align:right; font-weight:700;">₹${netAmt.toFixed(2)}</td>
+      </tr>`;
+    }).join("");
+
+    document.getElementById("invoicePreviewContent").innerHTML = `
+      <div class="inv-memo-head">
+        <div>
+          <div style="font-size:18px; font-weight:800; color:#FACC15;">${s.shopName}</div>
+          <div style="font-size:11px; color:#E2E8F0; margin-top:2px;">📍 ${s.address}<br>📞 ${s.phone}</div>
+        </div>
+        <div style="text-align:right;">
+          <span style="background:#FACC15; color:#0F172A; font-size:10px; font-weight:800; padding:3px 8px; border-radius:4px;">PAID INVOICE</span>
+          <div style="font-size:11px; margin-top:5px;"><b>${bill.invNo}</b><br>${bill.date}</div>
+        </div>
+      </div>
+
+      <div style="background:#EFF6FF; border:1px solid #BFDBFE; padding:8px 10px; border-radius:8px; margin:10px 0; font-size:12px; display:flex; justify-content:space-between; gap:8px;">
+        <div>
+          <b>Customer:</b> ${bill.customer}
+          ${bill.address ? "<br><b>Address:</b> " + bill.address : ""}
+          ${bill.phone ? "<br><b>Mobile:</b> " + bill.phone : ""}
+        </div>
+        <div style="text-align:right; white-space:nowrap;"><b>Mode:</b> ${bill.mode}<br><span style="color:#15803D;font-weight:700;">✔ PAID</span></div>
+      </div>
+
+      <table style="font-size:12px;">
+        <thead>
+          <tr><th style="text-align:center;">Sl.</th><th>Product Description</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Total</th></tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+
+      <div style="background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; padding:10px 12px; border-radius:8px; margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:12px; font-weight:700;">GRAND TOTAL PAID</span>
+        <span class="mono" style="font-size:18px; font-weight:800;">₹${Number(bill.total).toFixed(2)}</span>
+      </div>
+
+      <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:8px; padding:8px 10px; margin-top:10px;">
+        ${buildGuaranteeNoteHtml(bill.items, "12px", activeLang)}
+      </div>
+    `;
+    document.getElementById("invoicePreviewModal").classList.remove("hidden");
+  }
+
+  function downloadBillPNG(bill) {
+    if (!bill) { alert("Generate an invoice first."); return; }
+    const modal = document.getElementById("invoicePreviewModal");
+    const wasHidden = modal.classList.contains("hidden");
+    showInvoicePreview(bill);
+    setTimeout(() => {
+      const target = document.getElementById("invoicePreviewContent");
+      html2canvas(target, { scale: 2, backgroundColor: "#ffffff", useCORS: true }).then(canvas => {
+        const a = document.createElement("a");
+        a.download = `${bill.invNo}_HN_COLLECTION.png`;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+        if (wasHidden) closeInvoicePreview();
+      });
+    }, 150);
+  }
+
+  function closeInvoicePreview() {
+    document.getElementById("invoicePreviewModal").classList.add("hidden");
+  }
+
+  async function openWhatsAppForBill(billObj) {
+    if (!billObj) { alert("Generate an invoice first."); return; }
+    const activeLang = document.getElementById("guarLangMode")?.value || billObj.guarLang || "BOTH";
+    const copyBill = { ...billObj, guarLang: activeLang };
+    const msg = buildCustomerMessageText(copyBill);
+
+    // नंबर से स्पेस/डैश हटाकर 10 अंकों पर 91 जोड़ना
+    let cleanPhone = (billObj.phone || "").replace(/\D/g, "");
+    if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+
+    // सीधा wa.me लिंक (बिना नंबर सेव किए उसी ग्राहक की चैट खोलने के लिए)
+    const waUrl = cleanPhone
+      ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`
+      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+
+    // मोबाइल पर सीधा उसी ग्राहक की WhatsApp चैट खोलें
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.location.href = waUrl;
+      return;
+    }
+
+    // लैपटॉप (Desktop) के लिए: बिल की फ़ोटो कॉपी करके WhatsApp Web खोलें
+    const modal = document.getElementById("invoicePreviewModal");
+    const wasHidden = modal.classList.contains("hidden");
+    showInvoicePreview(copyBill);
+
+    await new Promise(r => setTimeout(r, 150));
+
+    try {
+      const target = document.getElementById("invoicePreviewContent");
+      const canvas = await html2canvas(target, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+      if (wasHidden) closeInvoicePreview();
+
+      if (navigator.clipboard && window.ClipboardItem) {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          window.open(waUrl, "_blank");
+          alert("✅ Bill image copied!\nWhatsApp Web mein chat khulne par bas Ctrl + V dabakar Send kar dein.");
+          return;
+        } catch (clipErr) {
+          // Fallback below
+        }
+      }
+
+      const a = document.createElement("a");
+      a.download = `${copyBill.invNo}_HN_COLLECTION.png`;
+      a.href = URL.createObjectURL(blob);
+      a.click();
+      window.open(waUrl, "_blank");
+    } catch (err) {
+      if (wasHidden) closeInvoicePreview();
+      window.open(waUrl, "_blank");
+    }
+  }
+
+  function shareLastWhatsApp() { openWhatsAppForBill(lastInvoiceRecord); }
+
+  function getBillByInvNo(invNo) {
+    const matched = getShopData().sales.filter(s => s.invoice_no === invNo);
+    if (!matched.length) return null;
+    const first = matched[0];
+    return {
+      invNo: first.invoice_no, date: first.date, customer: first.customer_name,
+      phone: first.customer_phone || "", address: first.customer_address || "",
+      mode: first.payment_mode || "Cash", guarLang: "BOTH",
+      items: matched.map(m => ({ name: m.product_name, qty: Number(m.qty), rate: Number(m.sell_rate), discount: Number(m.discount || 0), guarantee: m.guarantee || "" })),
+      total: matched.reduce((acc, m) => acc + Number(m.total_amount || 0), 0)
+    };
+  }
+
+  function viewFromRegister(invNo) { const b = getBillByInvNo(invNo); if (b) showInvoicePreview(b); }
+  function reprintFromRegister(invNo) { const b = getBillByInvNo(invNo); if (b) printBill(b); }
+  function whatsappFromRegister(invNo) { const b = getBillByInvNo(invNo); if (b) openWhatsAppForBill(b); }
+
+  // ==================== 1/2 A4 PORTRAIT PRINT ====================
+  function printBill(bill) {
+    if (!bill) { alert("Generate an invoice first."); return; }
+    const s = getSettings();
+    const activeLang = document.getElementById("guarLangMode")?.value || bill.guarLang || "BOTH";
+    const w = window.open("", "_blank", "width=820,height=650");
+    const rows = bill.items.map((it, i) => {
+      const netAmt = Math.max(0, (it.qty * it.rate) - Number(it.discount || 0));
+      return `
+      <tr>
+        <td style="text-align:center; font-weight:700;">${i + 1}</td>
+        <td style="font-weight:700; color:#0F172A;">${it.name}</td>
+        <td style="text-align:center; font-weight:700;">${it.qty}</td>
+        <td style="text-align:right;">₹${Number(it.rate).toFixed(2)}</td>
+        <td style="text-align:right; font-weight:800;">₹${netAmt.toFixed(2)}</td>
+      </tr>`;
+    }).join("");
+
+    const noteHtml = buildGuaranteeNoteHtml(bill.items, "11px", activeLang);
+
+    w.document.write(`<!DOCTYPE html><html><head><title>${bill.invNo} - 1/2 A4 Portrait Invoice</title>
+      <style>
+        @page { size: A4 portrait; margin: 6mm; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #0F172A; }
+        .half-a4-box {
+          width: 196mm; height: 136mm; border: 2px solid #1E3A8A; border-radius: 6px;
+          padding: 10px 14px; display: flex; flex-direction: column; justify-content: space-between;
+          page-break-inside: avoid;
+        }
+        .hdr { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1E3A8A; padding-bottom: 6px; }
+        .shop-name { font-size: 18px; font-weight: 800; color: #1E3A8A; margin: 0; line-height: 1.15; }
+        .shop-sub { font-size: 10.5px; color: #334155; margin: 2px 0 0; line-height: 1.3; }
+        .tag { background: #0F172A; color: #FACC15; font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 3px; display: inline-block; }
+        .meta { background: #EFF6FF; border: 1px solid #BFDBFE; padding: 6px 10px; margin: 7px 0; border-radius: 4px; font-size: 11px; display: flex; justify-content: space-between; gap: 10px; }
+        table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        th { background: #0F172A; color: #FACC15; padding: 6px 8px; text-align: left; border: 1px solid #0F172A; }
+        td { padding: 6px 8px; border: 1px solid #CBD5E1; vertical-align: middle; }
+        .total-row { text-align: right; font-size: 14.5px; font-weight: 800; margin-top: 8px; padding-top: 6px; border-top: 1.5px solid #1E3A8A; color: #0F172A; }
+        .ftr { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-top: 10px; padding-top: 6px; border-top: 1px dashed #94A3B8; }
+        .note-box { flex: 1; background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 4px; padding: 6px 9px; }
+      </style></head><body>
+      <div class="half-a4-box">
+        <div>
+          <div class="hdr">
+            <div>
+              <div class="shop-name">${s.shopName}</div>
+              <div class="shop-sub">📍 ${s.address} &nbsp;•&nbsp; Proprietor: ${s.owner}<br>📞 Contact: ${s.phone}</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="tag">RETAIL CASH MEMO</span>
+              <div style="font-size:11px; margin-top:4px;"><b>Invoice No:</b> ${bill.invNo}<br><b>Date:</b> ${bill.date}</div>
+            </div>
+          </div>
+
+          <div class="meta">
+            <div>
+              <b>Billed To:</b> ${bill.customer}${bill.phone ? " &nbsp;|&nbsp; <b>Mob:</b> " + bill.phone : ""}
+              ${bill.address ? "<br><b>Address:</b> " + bill.address : ""}
+            </div>
+            <div style="text-align:right; white-space:nowrap;"><b>Payment Mode:</b> ${bill.mode} (PAID)</div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px; text-align:center;">Sl.</th>
+                <th>Product Description</th>
+                <th style="width:65px; text-align:center;">Quantity</th>
+                <th style="width:85px; text-align:right;">Rate (₹)</th>
+                <th style="width:95px; text-align:right;">Total (₹)</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+
+          <div class="total-row">Grand Total Paid: ₹${Number(bill.total).toFixed(2)}</div>
+        </div>
+
+        <div class="ftr">
+          <div class="note-box">${noteHtml}</div>
+          <div style="text-align:right; font-size:10px; color:#334155; white-space:nowrap;">
+            ___________________________<br>
+            <b>Authorized Signatory (${s.shopName})</b>
+          </div>
+        </div>
+      </div>
+      <script>window.onload = function(){ window.print(); };<\/script>
+    </body></html>`);
+    w.document.close();
+  }
+
+  // ==================== RENDER ALL ====================
+  function renderAll() {
+    const data = getShopData();
+    document.getElementById("nextInvBadge").textContent = "Next: " + getNextHncInvoiceNo(data);
+    populateCustomerLists(data);
+
+    // Today's Counter Summary Strip Calculation
+    const todayStr = new Date().toLocaleDateString("en-IN");
+    const todayInvSet = new Set();
+    let todaySales = 0, todayCash = 0, todayOnline = 0;
+    (data.sales || []).forEach(s => {
+      if (String(s.date || "").trim() === todayStr) {
+        const amt = Number(s.total_amount || 0);
+        todaySales += amt;
+        todayInvSet.add(s.invoice_no);
+        const m = (s.payment_mode || "Cash").toLowerCase();
+        if (m.includes("online") || m.includes("upi") || m.includes("bank")) todayOnline += amt;
+        else todayCash += amt;
+      }
+    });
+    document.getElementById("todayInvCount").textContent = todayInvSet.size;
+    document.getElementById("todaySalesTotal").textContent = todaySales.toFixed(2);
+    document.getElementById("todayCashTotal").textContent = todayCash.toFixed(2);
+    document.getElementById("todayOnlineTotal").textContent = todayOnline.toFixed(2);
+
+    const filter = (document.getElementById("invSearch")?.value || "").toLowerCase();
+    const invBody = document.getElementById("invBody");
+    const sellSel = document.getElementById("sellProductSelect");
+    const editSel = document.getElementById("editProdSelect");
+    const dl = document.getElementById("existingProdList");
+
+    invBody.innerHTML = ""; sellSel.innerHTML = ""; editSel.innerHTML = ""; dl.innerHTML = "";
+    let units = 0, costVal = 0, saleVal = 0, lowCount = 0;
+
+    data.products.forEach((p, i) => {
+      const qty = Number(p.qty || 0);
+      const buy = Number(p.purchase_rate || 0);
+      const sell = Number(p.sell_rate || 0);
+      units += qty;
+      costVal += qty * buy;
+      saleVal += qty * sell;
+      if (qty <= 5) lowCount++;
+
+      sellSel.innerHTML += `<option value="${i}">${p.name} (Stock: ${qty})</option>`;
+      editSel.innerHTML += `<option value="${i}">${p.name}</option>`;
+      dl.innerHTML += `<option value="${p.name}">`;
+
+      if (!filter || p.name.toLowerCase().includes(filter)) {
+        const availClass = qty <= 2 ? "cell-low" : "cell-avail";
+        invBody.innerHTML += `<tr>
+          <td><b>${i + 1}</b></td>
+          <td><b>${p.name}</b></td>
+          <td>${p.total_purchased || qty}</td>
+          <td>${p.sold || 0}</td>
+          <td><span class="${availClass}">${qty}</span></td>
+          <td class="cell-buy">₹${buy.toFixed(2)}</td>
+          <td class="cell-sell">₹${sell.toFixed(2)}</td>
+          <td style="font-weight:600; color:var(--royal);">${p.guarantee || "-"}</td>
+          <td><span class="cell-prof">₹${(sell - buy).toFixed(2)}</span></td>
+        </tr>`;
+      }
+    });
+
+    if (data.products.length) { onSelectSellProduct(); loadEditProduct(); }
+
+    document.getElementById("lowStockPill").textContent = `⚠️ ${lowCount} Low Stock`;
+    document.getElementById("statSkus").textContent = data.products.length;
+    document.getElementById("statUnits").textContent = units;
+    document.getElementById("statCostVal").textContent = "₹" + costVal.toLocaleString("en-IN", { minimumFractionDigits: 2 });
+    document.getElementById("statSaleVal").textContent = "₹" + saleVal.toLocaleString("en-IN", { minimumFractionDigits: 2 });
+
+    // Sales Register Sorted in Ascending Order (HNC-1, HNC-2, HNC-3...)
+    const sFilter = (document.getElementById("salesSearch")?.value || "").toLowerCase();
+    const salesBody = document.getElementById("salesBody");
+    salesBody.innerHTML = "";
+
+    let cashAmt = 0, cashProf = 0, onlineAmt = 0, onlineProf = 0, slCounter = 0;
+    const cashInvSet = new Set();
+    const onlineInvSet = new Set();
+    const allInvSet = new Set();
+
+    const indexedSales = data.sales.map((item, origIdx) => ({ item, origIdx }));
+    indexedSales.sort((a, b) => {
+      const na = extractHncNum(a.item.invoice_no);
+      const nb = extractHncNum(b.item.invoice_no);
+      if (na !== null && nb !== null && na !== nb) return na - nb;
+      return String(a.item.invoice_no || "").localeCompare(String(b.item.invoice_no || ""));
+    });
+
+    indexedSales.forEach(({ item: s, origIdx }) => {
+      const amt = Number(s.total_amount || 0);
+      const pft = Number(s.net_profit || 0);
+      const modeStr = (s.payment_mode || "Cash").toLowerCase();
+      allInvSet.add(s.invoice_no);
+
+      if (modeStr.includes("online") || modeStr.includes("upi") || modeStr.includes("bank")) {
+        onlineAmt += amt;
+        onlineProf += pft;
+        onlineInvSet.add(s.invoice_no);
+      } else {
+        cashAmt += amt;
+        cashProf += pft;
+        cashInvSet.add(s.invoice_no);
+      }
+
+      const match = !sFilter ||
+        (s.invoice_no || "").toLowerCase().includes(sFilter) ||
+        (s.customer_name || "").toLowerCase().includes(sFilter) ||
+        (s.customer_address || "").toLowerCase().includes(sFilter) ||
+        (s.product_name || "").toLowerCase().includes(sFilter);
+
+      if (match) {
+        slCounter++;
+        salesBody.innerHTML += `<tr>
+          <td><b>${slCounter}</b></td>
+          <td><b style="color:var(--royal);">${s.invoice_no}</b></td>
+          <td>${s.date}</td>
+          <td>${s.customer_name}</td>
+          <td>${s.customer_address || "-"}</td>
+          <td>${s.customer_phone || "-"}</td>
+          <td><b>${s.product_name}</b></td>
+          <td>${s.qty}</td>
+          <td class="cell-buy">₹${Number(s.purchase_rate || 0).toFixed(2)}</td>
+          <td class="cell-sell">₹${Number(s.sell_rate || 0).toFixed(2)}</td>
+          <td><b>₹${amt.toFixed(2)}</b></td>
+          <td><span class="cell-prof">₹${pft.toFixed(2)}</span></td>
+          <td>${s.payment_mode}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-gold" style="padding:3px 7px; font-size:11px;" title="View Photo Bill" onclick="viewFromRegister('${s.invoice_no}')">👁️</button>
+            <button class="btn btn-dark" style="padding:3px 7px; font-size:11px;" onclick="reprintFromRegister('${s.invoice_no}')">A4</button>
+            <button class="btn btn-green" style="padding:3px 7px; font-size:11px;" onclick="whatsappFromRegister('${s.invoice_no}')">WA</button>
+            <button class="btn btn-red" style="padding:3px 7px; font-size:11px;" title="Delete & Restore Stock" onclick="deleteSaleEntry(${origIdx})">🗑️</button>
+          </td>
+        </tr>`;
+      }
+    });
+
+    const totalRev = cashAmt + onlineAmt;
+    const totalProf = cashProf + onlineProf;
+
+    document.getElementById("statRevenue").textContent = "₹" + totalRev.toFixed(2);
+    document.getElementById("statCash").textContent = "₹" + cashAmt.toFixed(2);
+    document.getElementById("statOnline").textContent = "₹" + onlineAmt.toFixed(2);
+    document.getElementById("statProfit").textContent = "₹" + totalProf.toFixed(2);
+
+    document.getElementById("sumCashInv").textContent = cashInvSet.size;
+    document.getElementById("sumCashAmt").textContent = "₹" + cashAmt.toFixed(2);
+    document.getElementById("sumCashProf").textContent = "₹" + cashProf.toFixed(2);
+
+    document.getElementById("sumOnlineInv").textContent = onlineInvSet.size;
+    document.getElementById("sumOnlineAmt").textContent = "₹" + onlineAmt.toFixed(2);
+    document.getElementById("sumOnlineProf").textContent = "₹" + onlineProf.toFixed(2);
+
+    document.getElementById("sumGrandInv").textContent = allInvSet.size;
+    document.getElementById("sumGrandAmt").textContent = "₹" + totalRev.toFixed(2);
+    document.getElementById("sumGrandProf").textContent = "₹" + totalProf.toFixed(2);
+
+    // Render Deleted Bills History (Recycle Bin)
+    const delBody = document.getElementById("deletedHistoryBody");
+    if (delBody) {
+      const delList = data.deletedSales || [];
+      if (!delList.length) {
+        delBody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:12px; color:#64748B;">No deleted bills found</td></tr>`;
+      } else {
+        delBody.innerHTML = delList.map((d, i) => `
+          <tr>
+            <td><b>${i + 1}</b></td>
+            <td><b style="color:#B91C1C;">${d.invoice_no || "-"}</b></td>
+            <td>${d.date || "-"}</td>
+            <td>${d.customer_name || "-"}</td>
+            <td><b>${d.product_name || d.product || "-"}</b></td>
+            <td>${d.qty || 0}</td>
+            <td><b>₹${Number(d.total_amount || 0).toFixed(2)}</b></td>
+            <td style="font-size:11.5px; color:#475569;">${d.deleted_at || "-"}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-green" style="padding:3px 7px; font-size:11px;" onclick="restoreDeletedSale(${i})">↩️ Restore</button>
+              <button class="btn btn-red" style="padding:3px 7px; font-size:11px;" onclick="permanentDeleteSale(${i})">❌ Permanent Delete</button>
+            </td>
+          </tr>
+        `).join("");
+      }
+    }
+  }
+
+  function exportCSV() {
+    const data = getShopData();
+    const sorted = [...data.sales].sort((a, b) => {
+      const na = extractHncNum(a.invoice_no);
+      const nb = extractHncNum(b.invoice_no);
+      if (na !== null && nb !== null && na !== nb) return na - nb;
+      return String(a.invoice_no || "").localeCompare(String(b.invoice_no || ""));
+    });
+    let csv = "Sl No,Invoice No,Date,Customer,Address,Mobile,Product,Qty,Purchase Rate,Sell Rate,Paid Amount,Net Profit,Guarantee,Mode\n";
+    sorted.forEach((s, i) => {
+      csv += `${i + 1},"${s.invoice_no}","${s.date}","${s.customer_name}","${s.customer_address || ""}","${s.customer_phone}","${s.product_name}",${s.qty},${s.purchase_rate},${s.sell_rate},${s.total_amount},${s.net_profit},"${s.guarantee}","${s.payment_mode}"\n`;
+    });
+    const blob = new Blob([csv], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "HN_COLLECTION_Sales_Register.csv";
+    a.click();
+  }
+
+
+  // ==================== WHOLESALER BILL PHOTO SCANNER (OCR) ====================
+  function clearScannedRows() {
+    document.getElementById("scanResultsBody").innerHTML = "";
+    document.getElementById("scanPreviewWrap").classList.add("hidden");
+    const st = document.getElementById("scanStatus");
+    st.style.display = "none";
+    st.textContent = "";
+    const fi = document.getElementById("billScanFile");
+    if (fi) fi.value = "";
+  }
+
+  function addBlankScanRow(name = "", qty = 1, buy = 0, sell = "", guar = "1 year guarantee (chair replacement charge 100 rs per chair)") {
+    const tbody = document.getElementById("scanResultsBody");
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><input type="text" class="sc-name" value="${String(name).replace(/"/g, '&quot;')}" placeholder="Product Name" /></td>
+      <td><input type="number" class="sc-qty" value="${qty}" min="1" /></td>
+      <td><input type="number" class="sc-buy" value="${buy}" step="0.01" min="0" placeholder="Buy Rate" /></td>
+      <td><input type="number" class="sc-sell" value="${sell}" step="0.01" min="0" placeholder="Enter Sell Rate" /></td>
+      <td><input type="text" class="sc-guar" value="${String(guar).replace(/"/g, '&quot;')}" /></td>
+      <td><button type="button" class="btn btn-red" style="padding:4px 8px;" onclick="this.closest('tr').remove()">X</button></td>
+    `;
+    tbody.appendChild(tr);
+    document.getElementById("scanPreviewWrap").classList.remove("hidden");
+  }
+
+  function preprocessBillImage(file) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const scale = Math.min(2, 1600 / Math.max(img.width, img.height));
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          const v = gray > 155 ? 255 : (gray < 95 ? 0 : Math.min(255, Math.max(0, (gray - 128) * 2.2 + 128)));
+          d[i] = d[i + 1] = d[i + 2] = v;
+        }
+        ctx.putImageData(imgData, 0, 0);
+        resolve(canvas.toDataURL("image/png"));
+      };
+      img.onerror = reject;
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  async function scanWholesalerBill() {
+    const fileInput = document.getElementById("billScanFile");
+    const file = fileInput && fileInput.files[0];
+    if (!file) {
+      alert("Please select or capture a wholesaler bill photo first.");
+      return;
+    }
+    const status = document.getElementById("scanStatus");
+    status.style.display = "block";
+    status.textContent = "⏳ Processing image & starting scanner...";
+    document.getElementById("scanResultsBody").innerHTML = "";
+    document.getElementById("scanPreviewWrap").classList.add("hidden");
+
+    try {
+      const processedUrl = await preprocessBillImage(file);
+      const result = await Tesseract.recognize(processedUrl, "eng", {
+        logger: m => {
+          if (m.status === "recognizing text") {
+            status.textContent = `🔍 Scanning bill... ${Math.round((m.progress || 0) * 100)}%`;
+          }
+        }
+      });
+
+      const rawText = (result && result.data && result.data.text) ? result.data.text : "";
+      const lines = rawText.split(/\r?\n/).map(l => l.replace(/\s+/g, " ").trim()).filter(l => l.length > 3);
+      let foundCount = 0;
+
+      lines.forEach(line => {
+        if (/(sub\s*total|grand\s*total|total|cgst|sgst|igst|tax\s*invoice|gstin|bill\s*no|inv\s*no|date|phone|mob|address|signature|terms|thank|amount\s*in\s*words|balance|paid|round\s*off|hsn\s*code)/i.test(line)) {
+          return;
+        }
+
+        const cleanLine = line.replace(/,/g, "").replace(/[₹]/g, " ");
+        const nums = cleanLine.match(/\b\d+(?:\.\d{1,2})?\b/g);
+        if (!nums || nums.length < 2) return;
+
+        let namePart = cleanLine
+          .replace(/^\d+[\.\)\-\s]+/, "")
+          .replace(/\b(pcs|pc|nos|no|box|pkt|set|unit|units|dz|doz|hsn|sac)\b/gi, " ")
+          .replace(/\b\d+(?:\.\d{1,2})?\b.*$/, "")
+          .replace(/[^a-zA-Z0-9\s\-\(\)]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        if (namePart.length < 2) return;
+
+        let qty = 1;
+        let buy = 0;
+        const parsedNums = nums.map(Number).filter(n => n > 0 && n < 1000000);
+        if (parsedNums.length >= 2) {
+          if (parsedNums.length >= 3) {
+            const cQty = parsedNums[parsedNums.length - 3];
+            const cRate = parsedNums[parsedNums.length - 2];
+            const cAmt = parsedNums[parsedNums.length - 1];
+            if (cQty > 0 && cQty <= 500 && Math.abs(cQty * cRate - cAmt) <= Math.max(5, cAmt * 0.05)) {
+              qty = Math.round(cQty);
+              buy = cRate;
+            } else {
+              qty = (parsedNums[0] > 0 && parsedNums[0] <= 500 && Number.isInteger(parsedNums[0])) ? parsedNums[0] : 1;
+              buy = parsedNums[1];
+            }
+          } else {
+            qty = (parsedNums[0] > 0 && parsedNums[0] <= 500 && Number.isInteger(parsedNums[0])) ? parsedNums[0] : 1;
+            buy = parsedNums[1];
+          }
+        }
+
+        if (buy > 0) {
+          addBlankScanRow(namePart.toUpperCase(), qty, buy, "");
+          foundCount++;
+        }
+      });
+
+      if (foundCount > 0) {
+        status.textContent = `✅ ${foundCount} item(s) detected. Review Product Name, Qty & Buy Rate, enter Sell Rate, and click Add All.`;
+      } else {
+        addBlankScanRow("", 1, 0, "");
+        status.textContent = "⚠️ Could not clearly detect items. Please fill in manually or retake a clearer photo.";
+      }
+    } catch (err) {
+      status.textContent = "❌ Scan error: " + err.message;
+    }
+  }
+
+  function saveScannedItemsToInventory() {
+    const rows = document.querySelectorAll("#scanResultsBody tr");
+    if (!rows.length) { alert("No scanned items to add."); return; }
+
+    const data = getShopData();
+    let added = 0;
+
+    rows.forEach(tr => {
+      const name = tr.querySelector(".sc-name").value.trim();
+      const qty = Number(tr.querySelector(".sc-qty").value || 0);
+      const buy = Number(tr.querySelector(".sc-buy").value || 0);
+      const sellRaw = tr.querySelector(".sc-sell").value.trim();
+      const sell = sellRaw !== "" ? Number(sellRaw) : 0;
+      const guar = tr.querySelector(".sc-guar").value.trim() || "No Guarantee";
+      if (!name || qty <= 0) return;
+
+      const existing = data.products.find(p => p.name.trim().toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.qty = Number(existing.qty || 0) + qty;
+        existing.total_purchased = Number(existing.total_purchased || existing.qty) + qty;
+        if (buy > 0) existing.purchase_rate = buy;
+        if (sell > 0) existing.sell_rate = sell;
+        if (guar) existing.guarantee = guar;
+      } else {
+        data.products.push({
+          name, qty, total_purchased: qty, sold: 0,
+          purchase_rate: buy, sell_rate: sell, guarantee: guar
+        });
+      }
+      added++;
+    });
+
+    if (added > 0) {
+      setShopData(data, true);
+      clearScannedRows();
+      alert(`✅ ${added} item(s) added to Inventory and synced to Cloud!`);
+    } else {
+      alert("Please enter at least one valid Product Name and Qty.");
+    }
+  }
+
+  // ==================== CLOUD SYNC (DATA + SETTINGS) ====================
+  function updateSyncPill(ok) {
+    const p = document.getElementById("sysStatusPill");
+    p.textContent = ok ? "● CLOUD SYNCED" : "● SYSTEM ONLINE";
+  }
+
+  function saveCloudUrl() {
+    const s = getSettings();
+    s.cloudUrl = document.getElementById("cloudUrlInput").value.trim() || DEFAULT_CLOUD_URL;
+    saveSettingsObj(s);
+    updateSyncPill(!!s.cloudUrl);
+    if (s.cloudUrl) pullFromCloud(true);
+  }
+
+  async function pushToCloud(notify) {
+    const s = getSettings();
+    const url = s.cloudUrl || DEFAULT_CLOUD_URL;
+    if (!url) { if (notify) alert("Save Google Apps Script Web App URL first."); return; }
+    try {
+      const payload = {
+        products: getShopData().products,
+        sales: getShopData().sales,
+        deletedSales: getShopData().deletedSales || [],
+        settings: {
+          shopName: s.shopName,
+          address: s.address,
+          owner: s.owner,
+          phone: s.phone,
+          userId: s.userId,
+          password: s.password,
+          pin: s.pin
+        }
+      };
+      await fetch(url, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
+      updateSyncPill(true);
+      if (notify) alert("✅ Data & Settings synced to Google Sheet!");
+    } catch (err) { if (notify) alert("❌ Sync error: " + err.message); }
+  }
+
+  let _syncTimer = null;
+  function startAutoSync() {
+    if (_syncTimer) clearInterval(_syncTimer);
+    // Auto-pull every 30 seconds while app is open
+    _syncTimer = setInterval(() => {
+      if (document.visibilityState === "visible" && sessionStorage.getItem(SESSION_KEY) === "1") {
+        pullFromCloud(false, true);
+      }
+    }, 30000);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      pullFromCloud(false, true);
+    }
+  });
+
+  async function pullFromCloud(notify, silent = false) {
+    const s = getSettings();
+    const url = s.cloudUrl || DEFAULT_CLOUD_URL;
+    if (!url) { if (notify) alert("No Cloud URL saved yet."); return; }
+    try {
+      const res = await fetch(url);
+      const cloudData = await res.json();
+      if (cloudData) {
+        if (cloudData.settings && Object.keys(cloudData.settings).length > 0) {
+          const updated = { ...s, ...cloudData.settings, cloudUrl: url };
+          saveSettingsObj(updated);
+          applyBranding();
+        }
+        if (cloudData.products || cloudData.sales) {
+          const localData = getShopData();
+          const cProds = Array.isArray(cloudData.products) ? cloudData.products : [];
+          const cSales = Array.isArray(cloudData.sales) ? cloudData.sales : [];
+          const cDel = Array.isArray(cloudData.deletedSales) ? cloudData.deletedSales : [];
+
+          // Safety Lock: Agar cloud khaali ho aur local me data bhara ho, to overwrite mat karo
+          const safeProducts = (cProds.length === 0 && localData.products.length > 0) ? localData.products : cProds;
+          const safeSales = (cSales.length === 0 && localData.sales.length > 0) ? localData.sales : cSales;
+          const safeDel = (cDel.length === 0 && (localData.deletedSales || []).length > 0) ? localData.deletedSales : cDel;
+
+          setShopData({
+            products: safeProducts,
+            sales: safeSales,
+            deletedSales: safeDel
+          }, false);
+        }
+        updateSyncPill(true);
+        const lss = document.getElementById("loginSyncStatus");
+        if (lss) { lss.textContent = "● Cloud Settings Synced"; lss.style.color = "#15803D"; }
+        if (notify) alert("✅ Latest Data & Settings loaded from Cloud!");
+      }
+    } catch (err) {
+      const lss = document.getElementById("loginSyncStatus");
+      if (lss) { lss.textContent = "● Offline / Using Local Cache"; lss.style.color = "#B45309"; }
+      if (notify && !silent) alert("❌ Could not pull from cloud: " + err.message);
+    }
+  }
+
+  try {
+    applyBranding();
+    if (sessionStorage.getItem(SESSION_KEY) === "1") {
+      openApp();
+    } else {
+      pullFromCloud(false, true);
+    }
+  } catch (e) {
+    console.error("Startup error:", e);
+  }
+</script>
+</body>
+</html>
