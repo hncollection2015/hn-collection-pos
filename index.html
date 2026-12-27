@@ -2436,7 +2436,7 @@
 
           // Safety Lock: Agar cloud khaali ho aur local me data bhara ho, to overwrite mat karo
           const safeProducts = (cProds.length === 0 && localData.products.length > 0) ? localData.products : cProds;
-          const safeDel = (cDel.length === 0 && (localData.deletedSales || []).length > 0) ? localData.deletedSales : cDel;
+          const safeDel = cDel;
 
           let safeSales = (cSales.length === 0 && localData.sales.length > 0) ? localData.sales : cSales;
 
