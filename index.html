@@ -2436,8 +2436,15 @@
 
           // Safety Lock: Agar cloud khaali ho aur local me data bhara ho, to overwrite mat karo
           const safeProducts = (cProds.length === 0 && localData.products.length > 0) ? localData.products : cProds;
-          const safeSales = (cSales.length === 0 && localData.sales.length > 0) ? localData.sales : cSales;
           const safeDel = (cDel.length === 0 && (localData.deletedSales || []).length > 0) ? localData.deletedSales : cDel;
+
+          let safeSales = (cSales.length === 0 && localData.sales.length > 0) ? localData.sales : cSales;
+
+          // Smart Sync: Jo bill Cloud ke deletedSales (Recycle Bin) me hai, use mobile se bhi hata dein
+          if (safeDel.length > 0) {
+            const deletedInvNos = new Set(safeDel.map(d => String(d.invoice_no || "").trim()));
+            safeSales = safeSales.filter(sale => !deletedInvNos.has(String(sale.invoice_no || "").trim()));
+          }
 
           setShopData({
             products: safeProducts,
