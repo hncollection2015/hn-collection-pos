@@ -1707,7 +1707,7 @@
         p.sold = Number(p.sold || 0) + item.qty;
       }
       const lineDisc = Number(item.discount || 0);
-      const netTotalAmt = Math.max(0, (item.qty * item.rate) - lineDisc);
+      const netTotalAmt = Number(document.getElementById("paidAmount").value || 0);
       data.sales.push({
         invoice_no: invNo, date: dateStr, customer_name: cust, customer_phone: phone,
         customer_address: address, product_name: item.name, qty: item.qty, purchase_rate: item.buy,
