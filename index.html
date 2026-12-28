@@ -1529,6 +1529,8 @@
       document.getElementById("sellRate").value = p.sell_rate;
       document.getElementById("sellStockInfo").textContent = `Available Stock: ${p.qty}`;
       document.getElementById("sellGuarInfo").textContent = `Guarantee: ${p.guarantee || "None"}`;
+      const qtyInput = document.getElementById("sellQty");
+      if (qtyInput) qtyInput.focus();
       if (Number(p.qty) <= 0) {
         bar.style.background = "linear-gradient(90deg,#FEE2E2,#FECACA)";
         bar.style.borderColor = "#F87171";
