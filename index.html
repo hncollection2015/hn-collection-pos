@@ -2075,7 +2075,7 @@ cart.forEach((item, index) => {
     });
 
     indexedSales.forEach(({ item: s, origIdx }) => {
-      const amt = Number(s.total_amount || 0);
+      const amt = s.paid_amount !== undefined ? Number(s.paid_amount) : Number(s.total_amount || 0);
       const pft = Number(s.net_profit || 0);
       const modeStr = (s.payment_mode || "Cash").toLowerCase();
       allInvSet.add(s.invoice_no);
