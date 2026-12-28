@@ -1700,22 +1700,27 @@
       total: Number(document.getElementById("paidAmount").value || 0)
     };
 
-    cart.forEach(item => {
-      const p = data.products.find(x => x.name === item.name);
-      if (p) {
-        p.qty = Math.max(0, Number(p.qty) - item.qty);
-        p.sold = Number(p.sold || 0) + item.qty;
-      }
-      const lineDisc = Number(item.discount || 0);
-      const netTotalAmt = Number(document.getElementById("paidAmount").value || 0);
-      data.sales.push({
-        invoice_no: invNo, date: dateStr, customer_name: cust, customer_phone: phone,
-        customer_address: address, product_name: item.name, qty: item.qty, purchase_rate: item.buy,
-        sell_rate: item.rate, discount: lineDisc, total_amount: netTotalAmt,
-        net_profit: netTotalAmt - (item.buy * item.qty),
-        guarantee: item.guarantee, payment_mode: mode, guar_lang: guarLang
-      });
-    });
+    const custPaidTotal = Number(document.getElementById("paidAmount").value || 0);
+
+cart.forEach((item, index) => {
+  const p = data.products.find(x => x.name === item.name);
+  if (p) {
+    p.qty = Math.max(0, Number(p.qty) - item.qty);
+    p.sold = Number(p.sold || 0) + item.qty;
+  }
+  const lineDisc = Number(item.discount || 0);
+  const itemTotalAmt = Math.max(0, (item.qty * item.rate) - lineDisc);
+  const itemNetProfit = itemTotalAmt - (item.buy * item.qty);
+
+  data.sales.push({
+    invoice_no: invNo, date: dateStr, customer_name: cust, customer_phone: phone,
+    customer_address: address, product_name: item.name, qty: item.qty, purchase_rate: item.buy,
+    sell_rate: item.rate, discount: lineDisc, total_amount: itemTotalAmt,
+    net_profit: itemNetProfit,
+    paid_amount: index === 0 ? custPaidTotal : 0,
+    guarantee: item.guarantee, payment_mode: mode, guar_lang: guarLang
+  });
+});
 
     setShopData(data);
     clearCart();
