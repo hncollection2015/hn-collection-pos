@@ -1996,8 +1996,10 @@ cart.forEach((item, index) => {
     const todayInvSet = new Set();
     let todaySales = 0, todayCash = 0, todayOnline = 0;
     (data.sales || []).forEach(s => {
-      if (String(s.date || "").trim() === todayStr) {
-        const amt = Number(s.total_amount || 0);
+      const d = String(s.date || "").trim().replace(/\//g, "-");
+  const t1 = new Date().toLocaleDateString("en-GB").replace(/\//g, "-");
+  if (d === t1 || d === todayStr) {
+    const amt = s.paid_amount !== undefined ? Number(s.paid_amount) : Number(s.total_amount || 0);
         todaySales += amt;
         todayInvSet.add(s.invoice_no);
         const m = (s.payment_mode || "Cash").toLowerCase();
