@@ -2005,14 +2005,15 @@ cart.forEach((item, index) => {
     }
 
     // सीधा wa.me लिंक (बिना नंबर सेव किए उसी ग्राहक की चैट खोलने के लिए)
-    const waUrl = cleanPhone
-      ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`
-      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+const waUrl = cleanPhone
+      ? `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(msg)}`
+      : `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
 
     // मोबाइल पर: बिना नंबर सेव किए सीधे ग्राहक की WhatsApp चैट खोलें
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (isMobile) {
-      window.location.href = waUrl;
+      const w = window.open(waUrl, "_blank");
+      if (!w) window.location.assign(waUrl);
       return;
     }
 
