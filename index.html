@@ -1994,7 +1994,7 @@ cart.forEach((item, index) => {
     const msg = buildCustomerMessageText(copyBill);
 
     // नंबर से स्पेस/डैश हटाकर आगे का 0 हटाना और 10 अंकों पर 91 जोड़ना
-    let cleanPhone = (billObj.phone || "").replace(/\D/g, "");
+    let cleanPhone = String(billObj.phone || "").replace(/\D/g, "");
     if (cleanPhone.length === 11 && cleanPhone.startsWith("0")) {
       cleanPhone = cleanPhone.substring(1);
     }
