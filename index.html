@@ -364,14 +364,14 @@
         <div class="grid-2">
           <div class="form-group">
             <label>Customer Name</label>
-            <input type="text" id="custName" placeholder="Walk-in Customer" autocomplete="off" />
+            <input type="text" id="custName" placeholder="Irfan Ahmad" autocomplete="off" />
             <datalist id="custNameList"></datalist>
           </div>
           <div class="form-group">
             <label>Customer WhatsApp Number (10-digit)</label>
             <div style="display:flex; align-items:center;">
               <span style="background:#EFF6FF; border:1px solid var(--border); border-right:none; padding:9px 10px; border-radius:8px 0 0 8px; font-weight:700; color:var(--royal); font-size:13px;">+91</span>
-              <input type="tel" id="custPhone" list="custPhoneList" placeholder="9835012345" oninput="autoFillByPhone()" style="border-radius:0 8px 8px 0;" />
+              <input type="tel" id="custPhone" list="custPhoneList" placeholder="7571860565" oninput="autoFillByPhone()" style="border-radius:0 8px 8px 0;" />
             </div>
             <datalist id="custPhoneList"></datalist>
           </div>
@@ -1643,8 +1643,6 @@
       document.getElementById("sellRate").value = p.sell_rate;
       document.getElementById("sellStockInfo").textContent = `Available Stock: ${p.qty}`;
       document.getElementById("sellGuarInfo").textContent = `Guarantee: ${p.guarantee || "None"}`;
-      const qtyInput = document.getElementById("sellQty");
-      if (qtyInput) qtyInput.focus();
       if (Number(p.qty) <= 0) {
         bar.style.background = "linear-gradient(90deg,#FEE2E2,#FECACA)";
         bar.style.borderColor = "#F87171";
@@ -2012,8 +2010,7 @@ cart.forEach((item, index) => {
     // मोबाइल पर: बिना नंबर सेव किए सीधे ग्राहक की WhatsApp चैट खोलें
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (isMobile) {
-      const w = window.open(waUrl, "_blank");
-      if (!w) window.location.assign(waUrl);
+      window.location.assign(waUrl);
       return;
     }
 
@@ -2082,10 +2079,8 @@ cart.forEach((item, index) => {
   function viewFromRegister(invNo) { const b = getBillByInvNo(invNo); if (b) showInvoicePreview(b); }
   function reprintFromRegister(invNo) { const b = getBillByInvNo(invNo); if (b) printBill(b); }
   function whatsappFromRegister(invNo) {
-    try {
-      const b = getBillByInvNo(invNo);
-      if (!b) { alert("Bill nahi mila: " + invNo); return; }
-      alert("Opening WA for: " + (b.phone || "No Number"));
+    const b = getBillByInvNo(invNo);
+      if (!b) { alert("Invoice not found!"); return; }
       openWhatsAppForBill(b);
     } catch (e) {
       alert("Error: " + e.message);
