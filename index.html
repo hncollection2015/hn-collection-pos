@@ -2082,10 +2082,7 @@ cart.forEach((item, index) => {
     const b = getBillByInvNo(invNo);
       if (!b) { alert("Invoice not found!"); return; }
       openWhatsAppForBill(b);
-    } catch (e) {
-      alert("Error: " + e.message);
-    }
-  }
+   }
 
   // ==================== 1/2 A4 PORTRAIT PRINT ====================
   function printBill(bill) {
